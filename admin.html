@@ -1764,6 +1764,7 @@ ${pend?'<p class="warn">아직 플레이어가 받지 않은 관리자 변경이
 
 function noticeView(){return `<section><h3>전체 공지</h3><p class="hint">모든 플레이어 화면 위쪽에 표시돼요. 비우면 사라져요.</p><textarea id="cnotice" rows="2">${esc(CFG.notice)}</textarea>
 <h3>이벤트 배율</h3><div class="lv"><label>판매가 배율<input id="cprice" type="number" step="0.1" value="${CFG.price||1}"></label><label>발견 속도 배율<input id="cdisc" type="number" step="0.1" value="${CFG.disc||1}"></label><label>광고 하루 최대<input id="cadmax" type="number" value="${CFG.adMax==null?5:CFG.adMax}"></label><label>광고 최소 보상 ₩<input id="cadmin" type="number" value="${CFG.adMin==null?1000:CFG.adMin}"></label></div>
+<h3>아이폰 앱 광고 (AdMob)</h3><label class="row" style="align-items:center"><input type="checkbox" id="cadlive" ${CFG.admobLive?'checked':''} style="width:20px;flex:none"> 실제 광고 내보내기 <small class="hint">끄면 구글 테스트 광고가 나와요. 앱스토어 출시 후에 켜세요.</small></label>
 <button data-act="savecfg">저장</button></section>`}
 
 function adsView(){const ads=CFG.ads||[];return `<section><h3>광고 영상 <small>유튜브 · 하나가 무작위로 나와요</small></h3><p class="hint">보상은 영상 길이 기준(1초당 수입 20초어치)이에요. 시청 시간은 5~180초.</p>
@@ -1818,7 +1819,7 @@ run(async()=>{await god(SEL,{set:{inv}});await loadUsers();render()},'물고기 
 ban:()=>{const m=$('#banmsg').value.trim();if(!confirm(`${u.nick} 계정을 정지할까요?`))return;run(async()=>{const bt=F.writeBatch(F.db);bt.set(F.doc(F.db,'bans',SEL),{msg:m,t:F.serverTimestamp(),nick:u.nick});bt.update(F.doc(F.db,'users',SEL),{status:'정지',banMsg:m});bt.set(F.doc(F.db,'rank',SEL),{hidden:true},{merge:true});await bt.commit();await loadUsers();render()},'정지했어요')},
 unban:()=>run(async()=>{const bt=F.writeBatch(F.db);bt.delete(F.doc(F.db,'bans',SEL));bt.update(F.doc(F.db,'users',SEL),{status:'정상',banMsg:''});bt.set(F.doc(F.db,'rank',SEL),{hidden:false},{merge:true});await bt.commit();await loadUsers();render()},'정지를 풀었어요'),
 delete:()=>{if(!confirm(`${u.nick} 플레이어의 저장 데이터를 영구 삭제할까요? 되돌릴 수 없어요.`))return;run(async()=>{await F.deleteDoc(F.doc(F.db,'rank',SEL)).catch(()=>{});if(u.nick)await F.deleteDoc(F.doc(F.db,'nicks',String(u.nick).toLowerCase())).catch(()=>{});await F.deleteDoc(F.doc(F.db,'users',SEL));SEL=null;await loadUsers();render()},'삭제했어요')},
-savecfg:()=>run(async()=>{await saveCfg({notice:$('#cnotice').value.trim(),price:+$('#cprice').value||1,disc:+$('#cdisc').value||1,adMax:Math.max(0,Math.floor(+$('#cadmax').value||0)),adMin:Math.max(0,+$('#cadmin').value||0)})},'저장했어요 · 플레이어 화면에 바로 반영돼요'),
+savecfg:()=>run(async()=>{await saveCfg({notice:$('#cnotice').value.trim(),price:+$('#cprice').value||1,disc:+$('#cdisc').value||1,adMax:Math.max(0,Math.floor(+$('#cadmax').value||0)),adMin:Math.max(0,+$('#cadmin').value||0),admobLive:$('#cadlive').checked})},'저장했어요 · 플레이어 화면에 바로 반영돼요'),
 adadd:()=>{readRows('ad',CFG.ads=CFG.ads||[]);CFG.ads.push({on:true,title:'',url:'',sec:30});render()},
 adel:()=>{readRows('ad',CFG.ads);CFG.ads.splice(+b.dataset.i,1);render()},
 adsave:()=>{readRows('ad',CFG.ads=CFG.ads||[]);const bad=CFG.ads.find(x=>x.on&&!ytId(x.url));if(bad){toast('유튜브 링크를 확인해 주세요: '+(bad.title||bad.url),true);return}
