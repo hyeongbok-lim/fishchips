@@ -2004,7 +2004,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796754152;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796754539;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3120,6 +3120,10 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-buy]
 if(buyUp(k))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}
 let d=260;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.7);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)});
 ['pointerup','pointercancel','blur'].forEach(ev=>window.addEventListener(ev,holdStop));
+let TH=null;function holdBegin(k){holdStop();HB={k,n:0,t:0};if(buyUp(k,true))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}buzz(8);let d=200;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.72);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)}
+document.addEventListener('touchstart',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||Date.now()-lastPD<80)return;const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,on:false};TH.timer=setTimeout(()=>{if(!TH)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},300)},{passive:true});
+document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){clearTimeout(TH.timer);TH=null}},{passive:true});
+['touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true}));
 let relArm=false,relT=0;let isDirty=true,tab='k',rankData=null;const dirty=()=>isDirty=true;
 function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0),cl=!!X().closed;let h=`<button class="openb box${cl?' cl':''}" id="openb"><b>${cl?'휴업 중':'영업 중'}</b><small>${cl?'손님도 낚시도 쉬어요 · 눌러서 영업 재개':'눌러서 잠시 휴업 · 손님과 낚시가 멈춰요'}</small><i>${cl?'▶ 영업 재개':'⏸ 일시정지'}</i></button><div class="potbox box${pv<1?' empty':''}"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}</b><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.n} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>${FB&&FB.native?`보상 ${won(adReward(30))} + 진주 3`:`긴 광고일수록 보상이 커요 · 1초당 ${won(incomePerSec()*AD_K)}`}</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
 for(let i=0;i<sl;i++){const f=S.fry[i]&&FISH[S.fry[i].id]?S.fry[i]:null;h+=f?`<div class="slot box"><img src="${ICON[f.id]}" width="${Math.min(64,SP[f.id].l.width*2)}" alt=""><div><b>${FISH[f.id].n} 피쉬앤칩스</b><div class="bar"><i data-p="${i}"></i></div></div></div>`:`<div class="slot box empty">비어 있음</div>`}
