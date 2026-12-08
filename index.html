@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796748705;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796748787;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3092,14 +3092,14 @@ const INTER_TEST='ca-app-pub-3940256099942544/4411468910',T0=Date.now();let inte
 async function interPrep(){if(interReady||!CFG.interOn)return;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=!!CFG.admobLive&&!!CFG.interUnit;await AM.prepareInterstitial({adId:live?CFG.interUnit:INTER_TEST,isTesting:!live});interReady=true}catch(e){}}
 window.FC_INTER=function(){const x=X(),now=Date.now();if(!CFG.interOn||x.noAds||(x.noAdUntil||0)>now||amBusy||interBusy||popOpen)return;if(!interReady){interPrep();return}
 if(now-T0<180000||now-interAt<(CFG.interGap||6)*60000||now-lastRw<180000)return;interBusy=true;interAt=now;interReady=false;if(SND.bg)SND.bg.gain.value=0;
-let h=null;const done=()=>{interBusy=false;if(SND.bg)SND.bg.gain.value=.5;if(h)h.remove();setTimeout(interPrep,5000)};AM.addListener('interstitialAdDismissed',done).then(r=>h=r);AM.showInterstitial().catch(done)};
+let h=null;const done=()=>{interBusy=false;if(SND.bg)SND.bg.gain.value=.5;try{h&&h.remove&&h.remove()}catch(e){}setTimeout(interPrep,5000)};try{Promise.resolve(AM.addListener('interstitialAdDismissed',done)).then(r=>h=r).catch(()=>{})}catch(e){}Promise.resolve().then(()=>AM.showInterstitial()).catch(done)};
 setTimeout(interPrep,60000);
 const BAN_TEST='ca-app-pub-3940256099942544/2934735716';let banOn=false,banBusy=false;
-AM.addListener('bannerAdSizeChanged',z=>{const h=z&&z.height||0;document.body.style.paddingBottom=banOn&&h?h+'px':''}).catch(()=>{});
+try{Promise.resolve(AM.addListener('bannerAdSizeChanged',z=>{const h=z&&z.height||0;document.body.style.paddingBottom=banOn&&h?h+'px':''})).catch(()=>{})}catch(e){}
 window.FC_ADS_REFRESH=async function(){if(banBusy)return;const x=S&&S.x||{},want=!!CFG.bannerOn&&running&&!x.noAds&&!((x.noAdUntil||0)>Date.now());if(want===banOn)return;banBusy=true;
 try{if(!amInit)amInit=AM.initialize({});await amInit;if(want){const live=!!CFG.admobLive&&!!CFG.bannerUnit;await AM.showBanner({adId:live?CFG.bannerUnit:BAN_TEST,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:!live});banOn=true}
 else{await AM.removeBanner();banOn=false;document.body.style.paddingBottom=''}}catch(e){}finally{banBusy=false}};
-setInterval(()=>window.FC_ADS_REFRESH(),30000);setTimeout(()=>window.FC_ADS_REFRESH(),4000);
+setInterval(()=>{try{window.FC_ADS_REFRESH()}catch(e){}},30000);setTimeout(()=>{try{window.FC_ADS_REFRESH()}catch(e){}},4000);
 adOpen=async function(mode,banner){if(amBusy)return;if(AD_LEFT<=0){toast('오늘 볼 수 있는 광고를 다 봤어요. 내일 또 와요!');return}amBusy=true;const b=$('#adgo');if(b){b.disabled=true;b.textContent='광고 불러오는 중…'}
 let dis=null;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=!!CFG.admobLive;await AM.prepareRewardVideoAd({adId:live?AD_UNIT:AD_TEST,isTesting:!live});
 if(SND.bg)SND.bg.gain.value=0;const dismissed=new Promise(r=>{AM.addListener('onRewardedVideoAdDismissed',()=>r(null)).then(h=>dis=h)});const show=AM.showRewardVideoAd().catch(()=>null);
