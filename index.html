@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796740587;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796740819;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2589,7 +2589,10 @@ function ptLoop(){const c=$('#fxc'),g=c.getContext('2d');g.clearRect(0,0,c.width
 PT.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.life--;g.globalAlpha=Math.max(0,Math.min(1,p.life/30));g.fillStyle=p.col;
 if(p.sp){g.fillRect(p.x-p.s,p.y,p.s*3,p.s/2|1);g.fillRect(p.x,p.y-p.s,p.s/2|1,p.s*3)}else g.fillRect(p.x,p.y,p.s,p.s)});
 g.globalAlpha=1;PT=PT.filter(p=>p.life>0&&p.y<c.height+40);if(PT.length)requestAnimationFrame(ptLoop);else{ptRun=false;g.clearRect(0,0,c.width,c.height)}}
-function buzz(p){if(store.get('fc_vib')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+let hapL=null;function buzz(p){if(store.get('fc_vib')==='0')return;try{const C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;if(H&&C.isPluginAvailable&&C.isPluginAvailable('Haptics')){H.impact({style:(Array.isArray(p)||p>40)?'HEAVY':'MEDIUM'});return}
+if(navigator.vibrate&&navigator.vibrate(p))return;
+if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;overflow:hidden';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;hapL.appendChild(i);hapL.addEventListener('click',e=>e.stopPropagation());document.body.appendChild(hapL)}
+const n=Array.isArray(p)?Math.ceil(p.length/2):1;for(let k=0;k<n;k++)setTimeout(()=>hapL.click(),k*120)}catch(e){}}
 function shakeEl(el,big){if(!el)return;el.classList.remove('shk','shk2');void el.offsetWidth;el.classList.add(big?'shk2':'shk');setTimeout(()=>el.classList.remove('shk','shk2'),700)}
 function flash(col){const f=document.createElement('div');f.className='flash';f.style.background=col||'#fff';$('#fxo').appendChild(f);setTimeout(()=>f.remove(),600)}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
