@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796726455;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796733872;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2035,7 +2035,7 @@ function gateError(title,e){$('#app').hidden=true;$('#gate').hidden=false;const 
 $('#gin').innerHTML=`<div class="gmsg"><p style="margin:0">${title}</p>${msg?`<p class="gerr" style="margin:0;word-break:break-all">${esc(msg)}</p>`:''}<button class="gbtn" id="gretry">다시 시도</button><button class="gbtn" id="glogin" style="background:#2a3b5a;color:#fff;box-shadow:none">로그인 화면으로</button></div>`;
 $('#gretry').onclick=()=>location.reload();$('#glogin').onclick=()=>{store.set('fc_token',null);showLogin()}}
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&(r.name==='AbortError'||/aborted/.test(String(r.message))))e.preventDefault()});
-window.addEventListener('error',e=>{if(/AbortError|aborted without reason/.test(String(e.message||'')+String(e.error&&e.error.name||'')))return;if(!running)gateError('화면을 불러오다 오류가 났어요.',e.error||e.message)});
+window.addEventListener('error',e=>{if(/AbortError|aborted without reason/.test(String(e.message||'')+String(e.error&&e.error.name||'')))return;if(!e.error&&/^Script error/i.test(String(e.message||''))){(window.__fcErr=window.__fcErr||[]).push('script error (외부)');return}if(!running)gateError('화면을 불러오다 오류가 났어요.',e.error||e.message)});
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 
 /* ===== 사운드 (파일 없이 Web Audio로 8비트 합성) ===== */
