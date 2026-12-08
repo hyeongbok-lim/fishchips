@@ -297,6 +297,7 @@ html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!imp
 <div id="adm" hidden><div class="adw"><div class="adtop"><b>시드엠 광고</b><span id="adleft"></span></div><div class="advid" id="advid"></div><p id="adtitle"></p><div class="adbar"><i id="adbar"></i></div><button id="adclaim" disabled>광고 재생 중…</button><button id="adx">그만 보기 (보상 없음)</button></div></div>
 <div id="pop" hidden></div><div id="setm" hidden><div class="setp"><div class="seth"><b>⚙ 설정</b><button id="setx" aria-label="닫기">✕</button></div>
 <div class="setr"><span>버전</span><small id="verl" style="opacity:.7"></small></div>
+<div class="setr"><span>터치 진단<small>강화 버튼 문제 확인용</small></span><button class="snd" id="dbgb">끔</button></div>
 <div class="setr"><span>소리</span><button class="snd" id="snd" aria-label="소리 설정"></button></div>
 <div class="setr"><span>진동</span><button class="snd" id="vibb"></button></div>
 <div class="setr"><span>큰 이펙트</span><button class="snd" data-fxset></button></div>
@@ -2008,7 +2009,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796755341;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796755464;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3121,15 +3122,18 @@ window.__fcS=()=>S;window.__fcD=()=>({BR,SHOP,upCost,brPack,brFresh,brLoad,incom
 function buyUp(k,quiet){const c=upCost(k,S[k]+1),u=UPS.find(x=>x.k===k);if(c===undefined||S.money<c)return false;
 if(k==='shop'){if(consOf()){toast('가게 공사 중이에요');return false}const dur=buildSec(S.shop+1);if(dur>0){S.money-=c;X().cons[curBr()]={to:S.shop+1,end:Date.now()+dur*1000};sfx('up');toast(`🔨 ${SHOP[S.shop+1].n} 공사 시작! 완공까지 ${fmtLeft(dur)}`);render();return false}}
 S.money-=c;S[k]++;if(!quiet)toast(`${u.t} ▶ ${u.n(S[k])}!`);sfx('up');render();return true}
-let HB=null;function holdStop(){if(!HB)return;clearTimeout(HB.t);const n=HB.n,k=HB.k;HB=null;if(n>1){const u=UPS.find(x=>x.k===k);toast(`${u.t} ${n}단계 업그레이드! ▶ ${u.n(S[k])}`)}if(n)sync()}
+let HB=null;function holdStop(){if(HB)dlog('holdStop n='+HB.n+' '+(new Error().stack||'').split('\n')[2]);if(!HB)return;clearTimeout(HB.t);const n=HB.n,k=HB.k;HB=null;if(n>1){const u=UPS.find(x=>x.k===k);toast(`${u.t} ${n}단계 업그레이드! ▶ ${u.n(S[k])}`)}if(n)sync()}
 let lastPD=0;document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||Date.now()-lastPD<800)return;const k=b.dataset.buy;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||e.pointerType==='touch')return;lastPD=Date.now();e.preventDefault();holdStop();const k=b.dataset.buy;if(k==='shop'){if(buyUp(k)||consOf())sync();else if(upCost(k,S[k]+1)!==undefined&&!consOf())toast('돈이 모자라요');return}HB={k,n:0,t:0};
 if(buyUp(k))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}
-let d=260;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.7);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)});
+let d=260;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;dlog('hold step '+HB.n);buzz(8);d=Math.max(22,d*.7);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)});
 ['pointerup','pointercancel','blur'].forEach(ev=>window.addEventListener(ev,holdStop));
+let DBG=null;function dlog(t){if(!DBG)return;DBG.push(((performance.now()/1000)%100).toFixed(2)+' '+t);if(DBG.length>14)DBG.shift();let el=$('#dbgl');if(!el){el=document.createElement('div');el.id='dbgl';el.style.cssText='position:fixed;left:4px;right:4px;top:calc(env(safe-area-inset-top) + 4px);z-index:99;background:#000d;color:#7f7;font:11px/1.3 monospace;padding:4px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(el)}el.textContent=DBG.join('\n')}
+document.addEventListener('click',e=>{if(!e.target.closest('#dbgb'))return;DBG=DBG?null:[];e.target.textContent=DBG?'켬':'끔';const el=$('#dbgl');if(el&&!DBG)el.remove();else dlog('진단 시작 v'+String(window.FC_VER||'').slice(-6))});
+['touchstart','touchmove','touchend','touchcancel','pointerdown','pointerup','pointercancel','click','contextmenu','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!DBG)return;const b=e.target&&e.target.closest&&e.target.closest('[data-buy]');if(!b&&ev!=='touchend'&&ev!=='touchcancel')return;if(ev==='touchmove'&&DBG.length&&DBG[DBG.length-1].endsWith('touchmove'))return;dlog(ev+(b?'['+b.dataset.buy+']':'')+(e.isConnected===false?'':'')+(b&&!b.isConnected?' (detached)':''))},{capture:true,passive:true}));
 let TH=null;function holdBegin(k){holdStop();HB={k,n:0,t:0};if(buyUp(k,true))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}buzz(8);let d=200;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.72);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)}
 function scrollerOf(el){for(let n=el.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight)return n}return document.scrollingElement}
-($('#u')||document).addEventListener('touchstart',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||e.touches.length>1)return;if(e.cancelable)e.preventDefault();const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,ly:t.clientY,sc:scrollerOf(b),mv:false,on:false};TH.timer=setTimeout(()=>{if(!TH||TH.mv)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},300)},{passive:false});
+($('#u')||document).addEventListener('touchstart',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||e.touches.length>1)return;if(e.cancelable)e.preventDefault();const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,ly:t.clientY,sc:scrollerOf(b),mv:false,on:false};TH.timer=setTimeout(()=>{dlog('timer300 '+(TH?(TH.mv?'moved':'ok'):'noTH'));if(!TH||TH.mv)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},300)},{passive:false});
 document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(!TH.mv&&Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){TH.mv=true;clearTimeout(TH.timer)}if(TH.mv&&TH.sc){TH.sc.scrollTop-=t.clientY-TH.ly}TH.ly=t.clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);const T=TH;TH=null;lastPD=Date.now();if(T.on){holdStop();return}if(T.mv)return;if(e.cancelable)e.preventDefault();const k=T.k;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}},{passive:false});
 document.addEventListener('touchcancel',()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true});
