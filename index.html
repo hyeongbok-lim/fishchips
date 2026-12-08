@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796740568;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796740587;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2041,7 +2041,7 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 /* ===== 사운드 (파일 없이 Web Audio로 8비트 합성) ===== */
 const SND={mode:+(store.get('fc_snd')||0),c:null,m:null,bg:null,noise:null,last:{}};/* 0:전체 1:효과음만 2:끔 */
 function actx(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
-if(!SND.c){SND.c=new A();SND.m=SND.c.createGain();SND.m.gain.value=.55;SND.m.connect(SND.c.destination);SND.bg=SND.c.createGain();SND.bg.gain.value=.5;SND.bg.connect(SND.m);
+if(!SND.c){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}SND.c=new A();SND.m=SND.c.createGain();SND.m.gain.value=.55;SND.m.connect(SND.c.destination);SND.bg=SND.c.createGain();SND.bg.gain.value=.5;SND.bg.connect(SND.m);
 const b=SND.c.createBuffer(1,SND.c.sampleRate,SND.c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;SND.noise=b}
 if(SND.c.state==='suspended')SND.c.resume();return SND.c}
 const nf=m=>440*Math.pow(2,(m-69)/12);
@@ -2080,7 +2080,7 @@ function unlock(){const c=actx();if(!c)return;
 if(!SND.unlocked){try{const b=c.createBufferSource();b.buffer=c.createBuffer(1,1,22050);b.connect(c.destination);b.start(0);SND.unlocked=true}catch(e){}}
 if(c.state!=='running')c.resume().then(sndLabel).catch(()=>{});setTimeout(sndLabel,120)}
 ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.c&&SND.c.state!=='running')SND.c.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){SND.c.suspend().catch(()=>{})}else if(SND.c.state!=='running')SND.c.resume().catch(()=>{})});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
