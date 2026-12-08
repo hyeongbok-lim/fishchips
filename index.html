@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("native")</script><style>html.native #setm,html.native #pop,html.native #fxo{padding-top:calc(16px + env(safe-area-inset-top))}html.native .top{top:env(safe-area-inset-top)}html.native body::before{content:;position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0a1426;z-index:61}html.native.ban body::after{content:;position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom) + var(--banh,60px));background:#0a1426;z-index:5}html.native.ban body{padding-bottom:calc(env(safe-area-inset-bottom) + var(--banh,60px))!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("native")</script><style>html.native #setm,html.native #pop,html.native #fxo{padding-top:calc(16px + env(safe-area-inset-top))}html.native .top{top:env(safe-area-inset-top)}#sbar,#bbar{display:none}html.native #sbar{display:block;position:fixed;left:0;right:0;top:-200px;height:calc(200px + env(safe-area-inset-top));background:#0a1426;z-index:61;pointer-events:none}html.native.ban #bbar{display:block;position:fixed;left:0;right:0;bottom:-200px;height:calc(200px + env(safe-area-inset-bottom) + var(--banh,60px));background:#0a1426;z-index:5;pointer-events:none}html.native.ban body{padding-bottom:calc(env(safe-area-inset-bottom) + var(--banh,60px))!important}</style>
 <title>Fish & Chips</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.3/dist/galmuri.css">
 <style>
@@ -93,7 +93,7 @@ setTimeout(__fcDiag,45000);
 .fmx{min-height:44px;background:none;border:2px solid #3a4a6a;color:var(--dim);padding:0 10px}
 .sync{position:absolute;left:8px;top:8px;font-size:11px;color:#fff;background:#000a;padding:2px 6px;border:2px solid #000}
 </style>
-<div id="app" hidden>
+<div id="sbar"></div><div id="bbar"></div><div id="app" hidden>
 <header class="top"><div class="logo">Fish <b>&amp;</b> Chips<small id="nick"></small></div><div class="hr"><button class="snd setb" id="setb" aria-label="설정">⚙ 설정</button><div class="money" id="money">0 G</div></div></header>
 <div id="notice" hidden></div>
 <div class="lft"><div class="stage"><canvas id="cv" width="200" height="160"></canvas><div id="fx"></div><div class="sname" id="sname"></div><div class="sync" id="sync">저장됨</div><div class="env" id="env"></div><div id="bubs"></div><div class="mghint" id="mghint" hidden>수조를 탭해서 직접 낚시해 보세요!</div><button class="fmb" id="fmbtn">낚시 모드</button></div>
@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796748886;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796748960;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
