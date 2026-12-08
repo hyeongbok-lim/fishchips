@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("native")</script><style>html.native{background:#0a1426;overscroll-behavior:none}html.native body{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;margin:0}html.native.ban body{bottom:var(--banh,100px)}html.native #app{position:absolute;top:0;left:0;right:0;bottom:0;min-height:0!important;height:auto!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}html.native .top{position:sticky;top:0}html.native.ban #pop,html.native.ban #fxo,html.native.ban #setm,html.native.ban #adm,html.native.ban #gate,html.native.ban #visitm,html.native.ban #mailm{bottom:var(--banh,100px)}html.native.ban #toast{bottom:calc(20px + var(--banh,100px))}html.native .tabs{padding-bottom:0!important}html.native.ban .tabs{bottom:var(--banh,100px)!important}html.native #toast{bottom:84px!important}html.native.ban #toast{bottom:calc(84px + var(--banh,100px))!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("native")</script><style>html.native{background:#0a1426;overscroll-behavior:none}html.native body{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;margin:0}html.native.ban body{bottom:var(--banh,100px)}html.native #app{position:absolute;top:0;left:0;right:0;bottom:0;min-height:0!important;height:auto!important;overflow-y:auto;overscroll-behavior:contain}html.native .top{position:sticky;top:0}html.native.ban #pop,html.native.ban #fxo,html.native.ban #setm,html.native.ban #adm,html.native.ban #gate,html.native.ban #visitm,html.native.ban #mailm{bottom:var(--banh,100px)}html.native.ban #toast{bottom:calc(20px + var(--banh,100px))}html.native .tabs{padding-bottom:0!important}html.native.ban .tabs{bottom:var(--banh,100px)!important}html.native #toast{bottom:84px!important}html.native.ban #toast{bottom:calc(84px + var(--banh,100px))!important}</style>
 <title>Fish & Chips</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.3/dist/galmuri.css">
 <style>
@@ -296,6 +296,7 @@ html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!imp
 </style>
 <div id="adm" hidden><div class="adw"><div class="adtop"><b>시드엠 광고</b><span id="adleft"></span></div><div class="advid" id="advid"></div><p id="adtitle"></p><div class="adbar"><i id="adbar"></i></div><button id="adclaim" disabled>광고 재생 중…</button><button id="adx">그만 보기 (보상 없음)</button></div></div>
 <div id="pop" hidden></div><div id="setm" hidden><div class="setp"><div class="seth"><b>⚙ 설정</b><button id="setx" aria-label="닫기">✕</button></div>
+<div class="setr"><span>버전</span><small id="verl" style="opacity:.7"></small></div>
 <div class="setr"><span>소리</span><button class="snd" id="snd" aria-label="소리 설정"></button></div>
 <div class="setr"><span>진동</span><button class="snd" id="vibb"></button></div>
 <div class="setr"><span>큰 이펙트</span><button class="snd" data-fxset></button></div>
@@ -2007,7 +2008,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796754905;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796755166;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2924,6 +2925,7 @@ let popQ=[],popOpen=false,popT;
 function showPop(html,stay){if(!stay){const n=popQ.filter(q=>!q[1]).length;if(n>=2)popQ.splice(popQ.findIndex(q=>!q[1]),1)}popQ.push([html,stay]);if(!popOpen)nextPop()}
 function nextPop(){const it=popQ.shift(),p=$('#pop');if(!it){p.hidden=true;popOpen=false;return}popOpen=true;p.innerHTML=it[0];p.hidden=false;p.classList.toggle('pass',!it[1]);clearTimeout(popT);if(!it[1])popT=setTimeout(nextPop,2200)}
 ['touchstart','mousedown'].forEach(ev=>document.addEventListener(ev,e=>{const p=$('#pop');if(p&&!p.hidden&&p.classList.contains('pass')&&!e.target.closest('#pop button')){clearTimeout(popT);popQ=popQ.filter(q=>q[1]);nextPop()}},{capture:true,passive:true}));
+setTimeout(()=>{const v=$('#verl');if(v)v.textContent=(window.FC_VER?String(window.FC_VER).slice(-6):'web')+(document.documentElement.classList.contains('native')?' · 앱':' · 웹')},800);
 $('#pop').addEventListener('click',e=>{const up=e.target.closest('[data-unpet]');if(up)releasePet(up.dataset.unpet);clearTimeout(popT);nextPop()});
 const fishPop=(id,isNew,full,label)=>{const f=FISH[id],r=RAR[f.r],v=Math.floor(id/1000);return `<div class="pc" style="--c:${v?VAR[v].c:r.c}"><div class="rays"></div>${label?`<p class="r" style="color:#fff">${label}</p>`:''}<p class="nm">${f.n}</p><p class="r">${r.n}${v?` · <b style="color:${VAR[v].c}">${VAR[v].n.trim()} 변이 ×${VAR[v].m}</b>`:''}${f.ev?' · 이벤트':''}</p><img src="${ICON[id]}" alt=""><p class="new">${isNew?'NEW':''}</p><p>피쉬앤칩스 판매가 ${won(price(id))}</p>${full?'<p class="w">수조가 가득 차서 놓아줬어요</p>':''}<small>탭해서 닫기</small></div>`};
 
