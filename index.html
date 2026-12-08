@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796743976;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796744145;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2575,7 +2575,7 @@ $('#q').innerHTML=`<div class="pearl box"><span class="pi"></span><div><b>진주
 <div class="banner box"><b>${bn.n}</b><small>${bn.d}</small><div class="pity"><span>${bn.pt} 확정까지</span><b>${Math.max(0,bn.pity-pity)}회</b></div>
 <div class="gbtns"><button class="buy" data-pull="1" ${x.pearl>=COST1?'':'disabled'}>1회 · 진주 ${COST1}</button><button class="buy" data-pull="10" ${x.pearl>=COST10?'':'disabled'}>10회 · 진주 ${COST10}</button></div>
 <div class="gbtns"><button class="buy free" data-pull="free" ${freeOk?'':'disabled'}>${freeOk?'오늘의 무료 1회':'무료 뽑기 완료'}</button><button class="buy adp" data-pull="ad" ${adOk?'':'disabled'}>${g.adDay===td?'광고 뽑기 완료':AD_LEFT>0?'광고 보고 1회':'오늘 광고 소진'}</button></div>
-<details><summary>확률표 보기</summary>${rateTable(GTAB)}<p class="hint">${bn.pity}번째 뽑기에서 ${bn.pt}가 확정돼요. ${bn.pt}가 나오면 천장 횟수는 처음부터예요. 진주는 게임에서 모으거나 충전할 수 있어요. 확률은 무료·충전 진주 모두 같아요.</p></details></div>${col}`}
+<details data-dk="rate"${DOPEN.has('rate')?' open':''}><summary>확률표 보기</summary>${rateTable(GTAB)}<p class="hint">${bn.pity}번째 뽑기에서 ${bn.pt}가 확정돼요. ${bn.pt}가 나오면 천장 횟수는 처음부터예요. 진주는 게임에서 모으거나 충전할 수 있어요. 확률은 무료·충전 진주 모두 같아요.</p></details></div>${col}`}
 function renderSkins(){const g=G();return `<h3>스킨 장착 <small>장착한 스킨만 능력이 켜져요</small></h3>${Object.keys(SKK).map(k=>{const own=SKINS.filter(s=>s.k===k&&g.skins[s.id]);
 const cur=SKINS.find(z=>z.id===g.skin[k]);return `<div class="sk box"><b>${SKK[k]}${cur?` <small class="skb">${cur.d} ${buffTxt(cur.b,g.skins[cur.id]|0)} 적용 중</small>`:''}</b><div class="skl"><button data-skin="${k}:" class="${!g.skin[k]?'on':''}">기본</button>${own.map(s=>`<button data-skin="${k}:${s.id}" class="${g.skin[k]===s.id?'on':''}"><img src="${skinIcon(s)}" alt=""><span>${s.n} Lv.${g.skins[s.id]|0}<em>${s.d} ${buffTxt(s.b,g.skins[s.id]|0)}</em></span></button>`).join('')}${own.length?'':'<span class="hint">뽑기 탭의 꾸미기 상자에서 얻어요</span>'}</div></div>`}).join('')}`}
 /* ===== 연출: 상자 개봉·플래시·파티클·카드 뒤집기 ===== */
@@ -2745,7 +2745,7 @@ const petCost=l=>Math.round(3000*Math.pow(3,l)/1000)*1000;
 const petCount=()=>Object.values((S.x&&S.x.pets)||{}).reduce((a,b)=>a+b,0);
 function keepFish(id){const x=X();x.pets=x.pets||{};if(!S.inv[id]||!FISH[id])return;if(petCount()>=petCap()){toast(`내 어항이 가득 찼어요 (${petCap()}마리 · 어항 탭에서 확장할 수 있어요)`);return}
 S.inv[id]--;if(!S.inv[id])delete S.inv[id];x.pets[id]=(x.pets[id]||0)+1;aqSync();toast(`♥ ${FISH[id].n} 키우기 시작! 이제 튀기지 않아요`);sfx('ding');syncSw();dirty();sync()}
-let petOutT=0;function petOutTick(dt){const x=S.x;if(!x||!x.petOut)return;if((petOutT+=dt)<.2)return;petOutT=0;const pets=x.pets||{},ids=Object.keys(pets).filter(id=>FISH[id]&&pets[id]>0);
+const DOPEN=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.dk){if(d.open)DOPEN.add(d.dataset.dk);else DOPEN.delete(d.dataset.dk)}},true);let petOutT=0;function petOutTick(dt){const x=S.x;if(!x||!x.petOut)return;if((petOutT+=dt)<.2)return;petOutT=0;const pets=x.pets||{},ids=Object.keys(pets).filter(id=>FISH[id]&&pets[id]>0);
 if(!ids.length){x.petOut=false;AQ.sig='';toast('어항 물고기를 모두 수조로 옮겼어요');dirty();sync();return}if(invCount()>=tankCap()){if(!petOutTick.full){petOutTick.full=1;AQ.sig=''}return}petOutTick.full=0;
 ids.sort((a,b)=>price(b)-price(a));const id=ids[0];pets[id]--;if(!pets[id])delete pets[id];S.inv[id]=(S.inv[id]||0)+1;aqSync();syncSw();dirty()}
 function releasePet(id){const x=X();if(!x.pets||!x.pets[id])return;if(invCount()>=tankCap()){toast('수조가 가득 차서 옮길 수 없어요');return}
@@ -2985,7 +2985,7 @@ return `<button class="dc${f.cc?' cc':''}" data-dex="${f.id}" style="--c:${s2?rr
 const evs=FISH.filter(f=>f&&f.ev&&!f.v&&(f.act||S.seen[f.id]));
 $('#d').innerHTML=`<div class="stat"><div class="box">도감 완성<b>${seen} / ${bl.length}</b></div><div class="box">판매한 피쉬앤칩스<b>${S.sold.toLocaleString('ko-KR')}그릇</b></div><div class="box" style="grid-column:span 2">누적 매출<b>${won(S.earned)}</b></div></div>
 <h3>내 칭호 <small>업적 ${titles.length}/${ACH.length}</small></h3><div class="box ttl"><select id="titleSel">${titles.length?titles.map(a=>`<option ${a.n===x.title?'selected':''}>${a.n}</option>`).join(''):'<option>아직 칭호가 없어요</option>'}</select></div>
-<details class="box achl"><summary>업적 목록 보기</summary>${ACH.map(a=>`<div class="${x.ach[a.id]?'on':''}"><b>${a.n}</b><small>${a.d}</small></div>`).join('')}</details>
+<details class="box achl" data-dk="ach"${DOPEN.has('ach')?' open':''}><summary>업적 목록 보기</summary>${ACH.map(a=>`<div class="${x.ach[a.id]?'on':''}"><b>${a.n}</b><small>${a.d}</small></div>`).join('')}</details>
 <h3>명예의 전당 <small>누적 매출 순</small></h3><div class="rank box">${rk}</div>
 ${evs.length?`<h3 style="color:#ff7ad8">이벤트 물고기 <small>기간 한정</small></h3><div class="dx">${evs.map(card).join('')}</div>`:''}
 <h3>물고기 도감 <small>눌러서 가격·확률 보기 · 점은 잡은 변이</small></h3>${RAR.map((rr,ri)=>{const fs=bl.filter(f=>f.r===ri);return `<h3 style="color:${rr.c}">${rr.n} <small>${fs.filter(f=>S.seen[f.id]).length}/${fs.length}</small></h3><div class="dx">${fs.map(card).join('')}</div>`}).join('')}
