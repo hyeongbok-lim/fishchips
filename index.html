@@ -78,7 +78,7 @@ setTimeout(__fcDiag,45000);
 .sname{position:absolute;right:8px;top:8px;background:#000a;padding:3px 8px;font-size:12px;color:#fff;border:2px solid #000}
 .env{position:absolute;left:8px;top:34px;font-size:11px;color:#fff;background:#000a;padding:2px 6px;border:2px solid #000;max-width:62%}
 #bubs{position:absolute;inset:0;pointer-events:none}
-.bub{position:absolute;top:36%;pointer-events:auto;display:block;width:42%;max-width:190px;background:#fff;color:#1a1a2a;border:2px solid #000;padding:4px 7px;font-size:11px;line-height:1.35;text-decoration:none;box-shadow:2px 2px 0 #000;transition:left .2s linear}
+.bub{position:absolute;top:36%;pointer-events:auto;display:block;width:42%;max-width:190px;background:#fff;color:#1a1a2a;border:2px solid #000;padding:4px 7px;font-size:11px;line-height:1.35;text-decoration:none;box-shadow:2px 2px 0 #000;transition:left .2s linear}.bub.sp{pointer-events:none;background:#fff8d8;box-shadow:2px 2px 0 #000,inset 0 0 0 2px #ffd23f}.bub.sp b{color:#a0700a}
 .bub b{display:block;color:#ff4fa0;font-weight:400}
 .bub::after{content:"";position:absolute;left:12px;bottom:-7px;border:5px solid transparent;border-top-color:#000}
 .mghint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#ffd23f;color:#1a1200;border:2px solid #000;font-size:12px;padding:3px 8px;white-space:nowrap;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796744145;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796744424;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2279,29 +2279,45 @@ const b={id:e.id,n:String(e.n||'이벤트 물고기'),r:Math.max(0,Math.min(6,e.
 else{[0,1,2,3].forEach(v=>{const f=FISH[e.id+1000*v];if(f){f.act=!!e.act;f.end=e.end||0}})}})}
 
 /* 특별 손님 */
-const CT={n:{m:1},group:{m:1},vip:{m:5,l:'VIP 팁!'},gourmet:{m:4,l:'미식가 극찬!'},collab:{m:3,l:'팬 서비스!'}};
+const CT={n:{m:1},group:{m:1},vip:{m:5,l:'VIP 팁!'},gourmet:{m:4,l:'미식가 극찬!'},collab:{m:3,l:'팬 서비스!'},guard:{m:2}};
+const SPC={boss:{n:'황금 회장님',m:10,pl:5,say:'역대 최고의 피쉬앤칩스! 엄청나요!',shirt:'#1a1f3a',hair:'#f2d04a'},pres:{n:'어느 나라 대통령',m:8,pl:5,say:'국빈 만찬 메뉴로 정했습니다',shirt:'#22262e',hair:'#5a5a62'},influ:{n:'맛집 인플루언서',m:3,pl:3,say:'여기 찐맛집! 리뷰 올릴게요~',shirt:'#ff6aa8',hair:'#c89a40'},idol:{n:'월드스타 아이돌',m:6,pl:4,say:'팬 여러분 여기 꼭 와보세요!',shirt:'#f4f1e8',hair:'#ff8ac8',br:'kr'},sumo:{n:'요코즈나',m:4,pl:4,k:3,say:'한 그릇으론 부족하다!',shirt:'#3a2a5a',hair:'#111',skin:'#e8b890',br:'jp'},noble:{n:'귀족 나리',m:7,pl:4,say:'흠, 티타임에 딱이군요',shirt:'#5a1a2a',hair:'#d8d0c0',br:'gb'},cowboy:{n:'텍사스 석유왕',m:7,pl:4,say:'하하! 이 가게 통째로 사겠소!',shirt:'#8a5a2a',hair:'#5a3a20',br:'us'},viking:{n:'바이킹 족장',m:5,pl:4,k:2,say:'바다의 신께 감사를!',shirt:'#5a4a3a',hair:'#c86a2a',br:'no'},surfer:{n:'전설의 서퍼',m:5,pl:4,say:'파도 다음엔 역시 피쉬앤칩스!',shirt:'#2bb3a3',hair:'#f2d04a',br:'au'}};
+Object.keys(SPC).forEach(k=>CT[k]={m:SPC[k].m,l:SPC[k].n+'!'});
+function spcPick(){const b=curBr(),ks=Object.keys(SPC).filter(k=>!SPC[k].br||SPC[k].br===b);return ks[Math.floor(Math.random()*ks.length)]}
 function mk(o){return Object.assign({x:206,st:'in',w:0,b:0,shirt:pick(SHIRT),hair:pick(HAIR),skin:pick(SKIN),ph:Math.random()*6,happy:0,dish:-1,type:'n'},o)}
-function newCust(){const cs=CFG.collabs||[];
+function newCust(){const cs=[];
 for(const co of cs){if(!cust.some(c=>c.co&&c.co.row===co.row)&&Math.random()<(+co.pct||0)/100){evtCount(co.row,'v');return [mk({type:'collab',co,shirt:co.shirt||'#ff4fa0',hair:co.hair||'#2a1a10',skin:co.skin||'#f6d2b0'})]}}
-const u=Math.random(),vk=1+cardSum('vip')*10;if(u<.04*vk)return [mk({type:'vip',shirt:'#1a1a2a'})];if(u<.07*vk)return [mk({type:'gourmet',shirt:'#f4f1e8'})];
+const u=Math.random(),vk=1+cardSum('vip')*10;if(!cust.some(c=>SPC[c.type])&&Math.random()<.015*vk){const k=spcPick(),d=SPC[k],o=mk({type:k,sp:d,shirt:d.shirt,hair:d.hair,skin:d.skin||pick(SKIN)});setTimeout(()=>toast(`★ 특별 손님 등장! ${d.n}`),50);sfx('ding');if(k==='pres')return [o,mk({type:'guard',shirt:'#111',hair:'#111',x:215}),mk({type:'guard',shirt:'#111',hair:'#111',x:224})];return [o]}if(u<.04*vk)return [mk({type:'vip',shirt:'#1a1a2a'})];if(u<.07*vk)return [mk({type:'gourmet',shirt:'#f4f1e8'})];
 if(u<.10){const sh=pick(SHIRT);return [0,1,2,3].map(i=>mk({type:'group',shirt:sh,x:206+i*9}))}return [mk({})]}
 function canServe(c){return c.type==='gourmet'?S.ready.some(id=>FISH[id]&&FISH[id].r>=2):S.ready.length>0}
 function serve(c){let i=0;if(c.type==='gourmet')i=S.ready.findIndex(id=>FISH[id]&&FISH[id].r>=2);
-else if(c.type==='vip'||c.type==='collab')i=S.ready.reduce((bi,id,k)=>price(id)>price(S.ready[bi])?k:bi,0);
-const id=S.ready.splice(i,1)[0],ct=CT[c.type]||CT.n,x=X(),pf=usePotato(id),hasPot=pf>=1,sb=saleBuff(),mult=sb*(c.type==='collab'?(+c.co.tip||3):ct.m)*(c.type==='n'||c.type==='group'?1:1+cardSum('tip'))*(.5+.5*pf),p=Math.round(price(id)*mult);
+else if(c.type==='vip'||c.type==='collab'||SPC[c.type])i=S.ready.reduce((bi,id,k)=>price(id)>price(S.ready[bi])?k:bi,0);
+const id=S.ready.splice(i,1)[0],ct=CT[c.type]||CT.n,x=X(),pf=usePotato(id),hasPot=pf>=1,sb=saleBuff(),mult=sb*(c.type==='collab'?(+c.co.tip||3):ct.m)*(c.type==='n'||c.type==='group'||c.type==='guard'?1:1+cardSum('tip'))*(.5+.5*pf),p=Math.round(price(id)*mult);
 S.money+=p;S.earned+=p;x.run+=p;S.sold++;c.st='out';c.happy=1;c.dish=id;sfx('coin');
 floater('+'+won(p)+(hasPot?'':pf>0?' 감자 부족':' 감자 없음')+(ct.l?' '+ct.l:''),c.x,94,!hasPot?'#c8a070':c.type==='n'||c.type==='group'?RAR[FISH[id]?FISH[id].r:0].c:'#ffd23f');
-mprog('sell',1);mprog('earn',p);if(c.type!=='n'&&c.type!=='group'){x.stats.vip=(x.stats.vip||0)+1;mprog('vip',1)}
+mprog('sell',1);mprog('earn',p);if(c.type!=='n'&&c.type!=='group'&&c.type!=='guard'){x.stats.vip=(x.stats.vip||0)+1;mprog('vip',1)}
 if(c.type==='collab'){x.stats.collab=(x.stats.collab||0)+1}
+if(SPC[c.type]){const d=SPC[c.type];let extra=0;for(let j=1;j<(d.k||1)&&S.ready.length;j++){const k2=S.ready.reduce((bi,id2,kk)=>price(id2)>price(S.ready[bi])?kk:bi,0),id2=S.ready.splice(k2,1)[0],p2=Math.round(price(id2)*d.m*sb*(1+cardSum('tip')));S.money+=p2;S.earned+=p2;x.run+=p2;S.sold++;extra+=p2}
+x.stats.spc=(x.stats.spc||0)+1;x.pearl=(x.pearl||0)+d.pl;setTimeout(()=>toast(`★ ${d.n}: "${d.say}" · 진주 +${d.pl}${extra?' · 추가 '+won(extra):''}`),600);
+if(c.type==='influ')setTimeout(()=>{const sh=pick(SHIRT);[0,1,2,3].forEach(i=>cust.push(mk({type:'group',shirt:sh,x:206+i*9})))},1500)}
 if(c.type==='gourmet'&&FISH[id])toast(`미식가 리뷰 ★★★★★ "${FISH[id].n} 피쉬앤칩스, 인생 맛집!"`);dirty()}
 function decorCust(c,x,y,t){if(c.type==='vip'){R(x+1,y-2,4,1,'#ffd23f');R(x+1,y-3,1,1,'#ffd23f');R(x+3,y-3,1,1,'#ffd23f');R(x+4,y-3,1,1,'#ffd23f')}
 else if(c.type==='gourmet'){R(x,y-1,6,2,'#c0392b');R(x+4,y-2,1,1,'#c0392b')}
-else if(c.type==='collab'&&c.st!=='out'){if((t*3|0)%2)R(x+2,y-4,2,2,'#ff4fa0')}}
+else if(c.type==='collab'&&c.st!=='out'){if((t*3|0)%2)R(x+2,y-4,2,2,'#ff4fa0')}
+else if(c.type==='boss'){R(x,y-1,6,2,'#f2d04a');R(x+5,y,1,2,'#f2d04a');R(x+2,y+5,2,4,'#ffd23f')}
+else if(c.type==='pres'){R(x+2,y+5,2,1,'#fff');R(x+2,y+6,2,3,'#c0392b');R(x+4,y+6,1,1,'#ffd23f')}
+else if(c.type==='guard'){R(x+1,y+3,4,1,'#000');R(x+5,y+2,1,2,'#888')}
+else if(c.type==='influ'){R(x+6,y+3,1,3,'#ddd');if((t*2|0)%3===0)R(x+7,y+2,2,2,'#fff')}
+else if(c.type==='idol'){R(x+1,y-1,4,1,'#ff8ac8');if((t*3|0)%2){R(x-1,y-3,1,1,'#fff');R(x+6,y-2,1,1,'#ffd23f')}R(x,y+5,6,1,'#ff8ac8')}
+else if(c.type==='sumo'){R(x-1,y+5,8,5,c.skin);R(x-1,y+8,8,2,'#3a2a5a');R(x+2,y-1,2,1,'#111')}
+else if(c.type==='noble'){R(x+1,y-4,4,4,'#111');R(x,y-1,6,1,'#111');R(x+1,y-2,4,1,'#8a1a2a')}
+else if(c.type==='cowboy'){R(x-1,y-1,8,1,'#6a4a2a');R(x+1,y-3,4,2,'#6a4a2a');R(x+2,y+5,2,1,'#ffd23f')}
+else if(c.type==='viking'){R(x,y-2,6,2,'#9aa0a8');R(x-1,y-4,1,2,'#f4f1e8');R(x+6,y-4,1,2,'#f4f1e8');R(x+1,y+4,4,2,'#c86a2a')}
+else if(c.type==='surfer'){R(x-3,y-1,2,12,'#ffb020');R(x-3,y+4,2,1,'#e8542f')}}
 /* 콜라보 말풍선 */
 let PEND={};
 function evtCount(row,k){(PEND[row]=PEND[row]||{v:0,c:0})[k]++}
 function bubbles(){const layer=$('#bubs');if(!layer)return;const alive=new Set();
-cust.forEach(c=>{if(!c.co)return;if(!c.el){const a=document.createElement('a');a.className='bub';a.target='_blank';a.rel='noopener';a.href=String(c.co.url||'#');
+cust.forEach(c=>{if(c.sp&&c.st!=='out'||c.sp&&c.el){if(!c.el){const a=document.createElement('div');a.className='bub sp';a.innerHTML=`<b>★ ${esc(c.sp.n)}</b>${esc(c.sp.say)}`;layer.appendChild(a);c.el=a}alive.add(c.el);c.el.style.left=Math.min(56,Math.max(2,c.x/W*100-8))+'%';c.el.style.opacity=c.x>196||c.st==='out'?0:1;return}if(!c.co)return;if(!c.el){const a=document.createElement('a');a.className='bub';a.target='_blank';a.rel='noopener';a.href=String(c.co.url||'#');
 a.innerHTML=`<b>★ ${esc(c.co.n||'')}</b>${esc(c.co.msg||'')}`;a.addEventListener('click',()=>{evtCount(c.co.row,'c');sfx('tap')});layer.appendChild(a);c.el=a}
 alive.add(c.el);c.el.style.left=Math.min(56,Math.max(2,c.x/W*100-8))+'%';c.el.style.opacity=c.x>196?0:1});
 [...layer.children].forEach(el=>{if(!alive.has(el))el.remove()})}
@@ -2443,7 +2459,7 @@ const ACH=[['first','초보 사장','첫 피쉬앤칩스 판매',()=>S.sold>=1],
 ['s10k','튀김 장인','10,000그릇 판매',()=>S.sold>=1e4],['s100k','튀김의 신','100,000그릇 판매',()=>S.sold>=1e5],['leg','전설을 낚은 자','전설 등급 발견',()=>anyR(4)],
 ['myth','신화 수집가','신화 등급 발견',()=>anyR(5)],['cosmos','우주 정복자','우주 등급 발견',()=>anyR(6)],['dex50','물고기 박사','도감 절반 채우기',()=>seenBase()>=Math.ceil(baseList().length/2)],
 ['dex100','도감 마스터','도감 전부 채우기',()=>seenBase()>=baseList().length],['m1','변이 발견자','변이 물고기 발견',()=>(X().stats.mut||0)>=1],['gold','황금 손','황금 변이 발견',()=>(X().stats.gold||0)>=1],
-['mini50','손맛 장인','수동 낚시 50번 성공',()=>(X().stats.miniOk||0)>=50],['vip10','VIP 전문','특별 손님 10명 대접',()=>(X().stats.vip||0)>=10],['fan','팬 서비스','콜라보 손님 대접',()=>(X().stats.collab||0)>=1],
+['mini50','손맛 장인','수동 낚시 50번 성공',()=>(X().stats.miniOk||0)>=50],['vip10','VIP 전문','특별 손님 10명 대접',()=>(X().stats.vip||0)>=10],['fan','셀럽 맛집','특수 손님 대접',()=>(X().stats.spc||0)+(X().stats.collab||0)>=1],
 ['e1','억대 사장','누적 매출 1억',()=>S.earned>=1e8],['e2','조 단위 재벌','누적 매출 1조',()=>S.earned>=1e12],['hotel','호텔 오너','그랜드 호텔 오픈',()=>S.shop>=5],
 ['space','우주 본점장','우주 본점 오픈',()=>S.shop>=9],['p1','다시 태어난 사장','첫 환생',()=>X().pres>=1],['p5','윤회의 달인','환생 5번',()=>X().pres>=5],
 ['att7','개근상','7일 연속 출석',()=>(attState().streak||0)>=7],['deco','인테리어 고수','수조 장식 모두 구매',()=>DECO.every(o=>X().deco[o.k])],['fant','환상을 본 자','환상 등급 발견',()=>anyR(7)],['br2','해외 진출','첫 분점 오픈',()=>brN()>=2],['br4','글로벌 체인','분점 4개 운영',()=>brN()>=4],['br6','세계 정복','모든 나라에 분점 오픈',()=>brN()>=6]].map(([id,n,d,c])=>({id,n,d,c}));
@@ -2825,7 +2841,7 @@ let qi=0;for(const c of cust){if(c.st==='out'){c.x+=26*dt;c.walk=1;continue}cons
 if(c.x>tx+.5){c.x=Math.max(tx,c.x-26*dt);c.walk=1}else{c.x=tx;c.walk=0}c.w+=dt;
 if(closed){c.st='out';c.happy=0}else if(qi===1&&!c.walk&&canServe(c)){c.b+=dt;if(c.b>.5)serve(c)}
 else if(c.w>pat()){c.st='out';c.happy=-1;sfx('sad')}}
-cust=cust.filter(c=>c.x<212);
+cust=cust.filter(c=>c.st!=='out'||c.x<212);
 for(const s of sw){s.x+=s.vx*dt;const cw=SP[s.id].l.width;if(s.x<5||s.x>195-cw||Math.random()<dt*.05){s.vx=-s.vx;s.x=Math.max(5,Math.min(195-cw,s.x))}s.ph+=dt}
 if(Math.random()<dt*.8)bub.push({x:10+Math.random()*180,y:150,v:6+Math.random()*6});bub.forEach(b=>b.y-=b.v*dt);bub=bub.filter(b=>b.y>121);
 clouds.forEach(c=>{c.x+=dt*2*c.s;if(c.x>W)c.x=-30})}
