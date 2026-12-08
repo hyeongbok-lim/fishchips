@@ -94,7 +94,7 @@ setTimeout(__fcDiag,45000);
 .sync{position:absolute;left:8px;top:8px;font-size:11px;color:#fff;background:#000a;padding:2px 6px;border:2px solid #000}
 </style>
 <div id="app" hidden>
-<header class="top"><div class="logo">Fish <b>&amp;</b> Chips<small id="nick"></small></div><div class="hr"><button class="snd setb" id="setb" aria-label="설정">⚙ 설정</button><div class="money" id="money">₩0</div></div></header>
+<header class="top"><div class="logo">Fish <b>&amp;</b> Chips<small id="nick"></small></div><div class="hr"><button class="snd setb" id="setb" aria-label="설정">⚙ 설정</button><div class="money" id="money">0 G</div></div></header>
 <div id="notice" hidden></div>
 <div class="lft"><div class="stage"><canvas id="cv" width="200" height="160"></canvas><div id="fx"></div><div class="sname" id="sname"></div><div class="sync" id="sync">저장됨</div><div class="env" id="env"></div><div id="bubs"></div><div class="mghint" id="mghint" hidden>수조를 탭해서 직접 낚시해 보세요!</div><button class="fmb" id="fmbtn">낚시 모드</button></div>
 <div class="fmp" id="fmp" hidden><div class="fmi"><b id="fmst">찌를 던져 보세요</b><small id="fmsc">이번 낚시 0마리</small></div><button class="fmcast" id="fmcast">던지기</button><button class="fmx" id="fmx">끝내기</button></div></div>
@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796736215;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796738588;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2204,8 +2204,7 @@ const fryDur=()=>oilT(S.oil)/(SFRY[S.staff]*(1+cardSum('fry'))*(1+buffV('fry')))
 const custInt=()=>shop().ci*pCi(S.promo)/custM();
 const pat=()=>S.staff>=3?50:25;
 const offRate=()=>Math.min(1,(S.staff>=7?1:.8)+cardSum('off'));
-const won=n=>{n=Math.floor(n);const s=n<0?'-':'';n=Math.abs(n);if(n<100000)return s+'₩'+n.toLocaleString('ko-KR');if(n<1e8)return s+'₩'+(n/1e4).toFixed(n<1e6?1:0)+'만';if(n<1e12)return s+'₩'+(n/1e8).toFixed(n<1e10?2:0)+'억';return s+'₩'+(n/1e12).toFixed(2)+'조'};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
+const won=n=>{n=Math.floor(n);const s=n<0?'-':'';n=Math.abs(n);let t;if(n<100000)t=n.toLocaleString('ko-KR');else if(n<1e8)t=(n/1e4).toFixed(n<1e6?1:0)+'만';else if(n<1e12)t=(n/1e8).toFixed(n<1e10?2:0)+'억';else t=(n/1e12).toFixed(2)+'조';return s+t+' G'};const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 window.__fcStage='sprites';
 /* ===== 스프라이트 ===== */
