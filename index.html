@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("native")</script><style>html.native #setm,html.native #pop,html.native #fxo{padding-top:calc(16px + env(safe-area-inset-top))}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())document.documentElement.classList.add("native")</script><style>html.native #setm,html.native #pop,html.native #fxo{padding-top:calc(16px + env(safe-area-inset-top))}html.native .top{top:env(safe-area-inset-top)}html.native body::before{content:;position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0a1426;z-index:61}html.native.ban body::after{content:;position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom) + var(--banh,60px));background:#0a1426;z-index:5}html.native.ban body{padding-bottom:calc(env(safe-area-inset-bottom) + var(--banh,60px))!important}</style>
 <title>Fish & Chips</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.3/dist/galmuri.css">
 <style>
@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796748787;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796748886;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3095,10 +3095,10 @@ if(now-T0<180000||now-interAt<(CFG.interGap||6)*60000||now-lastRw<180000)return;
 let h=null;const done=()=>{interBusy=false;if(SND.bg)SND.bg.gain.value=.5;try{h&&h.remove&&h.remove()}catch(e){}setTimeout(interPrep,5000)};try{Promise.resolve(AM.addListener('interstitialAdDismissed',done)).then(r=>h=r).catch(()=>{})}catch(e){}Promise.resolve().then(()=>AM.showInterstitial()).catch(done)};
 setTimeout(interPrep,60000);
 const BAN_TEST='ca-app-pub-3940256099942544/2934735716';let banOn=false,banBusy=false;
-try{Promise.resolve(AM.addListener('bannerAdSizeChanged',z=>{const h=z&&z.height||0;document.body.style.paddingBottom=banOn&&h?h+'px':''})).catch(()=>{})}catch(e){}
+try{Promise.resolve(AM.addListener('bannerAdSizeChanged',z=>{const h=z&&z.height||0;if(banOn&&h)document.documentElement.style.setProperty('--banh',h+'px')})).catch(()=>{})}catch(e){}
 window.FC_ADS_REFRESH=async function(){if(banBusy)return;const x=S&&S.x||{},want=!!CFG.bannerOn&&running&&!x.noAds&&!((x.noAdUntil||0)>Date.now());if(want===banOn)return;banBusy=true;
-try{if(!amInit)amInit=AM.initialize({});await amInit;if(want){const live=!!CFG.admobLive&&!!CFG.bannerUnit;await AM.showBanner({adId:live?CFG.bannerUnit:BAN_TEST,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:!live});banOn=true}
-else{await AM.removeBanner();banOn=false;document.body.style.paddingBottom=''}}catch(e){}finally{banBusy=false}};
+try{if(!amInit)amInit=AM.initialize({});await amInit;if(want){const live=!!CFG.admobLive&&!!CFG.bannerUnit;await AM.showBanner({adId:live?CFG.bannerUnit:BAN_TEST,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:!live});banOn=true;document.documentElement.classList.add('ban')}
+else{await AM.removeBanner();banOn=false;document.body.style.paddingBottom='';document.documentElement.classList.remove('ban')}}catch(e){}finally{banBusy=false}};
 setInterval(()=>{try{window.FC_ADS_REFRESH()}catch(e){}},30000);setTimeout(()=>{try{window.FC_ADS_REFRESH()}catch(e){}},4000);
 adOpen=async function(mode,banner){if(amBusy)return;if(AD_LEFT<=0){toast('오늘 볼 수 있는 광고를 다 봤어요. 내일 또 와요!');return}amBusy=true;const b=$('#adgo');if(b){b.disabled=true;b.textContent='광고 불러오는 중…'}
 let dis=null;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=!!CFG.admobLive;await AM.prepareRewardVideoAd({adId:live?AD_UNIT:AD_TEST,isTesting:!live});
