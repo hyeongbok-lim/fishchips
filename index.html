@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796749717;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796750101;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2568,7 +2568,7 @@ return {img:CARDI[c.id],n:c.n,col:CR[c.r].c,tag:CR[c.r].n,note,hi:c.r>=2,card:1,
 const s=res.s,slv=g.skins[s.id]|0;let note;if(slv>=CARD_MAX){const bk=SKR[s.r].back;x.pearl+=bk;note=`최대 레벨 · 진주 +${bk}`}else{g.skins[s.id]=slv+1;note=slv?`Lv.${slv+1}로 레벨 업`:'NEW · 꾸미기 탭에서 장착'}
 return {img:skinIcon(s),n:s.n,col:SKR[s.r].c,tag:SKR[s.r].n,note,hi:s.r>=2,score:[1,2,4][s.r],ttl:s.r>=2?'SSR!':''}}
 function doPull(b,n,src){const x=X(),g=G(),td=today();
-if(src==='free'){if(g.freeDay===td){toast('오늘 무료 뽑기는 이미 썼어요');return}g.freeDay=td}
+if(src==='free'){g.freeD=g.freeD||{};if(g.freeD[b]===td||(b==='fish'&&g.freeDay===td&&!g.freeD.fish)){toast('오늘 이 상자의 무료 뽑기는 이미 썼어요');return}g.freeD[b]=td}
 else if(src==='ad'){g.adDay=td}
 else{const cost=n===10?COST10:COST1*n;if(x.pearl<cost){toast(`진주가 부족해요 (필요 ${cost}개)`);return}x.pearl-=cost}
 const out=[];for(let i=0;i<n;i++)out.push(grant(pullOne(b)));
@@ -2582,7 +2582,7 @@ return c.toDataURL()}
 function rateTable(b){if(b==='fish'){return `<table class="dt">${RAR.map((rr,i)=>`<tr><td style="color:${rr.c}">${rr.n}</td><td>${fmtPct(rarP(i,FISH_BOOST))}</td></tr>`).join('')}<tr><td>변이 (반짝이·거대·황금)</td><td>${fmtPct(Math.min(1,.042*4*(1+decoSum('mut')+cardSum('mut'))))}</td></tr></table><p class="hint">같은 등급 안에서는 물고기별로 같은 확률이에요 (이벤트 물고기는 시트의 등장 배수만큼).</p>`}
 if(b==='staff'){const t=CR.reduce((a,c)=>a+c.w,0);return `<table class="dt">${CR.map((c,i)=>{const n=CARDS.filter(z=>z.r===i).length;return `<tr><td style="color:${c.c}">${c.n} (${n}종)</td><td>${c.w}% · 카드당 ${fmtPct(c.w/t/n)}</td></tr>`}).join('')}</table>`}
 const t=SKR.reduce((a,c)=>a+c.w,0);return `<table class="dt">${SKR.map((c,i)=>{const n=SKINS.filter(z=>z.r===i).length;return `<tr><td style="color:${c.c}">${c.n} (${n}종)</td><td>${c.w}% · 스킨당 ${fmtPct(c.w/t/n)}</td></tr>`}).join('')}</table>`}
-function renderQ(){const x=X(),g=G(),td=today(),bn=GB[GTAB],pity=g.pity[GTAB]|0,freeOk=g.freeDay!==td,adOk=g.adDay!==td&&AD_LEFT>0;
+function renderQ(){const x=X(),g=G(),td=today(),bn=GB[GTAB],pity=g.pity[GTAB]|0,freeOk=!((g.freeD||{})[GTAB]===td||(GTAB==='fish'&&g.freeDay===td&&!(g.freeD||{}).fish)),adOk=g.adDay!==td&&AD_LEFT>0;
 let col='';
 if(GTAB==='staff')col=`<h3>내 직원 카드 <small>${Object.keys(g.cards).length}/${CARDS.length}</small></h3><div class="cards">${CARDS.map(c=>{const lv=g.cards[c.id]|0;return `<div class="cd${lv?'':' off'}" style="--c:${CR[c.r].c}"><img src="${CARDI[c.id]}" alt=""><b>${lv?esc(c.n):'???'}</b><small>${CR[c.r].n}${lv?` · Lv.${lv}`:''}</small><small>${c.d} ${buffTxt(c.b,lv)}</small></div>`}).join('')}</div>`;
 else if(GTAB==='skin')col=`<h3>모은 스킨 <small>${Object.keys(g.skins).length}/${SKINS.length} · 장착한 스킨만 능력 적용</small></h3><div class="cards">${SKINS.map(s=>`<div class="cd${g.skins[s.id]?'':' off'}" style="--c:${SKR[s.r].c}"><img src="${skinIcon(s)}" alt=""><b>${g.skins[s.id]?s.n:'???'}</b><small>${SKR[s.r].n} · ${SKK[s.k]}${g.skins[s.id]?` · Lv.${g.skins[s.id]|0}`:''}</small><small>${s.d} ${buffTxt(s.b,g.skins[s.id]|0)}</small></div>`).join('')}</div>`;
@@ -3038,7 +3038,7 @@ if(tab==='a'){const pb=$('#petup');if(pb)pb.disabled=S.money<+pb.dataset.cost}
 if(tab==='b')document.querySelectorAll('[data-bropen]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
 if(tab==='g')document.querySelectorAll('[data-deco]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
 if(tab==='m'&&S.x&&S.x.daily){S.x.daily.m.forEach((q,i)=>{const b=document.querySelector(`[data-mq="${i}"]`),t2=document.querySelector(`[data-mqt="${i}"]`),bt=document.querySelector(`[data-mission="${i}"]`);if(b)b.style.width=q.n/q.g*100+'%';if(t2)t2.textContent=`${MT[q.t].money?won(q.n):q.n} / ${MT[q.t].money?won(q.g):q.g}`;if(bt&&!q.c)bt.disabled=q.n<q.g})}
-if(Date.now()-achT>2000){achT=Date.now();achCheck();const d=daily(),md=$('#mdot');if(md)md.hidden=!(d.m.some(q=>!q.c&&q.n>=q.g)||attState().can);const qd=$('#qdot');if(qd)qd.hidden=G().freeDay===today();const e=ENV(),el=$('#env');if(el)el.textContent=e.label+(e.fx?' · '+e.fx:'')}
+if(Date.now()-achT>2000){achT=Date.now();achCheck();const d=daily(),md=$('#mdot');if(md)md.hidden=!(d.m.some(q=>!q.c&&q.n>=q.g)||attState().can);const qd=$('#qdot');if(qd){const g=G(),td=today(),fd=g.freeD||{};qd.hidden=Object.keys(GB).every(k=>fd[k]===td||(k==='fish'&&g.freeDay===td))}const e=ENV(),el=$('#env');if(el)el.textContent=e.label+(e.fx?' · '+e.fx:'')}
 bubbles();fmTick()}
 function loadRank(){call('apiRanking').then(r=>{rankData=r||[];if(tab==='d')dirty()}).catch(()=>{rankData=[]})}
 
