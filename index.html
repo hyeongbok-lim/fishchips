@@ -130,6 +130,7 @@ h3:first-child{margin-top:4px}h3 small{color:var(--dim);font-size:13px}
 .brsum{padding:10px 12px;margin-top:10px}.brsum small{display:block;font-size:11px;color:#9ab}.brsum b{font-weight:400;font-size:18px}.brsum.chain b{font-size:15px;display:block;margin:3px 0}
 .brl{display:grid;gap:10px}@media (min-width:640px){.brl{grid-template-columns:1fr 1fr}}.brc{padding:10px 12px;display:grid;gap:6px}.brc.on{box-shadow:inset 0 0 0 3px #ffd23f}.brc.lock{opacity:.6}
 .brh{display:flex;gap:10px;align-items:center}.brh b{font-weight:400;font-size:15px}.brh b small{display:inline;color:#9ab}.brf{display:flex;flex-wrap:wrap;gap:4px}.brf img{height:16px;width:auto;image-rendering:pixelated}.brp{color:#9fe0a0!important}
+.buy[data-buy]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .spl{display:grid;gap:6px;margin-top:8px}.spb{display:flex;align-items:center;gap:8px;text-align:left;min-height:44px;padding:4px 8px;background:#0a1426;border:2px solid #000;box-shadow:inset 0 0 0 2px var(--c);color:#fff}
 .spb img{width:32px;height:28px}.spb b{font-weight:400;display:block;font-size:13px}.spb small{color:#9fe0a0!important;font-size:11px!important}.sph{margin-top:6px}.pneed{margin-top:3px;line-height:1.5}
 .bfs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.bf{font-size:11px;background:#2a1a40;border:1px solid #c070ff;color:#e0c0ff;padding:1px 6px}
@@ -1997,7 +1998,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796723292;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796723552;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2900,6 +2901,12 @@ $('#b').innerHTML=h+'</div><p class="hint">분점을 옮기면 그 나라 바다
 window.__fcS=()=>S;window.__fcD=()=>({BR,SHOP,upCost,brPack,brFresh,brLoad,incomePerSec,brPassOne,curBr});
 
 /* ===== UI ===== */
+function buyUp(k,quiet){const c=upCost(k,S[k]+1),u=UPS.find(x=>x.k===k);if(c===undefined||S.money<c)return false;S.money-=c;S[k]++;if(!quiet)toast(`${u.t} ▶ ${u.n(S[k])}!`);sfx('up');render();return true}
+let HB=null;function holdStop(){if(!HB)return;clearTimeout(HB.t);const n=HB.n,k=HB.k;HB=null;if(n>1){const u=UPS.find(x=>x.k===k);toast(`${u.t} ${n}단계 업그레이드! ▶ ${u.n(S[k])}`)}if(n)sync()}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;e.preventDefault();holdStop();const k=b.dataset.buy;HB={k,n:0,t:0};
+if(buyUp(k))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}
+let d=380;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(60,d*.8);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)});
+['pointerup','pointercancel','blur'].forEach(ev=>window.addEventListener(ev,holdStop));
 let relArm=false,relT=0;let isDirty=true,tab='k',rankData=null;const dirty=()=>isDirty=true;
 function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0);let h=`<div class="potbox box${pv<1?' empty':''}"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}</b><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.n} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>${FB&&FB.native?`보상 ${won(adReward(30))} + 진주 3`:`긴 광고일수록 보상이 커요 · 1초당 ${won(incomePerSec()*AD_K)}`} · 오늘 ${AD_LEFT}회 남음</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
 for(let i=0;i<sl;i++){const f=S.fry[i]&&FISH[S.fry[i].id]?S.fry[i]:null;h+=f?`<div class="slot box"><img src="${ICON[f.id]}" width="${Math.min(64,SP[f.id].l.width*2)}" alt=""><div><b>${FISH[f.id].n} 피쉬앤칩스</b><div class="bar"><i data-p="${i}"></i></div></div></div>`:`<div class="slot box empty">비어 있음</div>`}
@@ -2941,7 +2948,7 @@ function goTab(k){tab=k;sfx('tap');document.querySelectorAll('.tabs button').for
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)goTab(b.dataset.tab)});
 $('main').addEventListener('change',e=>{if(e.target.id==='titleSel'){X().title=e.target.value;toast(`칭호를 「${e.target.value}」(으)로 바꿨어요`);sync()}});
 $('main').addEventListener('click',e=>{const f=e.target.closest('[data-fry]');if(f){if(startFry(f.dataset.fry))toast(`${FISH[f.dataset.fry].n} 튀기는 중!`);return}
-const b=e.target.closest('[data-buy]');if(b){const k=b.dataset.buy,c=upCost(k,S[k]+1),u=UPS.find(x=>x.k===k);if(c!==undefined&&S.money>=c){S.money-=c;S[k]++;toast(`${u.t} ▶ ${u.n(S[k])}!`);sfx('up');render();sync()}return}
+const b=e.target.closest('[data-buy]');if(b){if(e.detail===0&&buyUp(b.dataset.buy))sync();return}
 if(e.target.closest('#adgo')){sfx('tap');adOpen('money');return}
 const gt2=e.target.closest('[data-goto]');if(gt2){goTab(gt2.dataset.goto);return}
 if(e.target.closest('#petup')){const l=petLv(),c=petCost(l);if(l<PET_MAX&&S.money>=c){S.money-=c;X().petLv=l+1;toast(`어항 확장! 이제 ${petCap()}마리까지 키울 수 있어요`);sfx('up');AQ.sig='';render();sync()}return}
