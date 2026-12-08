@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796743670;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796743836;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2817,8 +2817,8 @@ $('#adclaim').addEventListener('click',adClaim);$('#adx').addEventListener('clic
 function startFry(id,auto){if(S.fry.length>=shop().slots){if(!auto)toast('튀김기가 꽉 찼어요');return false}if(!S.inv[id])return false;S.inv[id]--;if(!S.inv[id])delete S.inv[id];S.fry.push({id:+id,t:0});sfx('sizzle',auto);dirty();return true}
 function autoFry(){while(S.fry.length<shop().slots&&S.ready.length+S.fry.length<MAXR+shop().slots){const ids=Object.keys(S.inv).filter(id=>FISH[id]&&S.inv[id]-(HOLD[id]||0)>0);if(!ids.length)break;ids.sort((a,b)=>FISH[b].p-FISH[a].p);if(!startFry(ids[0],1))break}}
 function update(dt){
-if(Math.random()<dt*discRate())discover();mgTick(dt);potTick(dt);brTick(dt);if((consTick.t=(consTick.t||0)+dt)>1){consTick.t=0;consTick()}
-const closed=!!(S.x&&S.x.closed);if(S.staff>=1&&!closed)autoFry();
+const closed=!!(S.x&&S.x.closed);if(!closed&&Math.random()<dt*discRate())discover();mgTick(dt);potTick(dt);brTick(dt);if((consTick.t=(consTick.t||0)+dt)>1){consTick.t=0;consTick()}
+if(S.staff>=1&&!closed)autoFry();
 const d=fryDur();S.fry.forEach(f=>f.t=Math.min(d,f.t+dt));
 for(let i=0;i<S.fry.length;i++)if(S.fry[i].t>=d&&S.ready.length<MAXR){S.ready.push(S.fry[i].id);S.fry.splice(i,1);i--;sfx('ding');dirty()}
 custT+=dt;const act=cust.filter(c=>c.st!=='out');
@@ -2832,7 +2832,7 @@ for(const s of sw){s.x+=s.vx*dt;const cw=SP[s.id].l.width;if(s.x<5||s.x>195-cw||
 if(Math.random()<dt*.8)bub.push({x:10+Math.random()*180,y:150,v:6+Math.random()*6});bub.forEach(b=>b.y-=b.v*dt);bub=bub.filter(b=>b.y>121);
 clouds.forEach(c=>{c.x+=dt*2*c.s;if(c.x>W)c.x=-30})}
 function offline(sec){consTick();sec=Math.min(sec,offCap());if(sec<20)return;const brCash=Math.round(brPassive(true).v*sec);
-let potAvail=(X().pot||0)+potRate(S.potato||0)*sec;let n=Math.min(5000,Math.floor(sec*discRate()+Math.random())),got=0,cash=0,rel=0,best=-1,sold=0;
+let potAvail=(X().pot||0)+potRate(S.potato||0)*sec;let n=X().closed?0:Math.min(5000,Math.floor(sec*discRate()+Math.random())),got=0,cash=0,rel=0,best=-1,sold=0;
 const cap=S.staff>=1&&!X().closed?Math.floor(sec*Math.min(1/custInt(),shop().slots/fryDur())):0;
 for(let i=0;i<n;i++){const id=mutate(roll(),1);S.seen[id]=1;S.seen[id%1000]=1;S.caught[id]=(S.caught[id]||0)+1;if(best<0||FISH[id].r>FISH[best].r)best=id;
 if(sold<cap){const nd=potNeed(id),hv=Math.min(nd,Math.floor(potAvail));potAvail-=hv;cash+=Math.round(price(id)*offRate()*(.5+.5*hv/nd));S.sold++;sold++}else if(!(id<1000&&X().autoRel!=null&&X().autoRel!==''&&FISH[id].r<=+X().autoRel)&&invCount()<tankCap()){S.inv[id]=(S.inv[id]||0)+1;got++}else rel++}
@@ -2967,7 +2967,7 @@ if(buyUp(k))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 
 let d=380;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(60,d*.8);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)});
 ['pointerup','pointercancel','blur'].forEach(ev=>window.addEventListener(ev,holdStop));
 let relArm=false,relT=0;let isDirty=true,tab='k',rankData=null;const dirty=()=>isDirty=true;
-function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0),cl=!!X().closed;let h=`<button class="openb box${cl?' cl':''}" id="openb"><b>${cl?'휴업 중':'영업 중'}</b><small>${cl?'손님을 받지 않고 물고기는 수조에 모여요 · 눌러서 영업 재개':'눌러서 잠시 휴업 · 낚시는 계속돼요'}</small><i>${cl?'▶ 영업 재개':'⏸ 일시정지'}</i></button><div class="potbox box${pv<1?' empty':''}"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}</b><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.n} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>${FB&&FB.native?`보상 ${won(adReward(30))} + 진주 3`:`긴 광고일수록 보상이 커요 · 1초당 ${won(incomePerSec()*AD_K)}`} · 오늘 ${AD_LEFT}회 남음</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
+function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0),cl=!!X().closed;let h=`<button class="openb box${cl?' cl':''}" id="openb"><b>${cl?'휴업 중':'영업 중'}</b><small>${cl?'손님도 낚시도 쉬어요 · 눌러서 영업 재개':'눌러서 잠시 휴업 · 손님과 낚시가 멈춰요'}</small><i>${cl?'▶ 영업 재개':'⏸ 일시정지'}</i></button><div class="potbox box${pv<1?' empty':''}"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}</b><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.n} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>${FB&&FB.native?`보상 ${won(adReward(30))} + 진주 3`:`긴 광고일수록 보상이 커요 · 1초당 ${won(incomePerSec()*AD_K)}`} · 오늘 ${AD_LEFT}회 남음</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
 for(let i=0;i<sl;i++){const f=S.fry[i]&&FISH[S.fry[i].id]?S.fry[i]:null;h+=f?`<div class="slot box"><img src="${ICON[f.id]}" width="${Math.min(64,SP[f.id].l.width*2)}" alt=""><div><b>${FISH[f.id].n} 피쉬앤칩스</b><div class="bar"><i data-p="${i}"></i></div></div></div>`:`<div class="slot box empty">비어 있음</div>`}
 h+=`</div><h3>완성된 피쉬앤칩스 <small>${S.ready.length}/${MAXR}</small></h3><div class="ready box">${S.ready.length?S.ready.filter(id=>FISH[id]).map(id=>`<span class="dish" style="--c:${RAR[FISH[id].r].c}"><img src="${CONEU}" width="24" alt=""><span>${won(price(id))}</span></span>`).join(''):'<span class="hint">아직 없어요. 수조의 물고기를 튀겨주세요</span>'}</div>`;
 const ids=Object.keys(S.inv).filter(id=>FISH[id]).sort((a,b)=>FISH[b].p-FISH[a].p);
@@ -3020,7 +3020,7 @@ const bo=e.target.closest('[data-bropen]');if(bo){openBr(bo.dataset.bropen);retu
 const spb=e.target.closest('[data-spot]');if(spb){useSpot(spb.dataset.spot);return}
 const rl=e.target.closest('[data-rel]');if(rl){const id=rl.dataset.rel;if(S.inv[id]>(HOLD[id]||0)){S.inv[id]--;if(!S.inv[id])delete S.inv[id];sfx('tap');toast(`${FISH[id].n} 1마리를 바다로 돌려보냈어요`);relArm=false;dirty()}else toast('이펙트에서 고르는 중인 물고기예요');return}
 if(e.target.closest('#relall')){if(!relArm){relArm=true;sfx('tap');dirty();clearTimeout(relT);relT=setTimeout(()=>{relArm=false;dirty()},4000);return}relArm=false;let n=0;for(const id in S.inv){const k=S.inv[id]-(HOLD[id]||0);if(k>0){n+=k;S.inv[id]-=k;if(!S.inv[id])delete S.inv[id]}}sfx('ding');toast(`${n}마리를 전부 바다로 돌려보냈어요`);for(let i=0;i<12;i++)bub.push({x:20+Math.random()*160,y:150,v:8+Math.random()*8});dirty();sync();return}
-if(e.target.closest('#keepall')){keepAll();return}if(e.target.closest('#openb')){const x=X();x.closed=!x.closed;sfx('tap');toast(x.closed?'가게를 잠시 닫았어요 · 잡은 물고기는 수조에 모여요':'다시 영업을 시작해요!');dirty();sync();return}const kp=e.target.closest('[data-keep]');if(kp){keepFish(kp.dataset.keep);return}
+if(e.target.closest('#keepall')){keepAll();return}if(e.target.closest('#openb')){const x=X();x.closed=!x.closed;sfx('tap');toast(x.closed?'가게를 잠시 닫았어요 · 손님도 낚시도 쉬어요':'다시 영업을 시작해요!');dirty();sync();return}const kp=e.target.closest('[data-keep]');if(kp){keepFish(kp.dataset.keep);return}
 const up=e.target.closest('[data-unpet]');if(up){releasePet(up.dataset.unpet);return}
 const dk=e.target.closest('[data-deco]');if(dk){const o=DECO.find(z=>z.k===dk.dataset.deco);if(o&&S.money>=o.cost&&!X().deco[o.k]){S.money-=o.cost;X().deco[o.k]=1;toast(`${o.n} 설치 완료! ${o.d}`);sfx('up');render();sync()}return}
 const gt=e.target.closest('[data-gtab]');if(gt){GTAB=gt.dataset.gtab;sfx('tap');render();return}
