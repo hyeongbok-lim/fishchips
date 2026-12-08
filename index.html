@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796741339;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796741442;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2080,7 +2080,9 @@ function unlock(){const c=actx();if(!c)return;
 if(!SND.unlocked){try{const b=c.createBufferSource();b.buffer=c.createBuffer(1,1,22050);b.connect(c.destination);b.start(0);SND.unlocked=true}catch(e){}}
 if(c.state!=='running'&&SND.mode!==2)c.resume().then(sndLabel).catch(()=>{});setTimeout(sndLabel,120)}
 ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){SND.c.suspend().catch(()=>{})}else if(SND.c.state!=='running'&&SND.mode!==2)SND.c.resume().catch(()=>{})});
+let sndHidAt=0;function sndFresh(){const o=SND.c;SND.c=null;SND.unlocked=false;seqT=0;try{o&&o.close()}catch(e){}if(SND.mode!==2)actx();sndLabel()}
+document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){sndHidAt=Date.now();SND.c.suspend().catch(()=>{})}else if(SND.mode!==2){if(Date.now()-sndHidAt>1500)sndFresh();else if(SND.c.state!=='running')SND.c.resume().catch(()=>{})}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&SND.c&&SND.mode!==2)sndFresh()});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
