@@ -273,6 +273,8 @@ main{padding:16px 18px 48px}
 @keyframes shk2{10%{transform:translate(-8px,4px)}20%{transform:translate(7px,-5px)}30%{transform:translate(-6px,-3px)}40%{transform:translate(6px,5px)}55%{transform:translate(-4px,2px)}70%{transform:translate(3px,-2px)}85%{transform:translate(-2px,1px)}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#0a1426;border:3px solid #000;box-shadow:inset 0 0 0 2px #2a4677;padding:8px 14px;font-size:14px;transition:.25s;z-index:8;white-space:nowrap;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!important;transform:translate(-50%,-14px);white-space:normal;max-width:92vw;text-align:center}html body #toast#toast.on{transform:translate(-50%,0)}html body #toast#toast *{pointer-events:none}
+#pop.pass{pointer-events:none;background:#0005}#pop.pass button{pointer-events:auto}
 </style>
 <style>
 .adbox{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;box-shadow:inset 0 0 0 2px #c070ff}
@@ -2005,7 +2007,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796754692;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796754905;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2920,7 +2922,8 @@ function floater(txt,x,y,col){const e=document.createElement('div');e.className=
 let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)}
 let popQ=[],popOpen=false,popT;
 function showPop(html,stay){if(!stay){const n=popQ.filter(q=>!q[1]).length;if(n>=2)popQ.splice(popQ.findIndex(q=>!q[1]),1)}popQ.push([html,stay]);if(!popOpen)nextPop()}
-function nextPop(){const it=popQ.shift(),p=$('#pop');if(!it){p.hidden=true;popOpen=false;return}popOpen=true;p.innerHTML=it[0];p.hidden=false;clearTimeout(popT);if(!it[1])popT=setTimeout(nextPop,3200)}
+function nextPop(){const it=popQ.shift(),p=$('#pop');if(!it){p.hidden=true;popOpen=false;return}popOpen=true;p.innerHTML=it[0];p.hidden=false;p.classList.toggle('pass',!it[1]);clearTimeout(popT);if(!it[1])popT=setTimeout(nextPop,2200)}
+['touchstart','mousedown'].forEach(ev=>document.addEventListener(ev,e=>{const p=$('#pop');if(p&&!p.hidden&&p.classList.contains('pass')&&!e.target.closest('#pop button')){clearTimeout(popT);popQ=popQ.filter(q=>q[1]);nextPop()}},{capture:true,passive:true}));
 $('#pop').addEventListener('click',e=>{const up=e.target.closest('[data-unpet]');if(up)releasePet(up.dataset.unpet);clearTimeout(popT);nextPop()});
 const fishPop=(id,isNew,full,label)=>{const f=FISH[id],r=RAR[f.r],v=Math.floor(id/1000);return `<div class="pc" style="--c:${v?VAR[v].c:r.c}"><div class="rays"></div>${label?`<p class="r" style="color:#fff">${label}</p>`:''}<p class="nm">${f.n}</p><p class="r">${r.n}${v?` · <b style="color:${VAR[v].c}">${VAR[v].n.trim()} 변이 ×${VAR[v].m}</b>`:''}${f.ev?' · 이벤트':''}</p><img src="${ICON[id]}" alt=""><p class="new">${isNew?'NEW':''}</p><p>피쉬앤칩스 판매가 ${won(price(id))}</p>${full?'<p class="w">수조가 가득 차서 놓아줬어요</p>':''}<small>탭해서 닫기</small></div>`};
 
