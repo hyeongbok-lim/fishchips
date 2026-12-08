@@ -81,7 +81,7 @@ setTimeout(__fcDiag,45000);
 .bub{position:absolute;top:36%;pointer-events:auto;display:block;width:42%;max-width:190px;background:#fff;color:#1a1a2a;border:2px solid #000;padding:4px 7px;font-size:11px;line-height:1.35;text-decoration:none;box-shadow:2px 2px 0 #000;transition:left .2s linear}.bub.sp{pointer-events:none;background:#fff8d8;box-shadow:2px 2px 0 #000,inset 0 0 0 2px #ffd23f}.bub.sp b{color:#a0700a}
 .bub b{display:block;color:#ff4fa0;font-weight:400}
 .bub::after{content:"";position:absolute;left:12px;bottom:-7px;border:5px solid transparent;border-top-color:#000}
-.mghint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#ffd23f;color:#1a1200;border:2px solid #000;font-size:12px;padding:3px 8px;white-space:nowrap;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
+.mghint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#ffd23f;color:#1a1200;border:2px solid #000;font-size:12px;padding:3px 8px;white-space:normal;max-width:92%;width:max-content;text-align:center;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
 .mghint[hidden]{display:none}
 .stage.bitef::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 4px #ff4f6a,inset 0 0 40px rgba(255,79,106,.5);animation:fl .6s ease-out forwards}
 .fmb{position:absolute;right:8px;top:34px;min-height:36px;padding:4px 10px;background:#2bb3a3;color:#fff;border:2px solid #000;box-shadow:inset -2px -2px 0 #1a7a70;font-size:12px}
@@ -2018,7 +2018,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796756932;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796757580;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2785,7 +2785,7 @@ m.hidden=false;sfx('tap');mailRender()}
 function visitLeave(){VISIT=null;AQ.sw.forEach(s=>s.el&&s.el.remove());AQ.sw=[];AQ.sig='';sfx('tap');renderA()}
 let VTAB='f';
 const vAgo=t=>{if(!t)return'';const m2=Math.floor((Date.now()-t)/60000);return m2<1?'방금':m2<60?m2+'분 전':m2<1440?Math.floor(m2/60)+'시간 전':Math.floor(m2/1440)+'일 전'};
-async function visitOpen(){if(!window.FBX||!FBX.visitList){toast('놀러가기는 로그인한 온라인 게임에서만 돼요');return}let m=$('#visitm');if(!m){m=document.createElement('div');m.id='visitm';m.innerHTML='<div class="box vbox"><div class="vhd"><b>🏠 놀러가기 · 친구</b><button id="vx" aria-label="닫기">✕</button></div><div class="fcode"><span>내 친구 코드 <b id="mycode"></b></span><button id="fccopy">복사</button></div><div class="gbw"><input id="fcin" maxlength="9" placeholder="친구 코드 입력" autocapitalize="characters"><button class="buy" id="fcadd">친구 요청</button></div><div class="rkt" style="grid-template-columns:1fr 1fr"><button data-vtab="f">👥 친구</button><button data-vtab="r">🕒 최근 사장님</button></div><div id="vlist"></div></div>';document.body.appendChild(m);
+async function visitOpen(){if(!window.FBX||!FBX.visitList){toast('놀러가기는 로그인한 온라인 게임에서만 돼요');return}if(!(X().friends||[]).length)VTAB='r';let m=$('#visitm');if(!m){m=document.createElement('div');m.id='visitm';m.innerHTML='<div class="box vbox"><div class="vhd"><b>🏠 놀러가기 · 친구</b><button id="vx" aria-label="닫기">✕</button></div><div class="fcode"><span>내 친구 코드 <b id="mycode"></b></span><button id="fccopy">복사</button></div><div class="gbw"><input id="fcin" maxlength="9" placeholder="친구 코드 입력" autocapitalize="characters"><button class="buy" id="fcadd">친구 요청</button></div><div class="rkt" style="grid-template-columns:1fr 1fr"><button data-vtab="f">👥 친구</button><button data-vtab="r">🕒 최근 사장님</button></div><div id="vlist"></div></div>';document.body.appendChild(m);
 m.addEventListener('click',async e=>{if(e.target===m||e.target.closest('#vx')){m.hidden=true;return}
 const vt=e.target.closest('[data-vtab]');if(vt){VTAB=vt.dataset.vtab;sfx('tap');visitList();return}
 if(e.target.closest('#fccopy')){const c=FBX.myCode();try{await navigator.clipboard.writeText(c);toast(`친구 코드 ${c} 복사했어요`)}catch(err){toast(`내 친구 코드: ${c}`)}return}
