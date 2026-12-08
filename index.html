@@ -131,6 +131,7 @@ h3:first-child{margin-top:4px}h3 small{color:var(--dim);font-size:13px}
 .brl{display:grid;gap:10px}@media (min-width:640px){.brl{grid-template-columns:1fr 1fr}}.brc{padding:10px 12px;display:grid;gap:6px}.brc.on{box-shadow:inset 0 0 0 3px #ffd23f}.brc.lock{opacity:.6}
 .brh{display:flex;gap:10px;align-items:center}.brh b{font-weight:400;font-size:15px}.brh b small{display:inline;color:#9ab}.brf{display:flex;flex-wrap:wrap;gap:4px}.brf img{height:16px;width:auto;image-rendering:pixelated}.brp{color:#9fe0a0!important}
 .buy[data-buy]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+html,button,summary,[data-tab],[data-buy]{touch-action:manipulation}*{-webkit-tap-highlight-color:transparent}button:active:not(:disabled),summary:active,[data-tab]:active{filter:brightness(1.25);transform:translateY(1px)}
 .wt{font-style:normal;font-size:11px;background:#ff5a5a;color:#fff;padding:1px 5px;margin-left:4px;vertical-align:2px}.up.wall{box-shadow:inset 0 0 0 2px #ff5a5a}.wn{font-size:11px;color:#ffb0a0;margin:6px 0}
 .up.cons{box-shadow:inset 0 0 0 2px #ffb020}.buy.skip{background:#7a3ad8;color:#fff;box-shadow:inset -3px -3px 0 #4a1a90}
 .iapl{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.iapb{position:relative;display:grid;justify-items:center;gap:2px;padding:12px 6px 8px;background:#1b1240;border:3px solid #000;box-shadow:inset 0 0 0 2px #c070ff;color:#fff;font:inherit}.iapb:disabled{opacity:.55}
@@ -2004,7 +2005,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796754539;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796754692;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2876,9 +2877,9 @@ return `<svg viewBox="0 0 260 260" width="100%" style="max-width:300px"><circle 
 let roulBusy=false,roulAng=0;
 function roulOpen(){let m=$('#roulm');if(!m){m=document.createElement('div');m.id='roulm';m.innerHTML=`<div class="box rbox"><div class="vhd"><b>🎡 오늘의 행운 룰렛</b><button id="rx" aria-label="닫기">✕</button></div><div class="rwrap"><div class="rptr"></div>${roulSvg()}</div><p class="hint" id="rinfo"></p><div class="rbtns"><button class="buy" id="rfree">무료로 돌리기</button><button class="buy adp" id="rad">광고 보고 1번 더</button></div></div>`;document.body.appendChild(m);
 m.addEventListener('click',e=>{if(roulBusy)return;if(e.target===m||e.target.closest('#rx')){m.hidden=true;return}if(e.target.closest('#rfree')){const st=roulSt();if(st.free)return;st.free=1;roulSpin();return}
-if(e.target.closest('#rad')){const st=roulSt();if(st.ad||!st.free)return;adOpen('roul')}})}
+if(e.target.closest('#rad')){const st=roulSt();if(st.ad||!st.free||Date.now()-RADP<20000)return;RADP=Date.now();$('#rad').disabled=true;adOpen('roul')}})}
 m.hidden=false;sfx('tap');roulUi()}
-let roulRes='';function roulUi(){const st=roulSt(),f=$('#rfree'),a=$('#rad'),i=$('#rinfo');if(!f)return;f.disabled=!!st.free||roulBusy;f.textContent=st.free?'오늘 무료 완료':'무료로 돌리기';a.disabled=!st.free||!!st.ad||roulBusy;a.textContent=st.ad?'광고 룰렛 완료':'📺 광고 보고 1번 더';i.innerHTML=(roulRes?`<b class="rres">${esc(roulRes)}</b><br>`:'')+(st.free&&st.ad?'오늘 룰렛을 다 돌렸어요. 내일 또 와요!':'하루에 무료 1번, 광고 보고 1번 더 돌릴 수 있어요')}
+let roulRes='',RADP=0;function roulUi(){const st=roulSt(),f=$('#rfree'),a=$('#rad'),i=$('#rinfo');if(!f)return;f.disabled=!!st.free||roulBusy;f.textContent=st.free?'오늘 무료 완료':'무료로 돌리기';a.disabled=!st.free||!!st.ad||roulBusy||Date.now()-RADP<20000;a.textContent=st.ad?'광고 룰렛 완료':'📺 광고 보고 1번 더';i.innerHTML=(roulRes?`<b class="rres">${esc(roulRes)}</b><br>`:'')+(st.free&&st.ad?'오늘 룰렛을 다 돌렸어요. 내일 또 와요!':'하루에 무료 1번, 광고 보고 1번 더 돌릴 수 있어요')}
 function roulPick(){const tot=RSEG.reduce((a,o)=>a+o.w,0);let u=Math.random()*tot;for(let i=0;i<RSEG.length;i++){u-=RSEG[i].w;if(u<0)return i}return 0}
 function roulSpin(){const m=$('#roulm');if(!m){roulOpen();setTimeout(roulSpin,300);return}m.hidden=false;const idx=roulPick(),n=RSEG.length,seg=360/n,target=360-(idx*seg+seg/2)+(Math.random()-.5)*seg*.6;
 roulRes='';roulAng=Math.ceil(roulAng/360)*360+360*6+target;roulBusy=true;roulUi();const w=$('#rwheel');w.style.transition='transform 4.2s cubic-bezier(.12,.6,.1,1)';w.style.transform=`rotate(${roulAng}deg)`;
@@ -2959,7 +2960,7 @@ const cb=$('#adclaim');if(p>=1){AD.done=true;cb.disabled=false;cb.textContent=AD
 function adClose(){if(AD&&AD.player){try{AD.player.destroy()}catch(e){}}AD=null;$('#advid').innerHTML='';$('#adm').hidden=true;if(SND.bg)SND.bg.gain.value=.5;dirty()}
 let AD_MODE_R=null;async function adClaim(){if(!AD||!AD.done)return;const cb=$('#adclaim');cb.disabled=true;cb.textContent='보상 확인 중…';AD_MODE_R=AD.mode;const gm=AD.mode==='gacha'||AD.mode==='roul',bn=AD.banner,amt=gm?0:adReward(AD.sec);
 let r;try{r=await call('apiAdClaim',TOKEN,AD.ticket,amt)}catch(e){r={err:'서버 연결에 실패했어요'}}
-if(r&&r.ok){AD_LEFT=r.left;adClose();if(AD_MODE_R==='roul'){AD_MODE_R=null;roulSt().ad=1;roulSpin();return}if(gm){doPull(bn,1,'ad');return}S.money+=amt;X().pearl=(X().pearl||0)+3;sfx('up');floater('+'+won(amt),100,60,'#c070ff');toast(`광고 보상 ${won(amt)} · 진주 +3`);sync()}
+if(r&&r.ok){AD_LEFT=r.left;adClose();if(AD_MODE_R==='roul'){AD_MODE_R=null;RADP=0;if(roulSt().ad){toast('오늘 광고 룰렛은 이미 돌렸어요');return}roulSt().ad=1;roulSpin();return}if(gm){doPull(bn,1,'ad');return}S.money+=amt;X().pearl=(X().pearl||0)+3;sfx('up');floater('+'+won(amt),100,60,'#c070ff');toast(`광고 보상 ${won(amt)} · 진주 +3`);sync()}
 else{toast(r&&r.err||'보상을 받지 못했어요');if(r&&r.left===0)AD_LEFT=0;cb.disabled=false;cb.textContent='다시 시도'}}
 $('#adclaim').addEventListener('click',adClaim);$('#adx').addEventListener('click',()=>{adClose();toast('보상 없이 닫았어요')});
 
@@ -3123,7 +3124,11 @@ let d=260;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.
 let TH=null;function holdBegin(k){holdStop();HB={k,n:0,t:0};if(buyUp(k,true))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}buzz(8);let d=200;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.72);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)}
 document.addEventListener('touchstart',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||Date.now()-lastPD<80)return;const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,on:false};TH.timer=setTimeout(()=>{if(!TH)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},300)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){clearTimeout(TH.timer);TH=null}},{passive:true});
-['touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true}));
+document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);const T=TH;TH=null;lastPD=Date.now();if(T.on){holdStop();return}if(e.cancelable)e.preventDefault();const k=T.k;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}},{passive:false});
+document.addEventListener('touchcancel',()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true});
+let FT=null;document.addEventListener('touchstart',e=>{const b=e.target.closest('button,summary,[data-tab]');FT=(!b||b.matches('[data-buy]')||b.disabled||e.touches.length>1)?null:{b,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true,capture:true});
+document.addEventListener('touchmove',e=>{if(!FT)return;const t=e.touches[0];if(Math.abs(t.clientX-FT.x)+Math.abs(t.clientY-FT.y)>10)FT=null},{passive:true,capture:true});
+document.addEventListener('touchend',e=>{const f=FT;FT=null;if(!f||Date.now()-f.t>600||!f.b.isConnected||f.b.disabled)return;const t=e.changedTouches[0],el=document.elementFromPoint(t.clientX,t.clientY);if(!el||!f.b.contains(el))return;if(e.cancelable)e.preventDefault();f.b.click()},{passive:false,capture:true});
 let relArm=false,relT=0;let isDirty=true,tab='k',rankData=null;const dirty=()=>isDirty=true;
 function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0),cl=!!X().closed;let h=`<button class="openb box${cl?' cl':''}" id="openb"><b>${cl?'휴업 중':'영업 중'}</b><small>${cl?'손님도 낚시도 쉬어요 · 눌러서 영업 재개':'눌러서 잠시 휴업 · 손님과 낚시가 멈춰요'}</small><i>${cl?'▶ 영업 재개':'⏸ 일시정지'}</i></button><div class="potbox box${pv<1?' empty':''}"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}</b><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.n} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>${FB&&FB.native?`보상 ${won(adReward(30))} + 진주 3`:`긴 광고일수록 보상이 커요 · 1초당 ${won(incomePerSec()*AD_K)}`}</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
 for(let i=0;i<sl;i++){const f=S.fry[i]&&FISH[S.fry[i].id]?S.fry[i]:null;h+=f?`<div class="slot box"><img src="${ICON[f.id]}" width="${Math.min(64,SP[f.id].l.width*2)}" alt=""><div><b>${FISH[f.id].n} 피쉬앤칩스</b><div class="bar"><i data-p="${i}"></i></div></div></div>`:`<div class="slot box empty">비어 있음</div>`}
@@ -3248,7 +3253,7 @@ let dis=null;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=!!C
 if(SND.bg)SND.bg.gain.value=0;const dismissed=new Promise(r=>{AM.addListener('onRewardedVideoAdDismissed',()=>r(null)).then(h=>dis=h)});const show=AM.showRewardVideoAd().catch(()=>null);
 let rw=await Promise.race([show,dismissed]);if(!rw)rw=await Promise.race([show,new Promise(r=>setTimeout(()=>r(null),1200))]);
 if(!rw){toast('광고를 끝까지 봐야 보상을 받아요');return}const gm=mode==='gacha'||mode==='roul',amt=gm?0:adReward(30);const r=await FB.adClaim(String(Date.now()-60000),amt,live?'AdMob':'AdMob 테스트');
-if(!r||!r.ok){toast((r&&r.err)||'보상을 받지 못했어요');return}lastRw=Date.now();AD_LEFT=r.left;if(mode==='roul'){roulSt().ad=1;sync();toast('🎡 광고 보상! 룰렛을 돌려요');setTimeout(()=>{try{roulOpen();roulSpin()}catch(e){roulGive(RSEG[roulPick()])}},400);return}if(gm){doPull(banner,1,'ad');return}
+if(!r||!r.ok){toast((r&&r.err)||'보상을 받지 못했어요');return}lastRw=Date.now();AD_LEFT=r.left;if(mode==='roul'){try{RADP=0}catch(e){}if(roulSt().ad){toast('오늘 광고 룰렛은 이미 돌렸어요');return}roulSt().ad=1;sync();toast('🎡 광고 보상! 룰렛을 돌려요');setTimeout(()=>{try{roulOpen();roulSpin()}catch(e){roulGive(RSEG[roulPick()])}},400);return}if(gm){doPull(banner,1,'ad');return}
 S.money+=amt;X().pearl=(X().pearl||0)+3;sfx('up');floater('+'+won(amt),100,60,'#c070ff');toast(`광고 보상 ${won(amt)} · 진주 +3`);sync()}
 catch(e){toast('광고를 불러오지 못했어요. 잠시 후 다시 시도해 주세요');try{showErr('광고('+mode+'): '+(e&&e.message||e))}catch(_){}}finally{amBusy=false;if(dis)dis.remove();if(SND.bg)SND.bg.gain.value=.5;dirty()}}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='acid')return;e.preventDefault();const r=await FB.linkId($('#acidv').value,$('#acpw').value);if(r.ok){ACCT={guest:false,prov:r.prov};toast('아이디를 만들었어요! 다른 기기에서 아이디로 로그인하세요');sfx('up');sync();dirty()}else toast(r.err)});
