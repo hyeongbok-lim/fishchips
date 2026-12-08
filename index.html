@@ -2008,7 +2008,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796755166;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796755341;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2822,7 +2822,8 @@ cv2.addEventListener('click',e=>{if(AQ.edit&&!VISIT)return;const r=cv2.getBoundi
 const hit=AQ.sw.slice().reverse().find(s=>{const c=SP[s.id].l;return x>=s.x-2&&x<=s.x+c.width+2&&y>=s.y-2&&y<=s.y+c.height+2});if(hit){sfx('tap');petPop(hit.id)}})}
 function petPop(id){const f=FISH[id],r=RAR[f.r],v=f.v||0,n=((S.x&&S.x.pets)||{})[id]||0;
 showPop(`<div class="pc" style="--c:${v?VAR[v].c:r.c}"><div class="rays"></div><p class="nm">♥ ${f.n}</p><p class="r">${r.n}${v?' · '+VAR[v].n.trim()+' 변이':''}</p><img src="${ICON[id]}" alt=""><p>키우는 수 ${n}마리</p><p>튀기면 ${won(price(id))}</p><button class="buy" data-unpet="${id}" style="margin-top:8px">1마리 수조로 옮기기</button><small>바깥을 탭하면 닫혀요</small></div>`,true)}
-function drawAq(dt,t){if(!AQ.g||!AQ.cv||!AQ.cv.isConnected)return;const g=AQ.g,Wd=AQ.W,Hd=AQ.H,Rf=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+let SCR=0;document.addEventListener('scroll',()=>{SCR=performance.now()},{capture:true,passive:true});
+function drawAq(dt,t){if(!AQ.g||!AQ.cv||!AQ.cv.isConnected)return;if(window.IntersectionObserver&&AQ.ioEl!==AQ.cv){try{AQ.io&&AQ.io.disconnect()}catch(e){}AQ.ioEl=AQ.cv;AQ.vis=true;AQ.io=new IntersectionObserver(es=>{AQ.vis=es[es.length-1].isIntersecting});AQ.io.observe(AQ.cv)}if(AQ.vis===false||performance.now()-SCR<160)return;const g=AQ.g,Wd=AQ.W,Hd=AQ.H,Rf=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
 const th=(AQBGK[VISIT?(VISIT.th||''):((S.x&&S.x.aqTh)||'')]||AQBG[0]).th;
 const a=hx(th.w[0]),b=hx(th.w[1]);for(let y=0;y<Hd;y+=2){const k=y/Hd;Rf(0,y,Wd,2,toHex(a.map((v,i)=>v+(b[i]-v)*k)))}
 g.globalAlpha=.08;const nr=Math.max(5,Math.round(Wd/26));for(let i=0;i<nr;i++){const x0=((i*Wd/nr*1.3+t*6)%(Wd+40))-20;g.fillStyle='#ffffff';g.beginPath();g.moveTo(x0,0);g.lineTo(x0+10,0);g.lineTo(x0+30,Hd);g.lineTo(x0+16,Hd);g.fill()}g.globalAlpha=1;
@@ -3122,14 +3123,15 @@ if(k==='shop'){if(consOf()){toast('가게 공사 중이에요');return false}con
 S.money-=c;S[k]++;if(!quiet)toast(`${u.t} ▶ ${u.n(S[k])}!`);sfx('up');render();return true}
 let HB=null;function holdStop(){if(!HB)return;clearTimeout(HB.t);const n=HB.n,k=HB.k;HB=null;if(n>1){const u=UPS.find(x=>x.k===k);toast(`${u.t} ${n}단계 업그레이드! ▶ ${u.n(S[k])}`)}if(n)sync()}
 let lastPD=0;document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||Date.now()-lastPD<800)return;const k=b.dataset.buy;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}});
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;lastPD=Date.now();e.preventDefault();holdStop();const k=b.dataset.buy;if(k==='shop'){if(buyUp(k)||consOf())sync();else if(upCost(k,S[k]+1)!==undefined&&!consOf())toast('돈이 모자라요');return}HB={k,n:0,t:0};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||e.pointerType==='touch')return;lastPD=Date.now();e.preventDefault();holdStop();const k=b.dataset.buy;if(k==='shop'){if(buyUp(k)||consOf())sync();else if(upCost(k,S[k]+1)!==undefined&&!consOf())toast('돈이 모자라요');return}HB={k,n:0,t:0};
 if(buyUp(k))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}
 let d=260;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.7);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)});
 ['pointerup','pointercancel','blur'].forEach(ev=>window.addEventListener(ev,holdStop));
 let TH=null;function holdBegin(k){holdStop();HB={k,n:0,t:0};if(buyUp(k,true))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}buzz(8);let d=200;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;buzz(8);d=Math.max(22,d*.72);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)}
-document.addEventListener('touchstart',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||Date.now()-lastPD<80)return;const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,on:false};TH.timer=setTimeout(()=>{if(!TH)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},300)},{passive:true});
-document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){clearTimeout(TH.timer);TH=null}},{passive:true});
-document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);const T=TH;TH=null;lastPD=Date.now();if(T.on){holdStop();return}if(e.cancelable)e.preventDefault();const k=T.k;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}},{passive:false});
+function scrollerOf(el){for(let n=el.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight)return n}return document.scrollingElement}
+($('#u')||document).addEventListener('touchstart',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||e.touches.length>1)return;if(e.cancelable)e.preventDefault();const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,ly:t.clientY,sc:scrollerOf(b),mv:false,on:false};TH.timer=setTimeout(()=>{if(!TH||TH.mv)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},300)},{passive:false});
+document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(!TH.mv&&Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){TH.mv=true;clearTimeout(TH.timer)}if(TH.mv&&TH.sc){TH.sc.scrollTop-=t.clientY-TH.ly}TH.ly=t.clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);const T=TH;TH=null;lastPD=Date.now();if(T.on){holdStop();return}if(T.mv)return;if(e.cancelable)e.preventDefault();const k=T.k;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}},{passive:false});
 document.addEventListener('touchcancel',()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true});
 let FT=null;document.addEventListener('touchstart',e=>{const b=e.target.closest('button,summary,[data-tab]');FT=(!b||b.matches('[data-buy]')||b.disabled||e.touches.length>1)?null:{b,x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true,capture:true});
 document.addEventListener('touchmove',e=>{if(!FT)return;const t=e.touches[0];if(Math.abs(t.clientX-FT.x)+Math.abs(t.clientY-FT.y)>10)FT=null},{passive:true,capture:true});
