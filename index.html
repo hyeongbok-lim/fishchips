@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796741442;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796741569;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2073,16 +2073,17 @@ let seqStep=0,seqT=0;
 function bgmTick(){if(SND.mode!==0||!SND.c||SND.c.state!=='running')return;const c=SND.c,step=60/104/2;if(seqT<c.currentTime)seqT=c.currentTime+.06;
 while(seqT<c.currentTime+.3){const i=seqStep%MEL.length,m=MEL[i];if(m)tone(nf(m),seqT,step*.9,'square',.035,SND.bg);
 const b=BASS[Math.floor(i/8)]+(i%2?12:0);tone(nf(b),seqT,step*.8,'triangle',.09,SND.bg);if(i%4===2)hiss(seqT,.04,.012,9000);seqT+=step;seqStep++}}
-function sndLabel(){const b=$('#snd');if(!b)return;const locked=SND.mode!==2&&(!SND.c||SND.c.state!=='running');b.textContent=locked?'♪ 눌러서 소리 켜기':['♪ 음악+효과음','♪ 효과음만','♪ 소리 끔'][SND.mode];b.classList.toggle('off',SND.mode===2||locked)}
+function sndLabel(){const b=$('#snd');if(!b)return;const locked=SND.mode!==2&&(!SND.c||SND.stale||SND.c.state!=='running');b.textContent=locked?'♪ 눌러서 소리 켜기':['♪ 음악+효과음','♪ 효과음만','♪ 소리 끔'][SND.mode];b.classList.toggle('off',SND.mode===2||locked)}
 /* 아이폰: 무음 스위치를 켜도 소리가 나도록 + 터치 시 오디오 잠금 해제 */
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
-function unlock(){const c=actx();if(!c)return;
+function unlock(){if(SND.stale&&SND.mode!==2)sndFresh();const c=actx();if(!c)return;
 if(!SND.unlocked){try{const b=c.createBufferSource();b.buffer=c.createBuffer(1,1,22050);b.connect(c.destination);b.start(0);SND.unlocked=true}catch(e){}}
 if(c.state!=='running'&&SND.mode!==2)c.resume().then(sndLabel).catch(()=>{});setTimeout(sndLabel,120)}
 ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-let sndHidAt=0;function sndFresh(){const o=SND.c;SND.c=null;SND.unlocked=false;seqT=0;try{o&&o.close()}catch(e){}if(SND.mode!==2)actx();sndLabel()}
-document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){sndHidAt=Date.now();SND.c.suspend().catch(()=>{})}else if(SND.mode!==2){if(Date.now()-sndHidAt>1500)sndFresh();else if(SND.c.state!=='running')SND.c.resume().catch(()=>{})}});
-window.addEventListener('pageshow',e=>{if(e.persisted&&SND.c&&SND.mode!==2)sndFresh()});
+function sndFresh(){const o=SND.c;SND.c=null;SND.unlocked=false;SND.stale=false;seqT=0;try{o&&o.close()}catch(e){}if(SND.mode!==2)actx();sndLabel()}
+function sndCheck(){const c=SND.c;if(!c||SND.mode===2)return;const t0=c.currentTime;c.resume().catch(()=>{});setTimeout(()=>{if(SND.c!==c)return;if(c.state!=='running'||c.currentTime<=t0)SND.stale=true;sndLabel()},500)}
+document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){SND.c.suspend().catch(()=>{})}else sndCheck()});
+window.addEventListener('pageshow',e=>{if(e.persisted)sndCheck()});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
