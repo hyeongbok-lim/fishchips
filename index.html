@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796751049;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796751096;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2772,7 +2772,7 @@ return `<div class="box aqed"><div class="aqedh"><b>🎨 어항 꾸미기</b><sm
 function aqdUse(k){const x=X(),it=AQDK[k];if(!it)return;x.aqd=x.aqd||[];x.aqdOwn=x.aqdOwn||{};if(x.aqd.length>=AQD_MAX){toast(`장식은 ${AQD_MAX}개까지 놓을 수 있어요`);return}const placed=x.aqd.filter(o=>o.k===k).length;
 if((x.aqdOwn[k]||0)<=placed){if(!payPearl(it.c,it.n))return;x.aqdOwn[k]=(x.aqdOwn[k]||0)+1;toast(`${it.n} 구매! 어항에 놓았어요`);sfx('up')}else sfx('tap');
 x.aqd.push({k,x:.3+Math.random()*.4,y:1});AQ.sel=x.aqd.length-1;AQ.sig='';renderA();sync()}
-function renderA(){const pets=aqPets(),pids=Object.keys(pets).filter(id=>FISH[id]&&SP[id]&&pets[id]>0).sort((a,b)=>FISH[b].p-FISH[a].p),l=petLv(),sig=JSON.stringify(pets)+'|'+l+'|'+!!(S.x&&S.x.petOut)+'|'+(invCount()>=tankCap())+'|'+(VISIT?VISIT.uid:'')+'|'+(AQ.edit?'E'+((S.x.aqd||[]).length)+JSON.stringify(S.x.aqdOwn||{})+(S.x.aqTh||'')+JSON.stringify(S.x.aqThOwn||{})+AQ.sel+'|'+Math.floor(S.x.pearl||0):'');
+function renderA(){const pets=aqPets(),pids=Object.keys(pets).filter(id=>FISH[id]&&SP[id]&&pets[id]>0).sort((a,b)=>FISH[b].p-FISH[a].p),l=petLv(),sig=JSON.stringify(pets)+'|'+l+'|'+!!(S.x&&S.x.petOut)+'|'+(S.x&&S.x.petOut?invCount()>=tankCap():'')+'|'+(VISIT?VISIT.uid:'')+'|'+(AQ.edit?'E'+((S.x.aqd||[]).length)+JSON.stringify(S.x.aqdOwn||{})+(S.x.aqTh||'')+JSON.stringify(S.x.aqThOwn||{})+AQ.sel+'|'+Math.floor(S.x.pearl||0):'');
 if(AQ.sig===sig&&$('#aq')){if(VISIT)return;{const pb=$('#aqpb');if(pb){const n=Math.floor(S.x.aqp||0);pb.textContent=`🦪 ${n}/${aqpCap()}`;pb.classList.toggle('on',n>0)}}const c=$('#aqcnt');if(c)c.textContent=`${petCount()}/${petCap()}`;const vv=$('#aqval');if(vv)vv.textContent=won(petValue().v);return}AQ.sig=sig;
 $('#a').innerHTML=VISIT?visitHtml(pids,pets):`<div class="aqwrap"><canvas id="aq"></canvas><div id="aqtags" class="${AQTAG?'':'off'}"></div><div class="aqhud"><b>♥ 내 어항</b><span id="aqcnt">${petCount()}/${petCap()}</span><span class="aqv">총 가치 <b id="aqval">${won(petValue().v)}</b></span></div><button class="aqtgl" id="aqtgl">${AQTAG?'이름표 끄기':'이름표 켜기'}</button><button class="aqvisit" id="aqvisit">🏠 놀러가기</button><button class="aqpb${Math.floor(S.x.aqp||0)>0?' on':''}" id="aqpb">🦪 ${Math.floor(S.x.aqp||0)}/${aqpCap()}</button><button class="aqeb${AQ.edit?' on':''}" id="aqeb">${AQ.edit?'✓ 꾸미기 완료':'🎨 어항 꾸미기'}</button>${pids.length?'<p class="aqhint">물고기를 누르면 정보를 볼 수 있어요</p>':'<p class="aqempty">아직 키우는 물고기가 없어요<br><small>주방의 수조나 이펙트에서 ♥를 눌러 데려와요</small></p>'}</div>${AQ.edit?aqdPanel():''}
 <div class="up box"><div class="hd"><b>어항 확장</b><span class="lv">Lv.${l+1} / ${PET_MAX+1}</span></div><div class="pips">${Array.from({length:PET_MAX+1},(_,i)=>`<i class="${i<=l?'on':''}"></i>`).join('')}</div>
