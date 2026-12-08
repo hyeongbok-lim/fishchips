@@ -3010,7 +3010,8 @@ ${gmode==='login'?'<p class="gsub" style="font-size:12px">예전 웹 버전 아�
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gmode=b.dataset.g;showIdForm()});$('#gback').onclick=showLogin;
 $('#gf').onsubmit=ev=>{ev.preventDefault();const id=$('#gid').value,pw=$('#gpw').value;gateRun(()=>gmode==='login'?FB.idLogin(id,pw):FB.idJoin(id,pw))}}
 function showNick(){const def='사장님'+Math.floor(1000+Math.random()*9000);
-$('#gin').innerHTML=`<form class="gform" id="gnf"><label>가게 사장님 닉네임 (랭킹에 표시)<input id="gnick" maxlength="12" value="${def}" required></label><p class="gerr" id="gerr"></p><button class="gbtn">이 이름으로 시작</button></form>`;
+$('#gin').innerHTML=`<form class="gform" id="gnf"><label>가게 사장님 닉네임 (랭킹에 표시)<input id="gnick" maxlength="12" value="${def}" required></label><p class="gerr" id="gerr"></p><button class="gbtn">이 이름으로 시작</button></form><p class="gsub" style="font-size:12px">${FB.user()?PROVN[FB.user().prov]+' 계정으로 로그인됐어요. 처음이라 닉네임을 정해요.':''}</p><button class="gbtn glink" id="gnback">← 다른 계정으로 로그인</button>`;
+$('#gnback').onclick=async()=>{await FB.logout();showLogin()};
 $('#gnf').onsubmit=ev=>{ev.preventDefault();const n=$('#gnick').value;gateRun(()=>FB.setNick(n))}}
 function acctCard(){if(!FB)return'';const g=ACCT.guest;
 return `<h3>내 계정 <small>${PROVN[ACCT.prov]||''}${g?' · 이 기기에만 저장':''}</small></h3><div class="box acct">
