@@ -2003,7 +2003,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796740819;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796741139;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2078,9 +2078,9 @@ function sndLabel(){const b=$('#snd');if(!b)return;const locked=SND.mode!==2&&(!
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function unlock(){const c=actx();if(!c)return;
 if(!SND.unlocked){try{const b=c.createBufferSource();b.buffer=c.createBuffer(1,1,22050);b.connect(c.destination);b.start(0);SND.unlocked=true}catch(e){}}
-if(c.state!=='running')c.resume().then(sndLabel).catch(()=>{});setTimeout(sndLabel,120)}
+if(c.state!=='running'&&SND.mode!==2)c.resume().then(sndLabel).catch(()=>{});setTimeout(sndLabel,120)}
 ['pointerdown','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){SND.c.suspend().catch(()=>{})}else if(SND.c.state!=='running')SND.c.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!SND.c)return;if(document.hidden){SND.c.suspend().catch(()=>{})}else if(SND.c.state!=='running'&&SND.mode!==2)SND.c.resume().catch(()=>{})});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
@@ -3103,7 +3103,7 @@ for(const s of sw){const c=s.vx>0?SP[s.id].r:SP[s.id].l;ctx.drawImage(c,Math.rou
 drawMG(t);drawSPT(Math.min(.05,t-(window.__pt||t)));window.__pt=t;drawRain(t);R(3,119,194,1,'#ffffff55')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sync()});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fxset]'))return;e.stopPropagation();e.preventDefault();const i=FXOPT.findIndex(o=>o[0]===FXL);FXL=FXOPT[(i+1)%FXOPT.length][0];store.set('fc_fx',String(FXL));fxLabel();sfx('tap');toast(FXL>=7?'큰 이펙트는 환상 등급만 떠요 (처음 잡은 전설↑도 떠요)':`자동 발견은 ${RAR[FXL].n} 등급 이상만 큰 이펙트 (처음 잡은 전설↑도 떠요)`)},true);fxLabel();
-$('#snd').addEventListener('click',()=>{const wasLocked=!SND.c||SND.c.state!=='running';unlock();if(wasLocked&&SND.mode!==2){setTimeout(()=>{sndLabel();sfx('up')},150);return}SND.mode=(SND.mode+1)%3;store.set('fc_snd',String(SND.mode));sndLabel();sfx('tap')});sndLabel();setInterval(sndLabel,2000);
+$('#snd').addEventListener('click',()=>{const wasLocked=!SND.c||SND.c.state!=='running';unlock();if(wasLocked&&SND.mode!==2){setTimeout(()=>{sndLabel();sfx('up')},150);return}SND.mode=(SND.mode+1)%3;store.set('fc_snd',String(SND.mode));if(SND.c){if(SND.mode===2)SND.c.suspend().catch(()=>{});else SND.c.resume().catch(()=>{})}sndLabel();sfx('tap')});sndLabel();setInterval(sndLabel,2000);
 function setOpen(){const m=$('#setm');m.hidden=false;$('#apsel').value=S&&S.x&&S.x.autoPet!=null?String(S.x.autoPet):'';$('#arsel').value=S&&S.x&&S.x.autoRel!=null?String(S.x.autoRel):'';$('#arnow').hidden=$('#arsel').value==='';$('#vibb').textContent=store.get('fc_vib')==='0'?'끔':'켬';
 const a=$('#setacct');a.innerHTML=typeof acctCard==='function'?acctCard():'';const lo=$('#setlogout');lo.hidden=typeof acctCard==='function';fxLabel();sndLabel()}
 $('#setb').addEventListener('click',()=>{sfx('tap');setOpen()});$('#setx').addEventListener('click',()=>{$('#setm').hidden=true});
