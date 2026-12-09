@@ -2032,7 +2032,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796794780;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796794803;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2781,7 +2781,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#roulgo')){e.stopProp
 
 /* ===== 사장님 레벨 ===== */
 const LV_MAX=50,lvT=l=>l<=1?0:Math.round(25*Math.pow(l-1,2.2));
-const FEAT=[{k:'m',lv:2,n:'미션 탭'},{k:'g',lv:3,n:'꾸미기 탭'},{k:'a',lv:4,n:'어항 탭'},{k:'q',lv:5,n:'상점 탭'},{k:'fish',lv:6,n:'낚시 모드'},{k:'feed',lv:7,n:'어항 밥 주기'},{k:'aqdeco',lv:8,n:'어항 꾸미기'},{k:'name',lv:9,n:'물고기 이름 짓기'},{k:'br',lv:10,n:'분점'},{k:'visit',lv:12,n:'놀러가기·친구'}],FEATK={};FEAT.forEach(f=>FEATK[f.k]=f);
+const FEAT=[{k:'m',lv:2,n:'미션 탭'},{k:'g',lv:3,n:'꾸미기 탭'},{k:'a',lv:4,n:'어항 탭'},{k:'q',lv:5,n:'상점 탭'},{k:'feed',lv:7,n:'어항 밥 주기'},{k:'aqdeco',lv:8,n:'어항 꾸미기'},{k:'name',lv:9,n:'물고기 이름 짓기'},{k:'br',lv:10,n:'분점'},{k:'visit',lv:12,n:'놀러가기·친구'}],FEATK={};FEAT.forEach(f=>FEATK[f.k]=f);
 function xpInit(){const x=X();if(x.xp==null){let seen=0;try{seen=Object.keys(S.seen||{}).filter(k=>+k<1000).length}catch(e){}x.xp=Math.round((S.sold||0)*1+seen*20+(x.pres||0)*400+((x.att&&x.att.streak)||0)*30);x.lvSeen=lvOf(x.xp)}return x}
 function lvOf(xp){if(xp==null)xp=xpInit().xp;let l=1;while(l<LV_MAX&&xp>=lvT(l+1))l++;return l}
 function myLv(){return lvOf(xpInit().xp)}
@@ -2796,7 +2796,7 @@ document.querySelectorAll('.tabs [data-tab]').forEach(tb=>{const lk=!unlocked(tb
 function lvCard(){const x=xpInit(),l=lvOf(x.xp),a=lvT(l),c=lvT(Math.min(LV_MAX,l+1)),pc=l>=LV_MAX?100:(x.xp-a)/(c-a)*100,nx=FEAT.find(f=>f.lv>l);
 return `<div class="box lvcard"><div><small>사장님 레벨</small><b>Lv.${l}${l>=LV_MAX?' (MAX)':''}</b></div><div class="lvbar"><i style="width:${pc}%"></i></div><small>${l>=LV_MAX?'최고 레벨이에요':`다음 레벨까지 ${(c-x.xp).toLocaleString('ko-KR')} XP`} · 판매 1그릇 +1 · 새 물고기 +20 · 미션 +15 · 출석 +30</small>${nx?`<small class="lvnx">🔒 다음 해금: Lv.${nx.lv} ${nx.n}</small>`:''}</div>`}
 document.addEventListener('click',e=>{const tb=e.target.closest&&e.target.closest('.tabs [data-tab]');if(tb&&!unlocked(tb.dataset.tab)){e.stopImmediatePropagation();e.preventDefault();lockMsg(tb.dataset.tab);return}
-const g=[['#fmbtn','fish'],['#aqeb','aqdeco'],['#aqvisit','visit'],['[data-brtog]','br'],['#aqfeed','feed'],['[data-fname]','name']];for(const [sel,k] of g){if(e.target.closest&&e.target.closest(sel)&&!unlocked(k)&&!(k==='aqdeco'&&AQ.edit)){e.stopImmediatePropagation();e.preventDefault();lockMsg(k);return}}},{capture:true});
+const g=[['#aqeb','aqdeco'],['#aqvisit','visit'],['[data-brtog]','br'],['#aqfeed','feed'],['[data-fname]','name']];for(const [sel,k] of g){if(e.target.closest&&e.target.closest(sel)&&!unlocked(k)&&!(k==='aqdeco'&&AQ.edit)){e.stopImmediatePropagation();e.preventDefault();lockMsg(k);return}}},{capture:true});
 setInterval(()=>{try{lvBadge()}catch(_){}},1000);
 const MAIL_KEEP=7*86400000;
 function mailAdd(o){const x=X();x.mail=x.mail||[];x.mail.unshift({id:o.id||('m'+Date.now()+Math.floor(Math.random()*1e4)),ti:String(o.ti||'선물').slice(0,40),msg:String(o.msg||'').slice(0,300),money:+o.money||0,pearl:+o.pearl||0,inv:o.inv||null,from:o.from||'',kind:o.kind||'',fu:o.fu||'',code:!!o.code,t:Date.now(),rd:0,cl:0});if(x.mail.length>100)x.mail.length=100;mailDot()}
