@@ -2033,7 +2033,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796833923;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796834388;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2243,7 +2243,7 @@ const fryDur=()=>oilT(S.oil)/(SFRY[S.staff]*(1+cardSum('fry'))*(1+buffV('fry')))
 const custInt=()=>shop().ci*pCi(S.promo)/custM();
 const pat=()=>S.staff>=3?50:25;
 const offRate=()=>Math.min(1,(S.staff>=7?1:.8)+cardSum('off'));
-const KMB=['','K','M','B','T','aa','ab','ac','ad','ae','af','ag','ah'];const won=n=>{n=Math.floor(n);const s=n<0?'-':'';n=Math.abs(n);let t;if(n<1000)t=String(n);else{let e=Math.min(KMB.length-1,Math.floor(Math.log10(n)/3));const v=n/Math.pow(1000,e);t=(v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.?0+$/,'')+KMB[e]}return s+t};const pick=a=>a[Math.floor(Math.random()*a.length)];
+const KMB=['','K','M','B','T','aa','ab','ac','ad','ae','af','ag','ah'];const won=n=>{n=Math.floor(n);const s=n<0?'-':'';n=Math.abs(n);let t;if(n<1000)t=String(n);else{let e=Math.min(KMB.length-1,Math.floor(Math.log10(n)/3));let v=n/Math.pow(1000,e);if(v>=999.5&&e<KMB.length-1){e++;v=n/Math.pow(1000,e)}t=(v>=100?v.toFixed(0):(v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.?0+$/,''))+KMB[e]}return s+t};const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 window.__fcStage='sprites';
 /* ===== 스프라이트 ===== */
