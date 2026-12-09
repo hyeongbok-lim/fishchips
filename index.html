@@ -81,7 +81,7 @@ setTimeout(__fcDiag,45000);
 .bub{position:absolute;top:36%;pointer-events:auto;display:block;width:42%;max-width:190px;background:#fff;color:#1a1a2a;border:2px solid #000;padding:4px 7px;font-size:11px;line-height:1.35;text-decoration:none;box-shadow:2px 2px 0 #000;transition:left .2s linear}.bub.sp{pointer-events:none;background:#fff8d8;box-shadow:2px 2px 0 #000,inset 0 0 0 2px #ffd23f}.bub.sp b{color:#a0700a}
 .bub b{display:block;color:#ff4fa0;font-weight:400}
 .bub::after{content:"";position:absolute;left:12px;bottom:-7px;border:5px solid transparent;border-top-color:#000}
-.mghint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#ffd23f;color:#1a1200;border:2px solid #000;font-size:12px;padding:3px 8px;white-space:normal;max-width:92%;width:max-content;text-align:center;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
+.mghint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#ffd23f;color:#1a1200;border:2px solid #000;font-size:12px;padding:3px 8px;white-space:normal;max-width:84%;box-sizing:border-box;width:max-content;text-align:center;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
 .mghint[hidden]{display:none}
 .stage.bitef::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 4px #ff4f6a,inset 0 0 40px rgba(255,79,106,.5);animation:fl .6s ease-out forwards}
 .fmb{position:absolute;right:8px;top:34px;min-height:36px;padding:4px 10px;background:#2bb3a3;color:#fff;border:2px solid #000;box-shadow:inset -2px -2px 0 #1a7a70;font-size:12px}
@@ -324,7 +324,7 @@ html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!imp
 <div class="setr"><span>소리</span><button class="snd" id="snd" aria-label="소리 설정"></button></div>
 <div class="setr"><span>진동</span><button class="snd" id="vibb"></button></div>
 <div class="setr"><span>큰 이펙트</span><button class="snd" data-fxset></button></div>
-<div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">R 이상</option><option value="3">HR 이상</option><option value="4">SR 이상</option><option value="5">SSR 이상</option><option value="6">UR 이상</option><option value="7">환상만</option></select></div>
+<div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">★ 이상</option><option value="3">★★ 이상</option><option value="4">★★★ 이상</option><option value="5">★★★★ 이상</option><option value="6">★★★★★ 이상</option><option value="7">환상만</option></select></div>
 <div class="setr col"><span>자동 방생<small>이 등급 이하는 발견해도 수조에 넣지 않고 바로 바다로 돌려보내요 (처음 보는 물고기와 변이는 제외)</small></span><select id="arsel"><option value="">끔</option><option value="0">일반만</option><option value="1">고급 이하</option><option value="2">희귀 이하</option><option value="3">영웅 이하</option></select><button class="snd" id="arnow" style="width:100%">지금 수조에서도 이 등급 이하 방생</button></div>
 <div class="setr col"><span>내 지역<small>주간 지역 랭킹에서 같은 지역 사장님들과 겨뤄요</small></span><select id="regsel"><option value="">선택 안 함</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충북</option><option>충남</option><option>대전</option><option>세종</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option><option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option><option>해외</option></select></div>
 <div id="setacct"></div><div class="setr" style="margin-top:14px"><span>터치 진단<small>강화 버튼 문제 확인용</small></span><button class="snd" id="dbgb" style="min-height:44px">끔</button></div>
@@ -2033,7 +2033,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796833633;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796833923;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2119,7 +2119,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)sndCheck()});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
-const RAR=[{n:'C',c:'#c8d0e0',w:60},{n:'N',c:'#5fd068',w:25},{n:'R',c:'#4aa8ff',w:10},{n:'HR',c:'#c070ff',w:4},{n:'SR',c:'#ffb020',w:1},{n:'SSR',c:'#ff4f6a',w:.15},{n:'UR',c:'#7af0ff',w:.02},{n:'EX',c:'#ffd8ff',w:.00001}];
+const RAR=[{n:'일반',c:'#c8d0e0',w:60},{n:'고급',c:'#5fd068',w:25},{n:'★',c:'#4aa8ff',w:10},{n:'★★',c:'#c070ff',w:4},{n:'★★★',c:'#ffb020',w:1},{n:'★★★★',c:'#ff4f6a',w:.15},{n:'★★★★★',c:'#7af0ff',w:.02},{n:'🌈★',c:'#ffd8ff',w:.00001}];
 const SH={
 fish:["......ffff......","....oobbbbboo.oo","..oobbsbbsbbboof",".obebbsbbsbbbbff","obbbbbsbbsbbbbff",".owwwwswwswwwoff","..oowwwwwwwoo.of","....oowwwoo...oo",".......ff......."],
 puff:["...f.f.f.....","..ooooooo....",".obbbbbbbo..o","obebbsbbbbooo","obbbbbbbbbbff","obbsbbsbbbbff","owwwwwwwwwooo",".owwwwwwwo..o","..ooooooo....","...f.f.f....."],
@@ -2222,7 +2222,7 @@ const UPS=[
 {k:'oil',t:'튀김 기름',n:l=>OILN[l],e:l=>`판매가 ×${r2(oilM(l))} · 튀김 ${oilT(l)}초`},
 {k:'batter',t:'튀김옷',n:l=>BATN[l],e:l=>`판매가 ×${r2(batM(l))}`},
 {k:'net',t:'낚시 도구',n:l=>NETN[l],e:l=>`발견 속도 ×${r2(rate(l))}`},
-{k:'bait',t:'미끼',n:l=>BAITN[l],e:l=>`SR 이상 확률 ${topPct(l)}%`},
+{k:'bait',t:'미끼',n:l=>BAITN[l],e:l=>`★★★ 이상 확률 ${topPct(l)}%`},
 {k:'aqua',t:'수조 확장',n:l=>AQUAN[l],e:l=>`수조 +${l*4}칸`},
 {k:'promo',t:'홍보',n:l=>PRON[l],e:l=>`손님 ${Math.round((1/pCi(l)-1)*100)}% 더 자주 · 팁 ×${r2(pTip(l))}`},
 {k:'staff',t:'직원',n:l=>STAFF[l].n,e:l=>STAFF[l].d},
@@ -2257,7 +2257,7 @@ const evOn=f=>f.id<500||f.act;
 const fw=f=>f.id<500?1:(f.w8||1);
 const curBr=()=>(S&&S.x&&S.x.cur)||'kr';const brOk=f=>!f.cc||f.cc===curBr();const brM=()=>BRI[curBr()].m;const WALL={oil:[8,14],net:[8,14],bait:[8,14],promo:[8,14],batter:[6,11],aqua:[6,11],potato:[6,11],staff:[4,6],shop:[]};
 const isWall=(k,l)=>(WALL[k]||[]).includes(l);
-const curveM=(k,l)=>(l<=3?.5:l===4?.75:1)*(isWall(k,l)?3:1);
+const curveM=(k,l)=>(l<=3?.5:l===4?.75:1)*Math.pow(1.6,(WALL[k]||[]).filter(w=>l>=w).length);
 const upCost=(k,l)=>COST[k][l]===undefined?undefined:Math.round(COST[k][l]*BRI[curBr()].cm*curveM(k,l));const brN=()=>Object.keys((S&&S.x&&S.x.open)||{kr:1}).length;const chainB=()=>.1*(brN()-1),chainS=()=>.2*(brN()-1);
 function pool(r){return FISH.filter(f=>f&&!f.v&&f.r===r&&evOn(f)&&brOk(f))}
 function curLuck(){return luck(S.bait)+decoSum('luck')+ENV().luck+cardSum('luck')+buffV('luck')}
@@ -2596,7 +2596,7 @@ function signC(def,time){const k=(S.x&&S.x.gacha&&S.x.gacha.skin.sign)||'';if(!k
 function applySkins(){const g=G();buildTank(TANKTH[g.skin.tank]||null);coneSkin()}
 
 /* 뽑기 */
-const GB={fish:{n:'미끼 상자',d:'희귀 물고기와 변이가 잘 나와요',pity:50,pt:'SR 이상'},staff:{n:'직원 카드',d:'모을수록 영구 버프 · 중복은 레벨 업',pity:40,pt:'HR 이상'},skin:{n:'꾸미기 상자',d:'수조 테마 · 튀김 그릇 · 간판 · 장착하면 능력 · 중복은 레벨 업',pity:30,pt:'SSR'}};
+const GB={fish:{n:'미끼 상자',d:'희귀 물고기와 변이가 잘 나와요',pity:50,pt:'★★★ 이상'},staff:{n:'직원 카드',d:'모을수록 영구 버프 · 중복은 레벨 업',pity:40,pt:'★★ 이상'},skin:{n:'꾸미기 상자',d:'수조 테마 · 튀김 그릇 · 간판 · 장착하면 능력 · 중복은 레벨 업',pity:30,pt:'SSR'}};
 const COST1=10,COST10=90,FISH_BOOST=6;
 let GTAB='fish';
 function pickW(ws){const t=ws.reduce((a,b)=>a+b);let u=Math.random()*t;for(let i=0;i<ws.length;i++){u-=ws[i];if(u<=0)return i}return ws.length-1}
@@ -3218,9 +3218,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#dbgb'))return;DBG=D
 function holdPaint(k){try{const b=document.querySelector(`[data-buy="${k}"]`);if(!b)return;const card=b.closest('.up'),lv=S[k],max=COST[k].length,c=upCost(k,lv+1);const l=card&&card.querySelector('.lv');if(l)l.textContent=`Lv.${lv+1} / ${max}`;if(card)card.querySelectorAll('.pips i').forEach((e,i)=>e.classList.toggle('on',i<=lv));if(c===undefined||lv+1>=max){b.textContent='MAX';b.disabled=true;b.removeAttribute('data-cost')}else{b.dataset.cost=c;b.textContent=`${won(c)} 업그레이드`}}catch(e){}}
 let TH=null;function holdBegin(k){holdStop();HB={k,n:0,t:0};if(buyUp(k,true)){HB.n++;holdPaint(k)}else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}buzz(8);let d=150;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;holdPaint(k);buzz(8);d=Math.max(30,d*.8);HB.t=setTimeout(tick,d)}else holdStop()};HB.t=setTimeout(tick,d)}
 function scrollerOf(el){for(let n=el.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight)return n}return document.scrollingElement}
-($('#u')||document).addEventListener('touchstart',e=>{if(!TCAL())return;const b=TEL(e).closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||e.touches.length>1)return;if(e.cancelable)e.preventDefault();const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,ly:t.clientY,sc:scrollerOf(b),mv:false,on:false};TH.timer=setTimeout(()=>{dlog('timer300 '+(TH?(TH.mv?'moved':'ok'):'noTH'));if(!TH||TH.mv)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},250)},{passive:false});
-document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(!TH.mv&&Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){TH.mv=true;clearTimeout(TH.timer)}if(TH.mv&&TH.sc){TH.sc.scrollTop-=t.clientY-TH.ly}TH.ly=t.clientY},{passive:true});
-document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);const T=TH;TH=null;lastPD=Date.now();if(T.on){holdStop();return}if(T.mv)return;if(e.cancelable)e.preventDefault();CLKT=Date.now();const k=T.k;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}},{passive:false});
+($('#u')||document).addEventListener('touchstart',e=>{if(!TCAL())return;const b=TEL(e).closest('[data-buy]');if(!b||b.disabled||b.dataset.buy==='shop'||e.touches.length>1)return;const t=e.touches[0];if(TH)clearTimeout(TH.timer);TH={k:b.dataset.buy,x:t.clientX,y:t.clientY,ly:t.clientY,sc:scrollerOf(b),mv:false,on:false};TH.timer=setTimeout(()=>{dlog('timer300 '+(TH?(TH.mv?'moved':'ok'):'noTH'));if(!TH||TH.mv)return;TH.on=true;lastPD=Date.now();holdBegin(TH.k)},250)},{passive:false});
+document.addEventListener('touchmove',e=>{if(!TH||TH.on)return;const t=e.touches[0];if(!TH.mv&&Math.abs(t.clientX-TH.x)+Math.abs(t.clientY-TH.y)>10){TH.mv=true;clearTimeout(TH.timer)}TH.ly=t.clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);const T=TH;TH=null;if(T.on){lastPD=Date.now();if(e.cancelable)e.preventDefault();holdStop()}},{passive:false});
 document.addEventListener('touchcancel',()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true});
 
 let relArm=false,relT=0;let isDirty=true,tab='k',rankData=null;const dirty=()=>isDirty=true;
