@@ -326,7 +326,7 @@ html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!imp
 <div class="setr"><span>진동</span><button class="snd" id="vibb"></button></div>
 <div class="setr"><span>큰 이펙트</span><button class="snd" data-fxset></button></div>
 <div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">★ 이상</option><option value="3">★★ 이상</option><option value="4">★★★ 이상</option><option value="5">★★★★ 이상</option><option value="6">★★★★★ 이상</option><option value="7">환상만</option></select></div>
-<div class="setr col"><span>자동 방생<small>이 등급 이하는 발견해도 수조에 넣지 않고 바로 바다로 돌려보내요 (처음 보는 물고기와 변이는 제외)</small></span><select id="arsel"><option value="">끔</option><option value="0">일반만</option><option value="1">고급 이하</option><option value="2">희귀 이하</option><option value="3">영웅 이하</option></select><button class="snd" id="arnow" style="width:100%">지금 수조에서도 이 등급 이하 방생</button></div>
+<div class="setr col"><span>자동 방생<small>이 등급 이하는 발견해도 수조에 넣지 않고 바로 바다로 돌려보내요 (처음 보는 물고기와 변이는 제외)</small></span><select id="arsel"><option value="">끔</option><option value="0">일반만</option><option value="1">고급 이하</option><option value="2">★ 이하</option><option value="3">★★ 이하</option></select><button class="snd" id="arnow" style="width:100%">지금 수조에서도 이 등급 이하 방생</button></div>
 <div class="setr col"><span>내 지역<small>주간 지역 랭킹에서 같은 지역 사장님들과 겨뤄요</small></span><select id="regsel"><option value="">선택 안 함</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충북</option><option>충남</option><option>대전</option><option>세종</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option><option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option><option>해외</option></select></div>
 <div id="setacct"></div><div class="setr" style="margin-top:14px"><span>터치 진단<small>강화 버튼 문제 확인용</small></span><button class="snd" id="dbgb" style="min-height:44px">끔</button></div>
 <button class="out" id="setlogout">로그아웃</button></div></div>
@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796835129;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796835152;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3403,7 +3403,7 @@ bub.forEach(b=>R(b.x,b.y,1,1,'#d8f2ff'));
 for(const s of sw){const c=s.vx>0?SP[s.id].r:SP[s.id].l;ctx.drawImage(c,Math.round(s.x),Math.round(s.y+Math.sin(s.ph*2)*1.2));if(s.pet&&Math.sin(t*1.5+s.ph*3)>.3){const hx2=Math.round(s.x+c.width/2-2),hy=Math.round(s.y-5+Math.sin(t*3+s.ph));R(hx2,hy,2,1,'#ff5a8a');R(hx2+3,hy,2,1,'#ff5a8a');R(hx2,hy+1,5,1,'#ff5a8a');R(hx2+1,hy+2,3,1,'#ff5a8a');R(hx2+2,hy+3,1,1,'#ff5a8a')}const rr=FISH[s.id].r+(FISH[s.id].v?2:0);if(rr>=4&&Math.random()<(rr-3)*.12)R(s.x+Math.random()*c.width,s.y-2+Math.random()*(c.height+4),1,1,FISH[s.id].v?VAR[FISH[s.id].v].c:RAR[Math.min(6,rr)].c)}
 drawMG(t);drawSPT(Math.min(.05,t-(window.__pt||t)));window.__pt=t;drawRain(t);R(3,119,194,1,'#ffffff55')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sync()});
-document.addEventListener('click',e=>{if(!e.target.closest('[data-fxset]'))return;e.stopPropagation();e.preventDefault();const i=FXOPT.findIndex(o=>o[0]===FXL);FXL=FXOPT[(i+1)%FXOPT.length][0];store.set('fc_fx',String(FXL));fxLabel();sfx('tap');toast(FXL>=7?'큰 이펙트는 환상 등급만 떠요 (처음 잡은 전설↑도 떠요)':`자동 발견은 ${RAR[FXL].n} 등급 이상만 큰 이펙트 (처음 잡은 전설↑도 떠요)`)},true);fxLabel();
+document.addEventListener('click',e=>{if(!e.target.closest('[data-fxset]'))return;e.stopPropagation();e.preventDefault();const i=FXOPT.findIndex(o=>o[0]===FXL);FXL=FXOPT[(i+1)%FXOPT.length][0];store.set('fc_fx',String(FXL));fxLabel();sfx('tap');toast(FXL>=7?'큰 이펙트는 환상 등급만 떠요 (처음 잡은 ★★★ 이상도 떠요)':`자동 발견은 ${RAR[FXL].n} 등급 이상만 큰 이펙트 (처음 잡은 ★★★ 이상도 떠요)`)},true);fxLabel();
 $('#snd').addEventListener('click',()=>{const wasLocked=!SND.c||SND.c.state!=='running';unlock();if(wasLocked&&SND.mode!==2){setTimeout(()=>{sndLabel();sfx('up')},150);return}SND.mode=(SND.mode+1)%3;store.set('fc_snd',String(SND.mode));if(SND.c){if(SND.mode===2)SND.c.suspend().catch(()=>{});else SND.c.resume().catch(()=>{})}sndLabel();sfx('tap')});sndLabel();setInterval(sndLabel,2000);
 function setOpen(){const m=$('#setm');m.hidden=false;$('#regsel').value=(S&&S.x&&S.x.region)||'';$('#apsel').value=S&&S.x&&S.x.autoPet!=null?String(S.x.autoPet):'';$('#arsel').value=S&&S.x&&S.x.autoRel!=null?String(S.x.autoRel):'';$('#arnow').hidden=$('#arsel').value==='';$('#vibb').textContent=store.get('fc_vib')==='0'?'끔':'켬';
 const a=$('#setacct');a.innerHTML=typeof acctCard==='function'?acctCard():'';const lo=$('#setlogout');lo.hidden=typeof acctCard==='function';fxLabel();sndLabel()}
