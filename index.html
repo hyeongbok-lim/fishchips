@@ -2030,7 +2030,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796793124;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796793147;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2993,7 +2993,7 @@ function showPop(html,stay){if(!stay){const n=popQ.filter(q=>!q[1]).length;if(n>
 function nextPop(){const it=popQ.shift(),p=$('#pop');if(!it){p.hidden=true;popOpen=false;return}popOpen=true;p.innerHTML=it[0];p.hidden=false;p.classList.toggle('pass',!it[1]);clearTimeout(popT);if(!it[1])popT=setTimeout(nextPop,2200)}
 ['touchstart','mousedown'].forEach(ev=>document.addEventListener(ev,e=>{const p=$('#pop');if(p&&!p.hidden&&p.classList.contains('pass')&&!e.target.closest('#pop button')){clearTimeout(popT);popQ=popQ.filter(q=>q[1]);nextPop()}},{capture:true,passive:true}));
 setTimeout(()=>{const v=$('#verl');if(v)v.textContent=(window.FC_VER?String(window.FC_VER).slice(-6):'web')+(document.documentElement.classList.contains('native')?' · 앱':' · 웹')},800);
-$('#pop').addEventListener('click',e=>{if(e.target.closest('.fnw')&&!e.target.closest('[data-fname]'))return;const up=e.target.closest('[data-unpet]');if(up)releasePet(up.dataset.unpet);clearTimeout(popT);nextPop()});
+$('#pop').addEventListener('click',e=>{if(e.target.closest('.fnw'))return;const up=e.target.closest('[data-unpet]');if(up)releasePet(up.dataset.unpet);clearTimeout(popT);nextPop()});
 const fishPop=(id,isNew,full,label)=>{const f=FISH[id],r=RAR[f.r],v=Math.floor(id/1000);return `<div class="pc" style="--c:${v?VAR[v].c:r.c}"><div class="rays"></div>${label?`<p class="r" style="color:#fff">${label}</p>`:''}<p class="nm">${f.n}</p><p class="r">${r.n}${v?` · <b style="color:${VAR[v].c}">${VAR[v].n.trim()} 변이 ×${VAR[v].m}</b>`:''}${f.ev?' · 이벤트':''}</p><img src="${ICON[id]}" alt=""><p class="new">${isNew?'NEW':''}</p><p>피쉬앤칩스 판매가 ${won(price(id))}</p>${full?'<p class="w">수조가 가득 차서 놓아줬어요</p>':''}<small>탭해서 닫기</small></div>`};
 
 function fmtPct(p){p*=100;return p>=1?p.toFixed(1)+'%':p>=.01?p.toFixed(2)+'%':p.toFixed(4)+'%'}
