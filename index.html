@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.documentElement.classList.add("native");if(/FCN2/.test(navigator.userAgent))document.documentElement.classList.add("n2")}</script><style>html.native{background:#0a1426;overscroll-behavior:none}html.native.n2 .top{padding-top:calc(10px + env(safe-area-inset-top))!important}html.native.n2 body::after{content:;position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0a1426;z-index:9;pointer-events:none}html.native body{overscroll-behavior:none;margin:0}html.native.ban #app{padding-bottom:calc(var(--banh,100px) + env(safe-area-inset-bottom))}html.native .top{position:relative!important;top:auto}html.native .tabs{position:relative!important;left:auto!important;transform:none!important;width:auto!important;bottom:auto!important;top:auto!important;box-shadow:none!important;padding-bottom:0!important;border-top:0!important;border-bottom:4px solid var(--ln)!important;z-index:2!important}html.native .rgt{padding-bottom:16px!important}html.native.ban #pop,html.native.ban #fxo,html.native.ban #setm,html.native.ban #adm,html.native.ban #gate,html.native.ban #visitm,html.native.ban #mailm{bottom:calc(var(--banh,100px) + env(safe-area-inset-bottom))}html.native.ban #toast{bottom:calc(20px + var(--banh,100px))}html.native #toast{bottom:84px!important}html.native.ban #toast{bottom:calc(84px + var(--banh,100px))!important}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><script>if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.documentElement.classList.add("native");if(/FCN2/.test(navigator.userAgent))document.documentElement.classList.add("n2")}</script><style>html.native{background:#0a1426;overscroll-behavior:none}#gin .gbtn:disabled{opacity:.4}#gin .gbtn.gsel:disabled{opacity:1;box-shadow:0 0 0 3px #ffd23f}html.native.n2 .top{padding-top:calc(10px + env(safe-area-inset-top))!important}html.native.n2 body::after{content:;position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#0a1426;z-index:9;pointer-events:none}html.native body{overscroll-behavior:none;margin:0}html.native.ban #app{padding-bottom:calc(var(--banh,100px) + env(safe-area-inset-bottom))}html.native .top{position:relative!important;top:auto}html.native .tabs{position:relative!important;left:auto!important;transform:none!important;width:auto!important;bottom:auto!important;top:auto!important;box-shadow:none!important;padding-bottom:0!important;border-top:0!important;border-bottom:4px solid var(--ln)!important;z-index:2!important}html.native .rgt{padding-bottom:16px!important}html.native.ban #pop,html.native.ban #fxo,html.native.ban #setm,html.native.ban #adm,html.native.ban #gate,html.native.ban #visitm,html.native.ban #mailm{bottom:calc(var(--banh,100px) + env(safe-area-inset-bottom))}html.native.ban #toast{bottom:calc(20px + var(--banh,100px))}html.native #toast{bottom:84px!important}html.native.ban #toast{bottom:calc(84px + var(--banh,100px))!important}</style>
 <title>Fish & Chips</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.39.3/dist/galmuri.css">
 <style>
@@ -2032,7 +2032,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796793736;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796794273;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3303,7 +3303,7 @@ if(e.target.id==='logout'){sync();store.set('fc_token',null);TOKEN=null;running=
 /* ===== 로그인 화면 ===== */
 let gmode='login',ACCT={guest:false,prov:''};
 const PROVN={guest:'게스트',google:'구글',apple:'애플',id:'아이디'};
-function gateBusy(on,msg){document.querySelectorAll('#gin button,#gin input').forEach(b=>b.disabled=on);const e=$('#gerr');if(e&&msg!=null)e.textContent=msg}
+function gateBusy(on,msg){document.querySelectorAll('#gin button,#gin input').forEach(b=>b.disabled=on);if(!on)document.querySelectorAll('#gin .gsel').forEach(x=>x.classList.remove('gsel'));const e=$('#gerr');if(e&&msg!=null)e.textContent=msg}
 async function gateRun(fn){gateBusy(true,'');try{const r=await fn();authDone(r)}catch(e){gateBusy(false,FB?FB.errMsg(e):String(e.message||e))}}
 function authDone(r){if(!r){showLogin();return}if(r.banned){kicked('관리자가 이 계정을 정지했어요.'+(r.msg?`<br>“${esc(r.msg)}”`:''));return}
 if(r.needNick){showNick();return}if(r.err){if(r.err==='auth'){showLogin();return}gateBusy(false,r.err);return}try{start(r)}catch(e){gateError('게임을 시작하다 오류가 났어요.',e)}}
@@ -3313,7 +3313,7 @@ $('#gin').innerHTML=`<div class="gacts"><button class="gbtn" id="ggu">게스트�
 ${window.FC_APPLE?'<button class="gbtn gsoc gap" id="gap"> 애플로 계속하기</button>':''}
 <button class="gbtn glink" id="gidt">아이디로 로그인 · 예전 계정</button></div><p class="gerr" id="gerr"></p>
 <p class="gsub" style="font-size:12px;margin-top:6px">게스트로 시작해도 나중에 구글·아이디로 연결하면 다른 기기에서 이어서 할 수 있어요.</p>`;
-$('#ggu').onclick=()=>gateRun(()=>FB.guest());$('#ggo').onclick=()=>gateRun(()=>FB.google());const ap=$('#gap');if(ap)ap.onclick=()=>gateRun(()=>FB.apple());$('#gidt').onclick=showIdForm}
+document.getElementById('gin').addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.gbtn');if(t&&!t.disabled){document.querySelectorAll('#gin .gsel').forEach(x=>x.classList.remove('gsel'));t.classList.add('gsel')}},true);$('#ggu').onclick=()=>gateRun(()=>FB.guest());$('#ggo').onclick=()=>gateRun(()=>FB.google());const ap=$('#gap');if(ap)ap.onclick=()=>gateRun(()=>FB.apple());$('#gidt').onclick=showIdForm}
 function showIdForm(){$('#gin').innerHTML=`<div class="gtabs"><button data-g="login" class="${gmode==='login'?'on':''}">아이디 로그인</button><button data-g="join" class="${gmode==='join'?'on':''}">아이디 만들기</button></div>
 <form class="gform" id="gf"><label>아이디<input id="gid" autocomplete="username" autocapitalize="off" maxlength="16" required></label>
 <label>비밀번호<input id="gpw" type="password" autocomplete="${gmode==='login'?'current-password':'new-password'}" required></label>
