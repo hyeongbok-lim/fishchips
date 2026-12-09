@@ -324,7 +324,7 @@ html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!imp
 <div class="setr"><span>소리</span><button class="snd" id="snd" aria-label="소리 설정"></button></div>
 <div class="setr"><span>진동</span><button class="snd" id="vibb"></button></div>
 <div class="setr"><span>큰 이펙트</span><button class="snd" data-fxset></button></div>
-<div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">SR 이상</option><option value="3">SSR 이상</option><option value="4">LR 이상</option><option value="5">LR 이상</option><option value="6">XR 이상</option><option value="7">환상만</option></select></div>
+<div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">SR 이상</option><option value="3">SSR 이상</option><option value="4">LR 이상</option><option value="5">MR 이상</option><option value="6">UR 이상</option><option value="7">환상만</option></select></div>
 <div class="setr col"><span>자동 방생<small>이 등급 이하는 발견해도 수조에 넣지 않고 바로 바다로 돌려보내요 (처음 보는 물고기와 변이는 제외)</small></span><select id="arsel"><option value="">끔</option><option value="0">일반만</option><option value="1">고급 이하</option><option value="2">희귀 이하</option><option value="3">영웅 이하</option></select><button class="snd" id="arnow" style="width:100%">지금 수조에서도 이 등급 이하 방생</button></div>
 <div class="setr col"><span>내 지역<small>주간 지역 랭킹에서 같은 지역 사장님들과 겨뤄요</small></span><select id="regsel"><option value="">선택 안 함</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충북</option><option>충남</option><option>대전</option><option>세종</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option><option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option><option>해외</option></select></div>
 <div id="setacct"></div><div class="setr" style="margin-top:14px"><span>터치 진단<small>강화 버튼 문제 확인용</small></span><button class="snd" id="dbgb" style="min-height:44px">끔</button></div>
@@ -2033,7 +2033,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796815404;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796815430;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2119,7 +2119,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)sndCheck()});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
-const RAR=[{n:'N',c:'#c8d0e0',w:60},{n:'R',c:'#5fd068',w:25},{n:'SR',c:'#4aa8ff',w:10},{n:'SSR',c:'#c070ff',w:4},{n:'LR',c:'#ffb020',w:1},{n:'MR',c:'#ff4f6a',w:.15},{n:'XR',c:'#7af0ff',w:.02},{n:'UR',c:'#ffd8ff',w:.00001}];
+const RAR=[{n:'N',c:'#c8d0e0',w:60},{n:'R',c:'#5fd068',w:25},{n:'SR',c:'#4aa8ff',w:10},{n:'SSR',c:'#c070ff',w:4},{n:'LR',c:'#ffb020',w:1},{n:'MR',c:'#ff4f6a',w:.15},{n:'UR',c:'#7af0ff',w:.02},{n:'EX',c:'#ffd8ff',w:.00001}];
 const SH={
 fish:["......ffff......","....oobbbbboo.oo","..oobbsbbsbbboof",".obebbsbbsbbbbff","obbbbbsbbsbbbbff",".owwwwswwswwwoff","..oowwwwwwwoo.of","....oowwwoo...oo",".......ff......."],
 puff:["...f.f.f.....","..ooooooo....",".obbbbbbbo..o","obebbsbbbbooo","obbbbbbbbbbff","obbsbbsbbbbff","owwwwwwwwwooo",".owwwwwwwo..o","..ooooooo....","...f.f.f....."],
