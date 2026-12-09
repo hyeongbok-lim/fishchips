@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796835396;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796836865;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2435,11 +2435,11 @@ cv.addEventListener('pointerdown',e=>{if(!running)return;const r=cv.getBoundingC
 
 /* 발견 공통 처리 */
 function fantasyFx(){const x=X();x.stats.fant=(x.stats.fant||0)+1;[200,600,1000,1500,2100].forEach((d,i)=>setTimeout(()=>{burst(7,160,null,null,1.2);flash(['#ff4f6a','#ffd23f','#5fd068','#4aa8ff','#c070ff'][i])},d));buzz([100,60,100,60,300])}
-function gainFish(id,label){const f=FISH[id],x=X(),isNew=!S.seen[id],full=invCount()>=tankCap(),v=Math.floor(id/1000),rl=!v&&!isNew&&x.autoRel!=null&&x.autoRel!==''&&f.r<=+x.autoRel;if(rl)x.stats.autoRel=(x.stats.autoRel||0)+1;
+function gainFish(id,label){const f=FISH[id],x=X(),isNew=!S.seen[id],v=Math.floor(id/1000),apW=x.autoPet!=null&&x.autoPet!==''&&f.r>=+x.autoPet,ap=apW&&petCount()<petCap(),full=!ap&&invCount()>=tankCap(),rl=!ap&&!v&&!isNew&&x.autoRel!=null&&x.autoRel!==''&&f.r<=+x.autoRel;if(apW&&!ap)setTimeout(()=>toast(`내 어항이 가득 차서 ${f.n}을(를) 못 넣었어요 (${petCap()}마리)`),500);if(rl)x.stats.autoRel=(x.stats.autoRel||0)+1;
 const lv0=fishLv(id);if(isNew&&!v)setTimeout(()=>addXp(10),0);S.seen[id]=1;S.seen[id%1000]=1;S.caught[id]=(S.caught[id]||0)+1;{const lv1=fishLv(id);if(lv1>lv0)setTimeout(()=>{const bn=FISH[id%1000]?FISH[id%1000].n:f.n;toast(`⬆ ${bn} Lv.${lv1} 달성! 판매가 +${Math.round((lv1-1)*FLV_B*100)}%`);if(lv1===5||lv1===10){const x2=X(),kk=(id%1000)+'_'+lv1;x2.flvR=x2.flvR||{};if(!x2.flvR[kk]){x2.flvR[kk]=1;mailAdd({ti:`물고기 레벨 ${lv1} · ${bn}`,msg:`${bn}을(를) ${FLV[lv1-1]}마리 잡아 Lv.${lv1}이 됐어요!`,pearl:lv1===10?10:3})}}sfx('up');if(lv1>=5)stageBurst(100,80,lv1>=8?8:5,lv1>=8?40:24)},400)}
 if(v){x.vseen[id]=1;x.stats.mut=(x.stats.mut||0)+1;if(v===3)x.stats.gold=(x.stats.gold||0)+1;mprog('mut',1)}
 mprog('catch',1);if(f.r>=2)mprog('rare',1);
-if(!full&&!rl)S.inv[id]=(S.inv[id]||0)+1;const ap=!full&&!rl&&x.autoPet!=null&&x.autoPet!==''&&f.r>=+x.autoPet&&petCount()<petCap();if(ap){S.inv[id]--;if(!S.inv[id])delete S.inv[id];x.pets=x.pets||{};x.pets[id]=(x.pets[id]||0)+1;aqSync();setTimeout(()=>toast(`♥ ${f.n}을(를) 내 어항으로 보냈어요`),400)}for(let i=0;i<4;i++)bub.push({x:20+Math.random()*160,y:150,v:8+Math.random()*8});
+if(!full&&!rl&&!ap)S.inv[id]=(S.inv[id]||0)+1;if(ap){x.pets=x.pets||{};x.pets[id]=(x.pets[id]||0)+1;aqSync();setTimeout(()=>toast(`♥ ${f.n}을(를) 내 어항으로 보냈어요`),400)}for(let i=0;i<4;i++)bub.push({x:20+Math.random()*160,y:150,v:8+Math.random()*8});
 if(FM){const sc=Math.min(6,f.r+(v>=2?1:0)),col=v?VAR[v].c:RAR[f.r].c;
 if(!label){if(rl)floater('↩ 방생',100,110,'#8fa3c0');else{toast(`${f.n} 발견!${full?' (수조 가득)':''}`);sfx('fish',Math.min(6,f.r))}dirty();return}
 FMS.n++;FMS.best=Math.max(FMS.best,f.r);FMS.last=`${f.n} (${RAR[f.r].n}${v?' · '+VAR[v].n.trim():''}) 낚았다!`;
@@ -3072,6 +3072,7 @@ function offline(sec){consTick();sec=Math.min(sec,offCap());if(sec<20)return;con
 let potAvail=(X().pot||0)+potRate(S.potato||0)*sec;let n=X().closed?0:Math.min(5000,Math.floor(sec*discRate()+Math.random())),got=0,cash=0,rel=0,best=-1,sold=0;
 const cap=S.staff>=1&&!X().closed?Math.floor(sec*Math.min(1/custInt(),shop().slots/fryDur())):0;
 for(let i=0;i<n;i++){const id=mutate(roll(),1);S.seen[id]=1;S.seen[id%1000]=1;S.caught[id]=(S.caught[id]||0)+1;if(best<0||FISH[id].r>FISH[best].r)best=id;
+const xo=X();if(xo.autoPet!=null&&xo.autoPet!==''&&FISH[id].r>=+xo.autoPet&&petCount()<petCap()){xo.pets=xo.pets||{};xo.pets[id]=(xo.pets[id]||0)+1;got++;continue}
 if(sold<cap){const nd=potNeed(id),hv=Math.min(nd,Math.floor(potAvail));potAvail-=hv;cash+=Math.round(price(id)*offRate()*(.5+.5*hv/nd));S.sold++;sold++}else if(!(id<1000&&X().autoRel!=null&&X().autoRel!==''&&FISH[id].r<=+X().autoRel)&&invCount()<tankCap()){S.inv[id]=(S.inv[id]||0)+1;got++}else rel++}
 S.fry=S.fry.filter(f=>{if(S.ready.length<MAXR){S.ready.push(f.id);return false}f.t=fryDur();return true});
 X().pot=Math.min(potCap(S.potato||0),Math.max(0,potAvail));{const grown=Math.min(3000,Math.floor(potRate(S.potato||0)*sec));let k=0;for(let i=0;i<grown&&k<20;i++)if(Math.random()<.003){const o=SPOT[rollSpot()],x=X();x.sp=x.sp||{};x.sp[o.k]=(x.sp[o.k]||0)+1;k++}if(k)setTimeout(()=>toast(`자리 비운 동안 특수 감자 ${k}개가 자랐어요!`),1500)}cash+=brCash;X().run+=cash;mprog('catch',n);mprog('sell',sold);mprog('earn',cash);S.money+=cash;S.earned+=cash;setTimeout(()=>sfx('welcome'),300);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);
