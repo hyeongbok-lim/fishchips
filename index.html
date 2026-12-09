@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796836865;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796836933;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2444,12 +2444,12 @@ if(FM){const sc=Math.min(6,f.r+(v>=2?1:0)),col=v?VAR[v].c:RAR[f.r].c;
 if(!label){if(rl)floater('↩ 방생',100,110,'#8fa3c0');else{toast(`${f.n} 발견!${full?' (수조 가득)':''}`);sfx('fish',Math.min(6,f.r))}dirty();return}
 FMS.n++;FMS.best=Math.max(FMS.best,f.r);FMS.last=`${f.n} (${RAR[f.r].n}${v?' · '+VAR[v].n.trim():''}) 낚았다!`;
 stageBurst(LASTX,121,sc,14+sc*10);floater(`${f.n}!`,LASTX,108,col);
-if(f.r>=4||v>=2){shakeEl($('.stage'),true);buzz([40,30,80]);if(f.r>=7)fantasyFx();fxReveal([{img:ICON[id],n:f.n,col,tag:RAR[f.r].n+(v?` · ${VAR[v].n.trim()} 변이 ×${VAR[v].m}`:''),note:(isNew?'NEW · ':'')+'판매가 '+won(price(id)),score:sc,fid:full||ap||rl?null:id}],{label:f.r>=7?'✦ 환상의 물고기 ✦':'낚시 성공!',auto:f.r>=7?7:3})}
+if(f.r>=4||v>=2){shakeEl($('.stage'),true);buzz([40,30,80]);if(f.r>=7)fantasyFx();fxReveal([{r:f.r,img:ICON[id],n:f.n,col,tag:RAR[f.r].n+(v?` · ${VAR[v].n.trim()} 변이 ×${VAR[v].m}`:''),note:(isNew?'NEW · ':'')+'판매가 '+won(price(id)),score:sc,fid:full||ap||rl?null:id}],{label:f.r>=7?'✦ 환상의 물고기 ✦':'낚시 성공!',auto:f.r>=7?7:3})}
 else{sfx('fish',Math.min(6,f.r+(v?1:0)));if(f.r>=2||v||isNew){shakeEl($('.stage'),false);if(isNew)floater('NEW',LASTX,96,'#ffd23f')}}
 dirty();return}
 if(rl&&!label&&f.r<FXL){floater(`↩ ${f.n} 방생`,100,110,'#8fa3c0');dirty();return}
 const big=label?(f.r>=4||v>=2):(f.r>=FXL||(isNew&&f.r>=4)||(v===3&&f.r>=FXL-2));
-if(big&&(fxN<2||f.r>=7)){shakeEl($('.stage'),true);const sc=Math.min(7,f.r+(v>=2?1:0));if(f.r>=7)fantasyFx();fxReveal([{img:ICON[id],n:f.n,col:v?VAR[v].c:RAR[f.r].c,tag:RAR[f.r].n+(v?` · ${VAR[v].n.trim()} 변이 ×${VAR[v].m}`:''),note:(isNew?'NEW · ':'')+'판매가 '+won(price(id))+(full?' · 수조 가득':''),score:sc,fid:full||ap||rl?null:id}],{label:f.r>=7?'✦ 환상의 물고기 ✦':(label||'발견!'),auto:f.r>=7?7:label?4:3});dirty();return}
+if(big&&(fxN<2||f.r>=7)){shakeEl($('.stage'),true);const sc=Math.min(7,f.r+(v>=2?1:0));if(f.r>=7)fantasyFx();fxReveal([{r:f.r,img:ICON[id],n:f.n,col:v?VAR[v].c:RAR[f.r].c,tag:RAR[f.r].n+(v?` · ${VAR[v].n.trim()} 변이 ×${VAR[v].m}`:''),note:(isNew?'NEW · ':'')+'판매가 '+won(price(id))+(full?' · 수조 가득':''),score:sc,fid:full||ap||rl?null:id}],{label:f.r>=7?'✦ 환상의 물고기 ✦':(label||'발견!'),auto:f.r>=7?7:label?4:3});dirty();return}
 sfx('fish',Math.min(6,f.r+(v?1:0)));if(f.r>=2||v)stageBurst(100,124,Math.min(7,f.r+(v?1:0)),8+f.r*4);
 if(isNew||(label&&(f.r>=2||v)))showPop(fishPop(id,isNew,full,label));else toast(f.r>=2||v?`${v?VAR[v].n:''}${f.n} (${RAR[f.r].s}) 발견!${rl?' · 방생':full?' · 수조 가득':''}`:`${label?label+' ':''}${f.n} 발견!${rl?' · 바로 방생':full?' (수조 가득 · 놓아줌)':''}`);dirty()}
 function discover(){gainFish(mutate(roll(),1))}
@@ -2610,7 +2610,7 @@ function grant(res){const g=G(),x=X();
 if(res.k==='fish'){const id=res.id,f=FISH[id],isNew=!S.seen[id],v=Math.floor(id/1000);S.seen[id]=1;S.seen[id%1000]=1;S.caught[id]=(S.caught[id]||0)+1;
 if(v){x.vseen[id]=1;x.stats.mut=(x.stats.mut||0)+1;if(v===3)x.stats.gold=(x.stats.gold||0)+1}
 let note=isNew?'NEW':'',fid=null;if(invCount()<tankCap()){S.inv[id]=(S.inv[id]||0)+1;fid=id}else{const p=price(id);S.money+=p;note='수조 가득 · '+won(p)+' 판매'}
-return {img:ICON[id],n:f.n,col:v?VAR[v].c:RAR[f.r].c,tag:RAR[f.r].n+(v?' · '+VAR[v].n.trim():''),note,hi:f.r>=4||v>=2,score:Math.min(6,f.r+(v>=2?1:0)),fid}}
+return {r:f.r,img:ICON[id],n:f.n,col:v?VAR[v].c:RAR[f.r].c,tag:RAR[f.r].n+(v?' · '+VAR[v].n.trim():''),note,hi:f.r>=4||v>=2,score:Math.min(6,f.r+(v>=2?1:0)),fid}}
 if(res.k==='card'){const c=res.c,lv=g.cards[c.id]|0;let note;if(lv>=CARD_MAX){const bk=[5,10,25,60][c.r];x.pearl+=bk;note=`최대 레벨 · 진주 +${bk}`}else{g.cards[c.id]=lv+1;note=lv?`Lv.${lv+1}로 레벨 업`:'NEW'}
 return {img:CARDI[c.id],n:c.n,col:CR[c.r].c,tag:CR[c.r].n,note,hi:c.r>=2,card:1,score:[1,2,4,5][c.r],ttl:c.r>=2?CR[c.r].n+(c.r===3?'!!':'!'):''}}
 const s=res.s,slv=g.skins[s.id]|0;let note;if(slv>=CARD_MAX){const bk=SKR[s.r].back;x.pearl+=bk;note=`최대 레벨 · 진주 +${bk}`}else{g.skins[s.id]=slv+1;note=slv?`Lv.${slv+1}로 레벨 업`:'NEW · 꾸미기 탭에서 장착'}
@@ -2685,7 +2685,7 @@ if(start!==best){await tapWait(dur*.55);ch.style.setProperty('--g',scol(best));f
 ch.classList.remove('rock')}
 flash(best>=4?scol(best):'#ffffff');sfx(best>=4?'boom':'up');if(best>=4){buzz([60,40,140]);shakeEl($('#fxo'),true)}burst(best,best>=5?160:best>=4?110:50);if(best>=6){setTimeout(()=>burst(6,120),300);setTimeout(()=>burst(6,120),650)}
 if(items.length===1){const it=items[0],sc=it.score||0;
-body.innerHTML=`<div class="rays big"></div>${o.label?`<p class="fxh" style="color:#fff">${esc(o.label)}</p>`:''}${(it.ttl!=null?it.ttl:STIT[sc])?`<p class="fxtier tier${sc}">${it.ttl!=null?it.ttl:STIT[sc]}</p>`:''}
+body.innerHTML=`<div class="rays big"></div>${o.label?`<p class="fxh" style="color:#fff">${esc(o.label)}</p>`:''}${(()=>{const tt=it.ttl!=null?it.ttl:it.r!=null?STIT[it.r]:STIT[sc];return tt?`<p class="fxtier tier${it.r!=null?it.r:sc}">${tt}</p>`:''})()}
 <img class="rvimg${sc>=4?' pop':''}" src="${it.img}" alt="" style="--c:${it.col}"><p class="rvn" style="color:${it.col}">${esc(it.n)}</p><p class="rvt">${esc(it.tag)}${it.note?' · '+esc(it.note):''}</p>${it.extra||''}<div class="fxbtns2">${it.fid!=null?`<button class="buy fxkeep" data-fxkeep="${it.fid}">♥ 키우기</button>`:''}<button class="buy fxok" id="fxok">확인</button></div>`;
 sfx('fish',Math.min(6,sc));}
 else{body.innerHTML=`<p class="fxt">${esc(o.title||'')}</p><div class="fxg">${items.map((it,i)=>`<div class="fc2" id="fc${i}" style="--c:${it.col}"><div class="fin"><div class="fbk"></div><div class="ffr${(it.score||0)>=4?' hi':''}"><img src="${it.img}" alt=""><b>${esc(it.n)}</b><i>${esc(it.tag)}</i>${it.note?`<small>${esc(it.note)}</small>`:''}${it.fid!=null?`<button class="fkp" data-fxkeep="${it.fid}" aria-label="키우기">♥</button>`:''}</div></div></div>`).join('')}</div><div class="fxbtns"><button class="buy" id="fxall">모두 공개</button><button class="buy fxok" id="fxok" hidden>확인</button></div>`;
