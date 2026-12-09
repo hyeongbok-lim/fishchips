@@ -2032,7 +2032,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796794803;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796795154;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2434,7 +2434,7 @@ cv.addEventListener('pointerdown',e=>{if(!running)return;const r=cv.getBoundingC
 /* 발견 공통 처리 */
 function fantasyFx(){const x=X();x.stats.fant=(x.stats.fant||0)+1;[200,600,1000,1500,2100].forEach((d,i)=>setTimeout(()=>{burst(7,160,null,null,1.2);flash(['#ff4f6a','#ffd23f','#5fd068','#4aa8ff','#c070ff'][i])},d));buzz([100,60,100,60,300])}
 function gainFish(id,label){const f=FISH[id],x=X(),isNew=!S.seen[id],full=invCount()>=tankCap(),v=Math.floor(id/1000),rl=!v&&!isNew&&x.autoRel!=null&&x.autoRel!==''&&f.r<=+x.autoRel;if(rl)x.stats.autoRel=(x.stats.autoRel||0)+1;
-const lv0=fishLv(id);if(isNew&&!v)setTimeout(()=>addXp(20),0);S.seen[id]=1;S.seen[id%1000]=1;S.caught[id]=(S.caught[id]||0)+1;{const lv1=fishLv(id);if(lv1>lv0)setTimeout(()=>{const bn=FISH[id%1000]?FISH[id%1000].n:f.n;toast(`⬆ ${bn} Lv.${lv1} 달성! 판매가 +${Math.round((lv1-1)*FLV_B*100)}%`);if(lv1===5||lv1===10){const x2=X(),kk=(id%1000)+'_'+lv1;x2.flvR=x2.flvR||{};if(!x2.flvR[kk]){x2.flvR[kk]=1;mailAdd({ti:`물고기 레벨 ${lv1} · ${bn}`,msg:`${bn}을(를) ${FLV[lv1-1]}마리 잡아 Lv.${lv1}이 됐어요!`,pearl:lv1===10?10:3})}}sfx('up');if(lv1>=5)stageBurst(100,80,lv1>=8?8:5,lv1>=8?40:24)},400)}
+const lv0=fishLv(id);if(isNew&&!v)setTimeout(()=>addXp(10),0);S.seen[id]=1;S.seen[id%1000]=1;S.caught[id]=(S.caught[id]||0)+1;{const lv1=fishLv(id);if(lv1>lv0)setTimeout(()=>{const bn=FISH[id%1000]?FISH[id%1000].n:f.n;toast(`⬆ ${bn} Lv.${lv1} 달성! 판매가 +${Math.round((lv1-1)*FLV_B*100)}%`);if(lv1===5||lv1===10){const x2=X(),kk=(id%1000)+'_'+lv1;x2.flvR=x2.flvR||{};if(!x2.flvR[kk]){x2.flvR[kk]=1;mailAdd({ti:`물고기 레벨 ${lv1} · ${bn}`,msg:`${bn}을(를) ${FLV[lv1-1]}마리 잡아 Lv.${lv1}이 됐어요!`,pearl:lv1===10?10:3})}}sfx('up');if(lv1>=5)stageBurst(100,80,lv1>=8?8:5,lv1>=8?40:24)},400)}
 if(v){x.vseen[id]=1;x.stats.mut=(x.stats.mut||0)+1;if(v===3)x.stats.gold=(x.stats.gold||0)+1;mprog('mut',1)}
 mprog('catch',1);if(f.r>=2)mprog('rare',1);
 if(!full&&!rl)S.inv[id]=(S.inv[id]||0)+1;const ap=!full&&!rl&&x.autoPet!=null&&x.autoPet!==''&&f.r>=+x.autoPet&&petCount()<petCap();if(ap){S.inv[id]--;if(!S.inv[id])delete S.inv[id];x.pets=x.pets||{};x.pets[id]=(x.pets[id]||0)+1;aqSync();setTimeout(()=>toast(`♥ ${f.n}을(를) 내 어항으로 보냈어요`),400)}for(let i=0;i<4;i++)bub.push({x:20+Math.random()*160,y:150,v:8+Math.random()*8});
@@ -2780,12 +2780,12 @@ const bk=t.closest('[data-gbblk]');if(bk){const x=X();x.gbBlock=x.gbBlock||[];if
 document.addEventListener('click',e=>{if(e.target.closest('#roulgo')){e.stopPropagation();roulOpen();return}if(e.target.closest('#gbsend,[data-gbdel],[data-gbrep],[data-gbblk]')){e.stopPropagation();gbClick(e)}},true);
 
 /* ===== 사장님 레벨 ===== */
-const LV_MAX=50,lvT=l=>l<=1?0:Math.round(25*Math.pow(l-1,2.2));
+const LV_MAX=50,lvT=l=>l<=1?0:Math.round(80*Math.pow(l-1,2.2)),lvTold=l=>l<=1?0:Math.round(25*Math.pow(l-1,2.2));
 const FEAT=[{k:'m',lv:2,n:'미션 탭'},{k:'g',lv:3,n:'꾸미기 탭'},{k:'a',lv:4,n:'어항 탭'},{k:'q',lv:5,n:'상점 탭'},{k:'feed',lv:7,n:'어항 밥 주기'},{k:'aqdeco',lv:8,n:'어항 꾸미기'},{k:'name',lv:9,n:'물고기 이름 짓기'},{k:'br',lv:10,n:'분점'},{k:'visit',lv:12,n:'놀러가기·친구'}],FEATK={};FEAT.forEach(f=>FEATK[f.k]=f);
-function xpInit(){const x=X();if(x.xp==null){let seen=0;try{seen=Object.keys(S.seen||{}).filter(k=>+k<1000).length}catch(e){}x.xp=Math.round((S.sold||0)*1+seen*20+(x.pres||0)*400+((x.att&&x.att.streak)||0)*30);x.lvSeen=lvOf(x.xp)}return x}
+function xpInit(){const x=X();if(x.xp==null){let seen=0;try{seen=Object.keys(S.seen||{}).filter(k=>+k<1000).length}catch(e){}x.xp=Math.round((S.sold||0)*1+seen*20+(x.pres||0)*400+((x.att&&x.att.streak)||0)*30);x.lvSeen=lvOf(x.xp)}if(x.lvV!==2){x.lvV=2;let l=1;while(l<LV_MAX&&x.xp>=lvTold(l+1))l++;x.unlLv=Math.max(x.unlLv||0,l)}return x}
 function lvOf(xp){if(xp==null)xp=xpInit().xp;let l=1;while(l<LV_MAX&&xp>=lvT(l+1))l++;return l}
 function myLv(){return lvOf(xpInit().xp)}
-function unlocked(k){const f=FEATK[k];return !f||myLv()>=f.lv}
+function unlocked(k){const f=FEATK[k];return !f||myLv()>=f.lv||(xpInit().unlLv||0)>=f.lv}
 function lockMsg(k){const f=FEATK[k];toast(`🔒 ${f.n}은(는) 사장님 Lv.${f.lv}에 열려요 (지금 Lv.${myLv()})`)}
 function addXp(n){if(!S||!S.x)return;const x=xpInit(),l0=lvOf(x.xp);x.xp+=n;const l1=lvOf(x.xp);if(l1>l0)setTimeout(()=>lvUp(l0,l1),400);lvBadge()}
 function lvUp(l0,l1){const x=X();for(let l=l0+1;l<=l1;l++){const g=Math.max(5000,Math.round(incomePerSec()*90*l)),pl=l%5===0?(l%10===0?15:5):0;mailAdd({ti:`사장님 레벨 업 · Lv.${l}`,msg:`사장님 Lv.${l} 달성 축하해요!`+(FEAT.filter(f=>f.lv===l).map(f=>` 「${f.n}」 기능이 열렸어요.`).join('')),money:g,pearl:pl})}
@@ -2794,7 +2794,7 @@ showPop(`<div class="pc lvp"><div class="rays"></div><p class="nm">사장님 레
 function lvBadge(){const b=$('#lvb');if(!b)return;const x=xpInit(),l=lvOf(x.xp),a=lvT(l),c=l>=LV_MAX?a+1:lvT(l+1),pc=l>=LV_MAX?100:Math.max(0,Math.min(100,(x.xp-a)/(c-a)*100));const t=`Lv.${l}`;if(b.firstChild?b.firstChild.textContent!==t:true)b.innerHTML=`${t}<i style="width:${pc}%"></i>`;else{const i=b.querySelector('i');if(i)i.style.width=pc+'%'}
 document.querySelectorAll('.tabs [data-tab]').forEach(tb=>{const lk=!unlocked(tb.dataset.tab);if(tb.classList.contains('lock')!==lk)tb.classList.toggle('lock',lk)})}
 function lvCard(){const x=xpInit(),l=lvOf(x.xp),a=lvT(l),c=lvT(Math.min(LV_MAX,l+1)),pc=l>=LV_MAX?100:(x.xp-a)/(c-a)*100,nx=FEAT.find(f=>f.lv>l);
-return `<div class="box lvcard"><div><small>사장님 레벨</small><b>Lv.${l}${l>=LV_MAX?' (MAX)':''}</b></div><div class="lvbar"><i style="width:${pc}%"></i></div><small>${l>=LV_MAX?'최고 레벨이에요':`다음 레벨까지 ${(c-x.xp).toLocaleString('ko-KR')} XP`} · 판매 1그릇 +1 · 새 물고기 +20 · 미션 +15 · 출석 +30</small>${nx?`<small class="lvnx">🔒 다음 해금: Lv.${nx.lv} ${nx.n}</small>`:''}</div>`}
+return `<div class="box lvcard"><div><small>사장님 레벨</small><b>Lv.${l}${l>=LV_MAX?' (MAX)':''}</b></div><div class="lvbar"><i style="width:${pc}%"></i></div><small>${l>=LV_MAX?'최고 레벨이에요':`다음 레벨까지 ${(c-x.xp).toLocaleString('ko-KR')} XP`} · 판매 1그릇 +1 · 새 물고기 +10 · 미션 +15 · 출석 +30</small>${nx?`<small class="lvnx">🔒 다음 해금: Lv.${nx.lv} ${nx.n}</small>`:''}</div>`}
 document.addEventListener('click',e=>{const tb=e.target.closest&&e.target.closest('.tabs [data-tab]');if(tb&&!unlocked(tb.dataset.tab)){e.stopImmediatePropagation();e.preventDefault();lockMsg(tb.dataset.tab);return}
 const g=[['#aqeb','aqdeco'],['#aqvisit','visit'],['[data-brtog]','br'],['#aqfeed','feed'],['[data-fname]','name']];for(const [sel,k] of g){if(e.target.closest&&e.target.closest(sel)&&!unlocked(k)&&!(k==='aqdeco'&&AQ.edit)){e.stopImmediatePropagation();e.preventDefault();lockMsg(k);return}}},{capture:true});
 setInterval(()=>{try{lvBadge()}catch(_){}},1000);
