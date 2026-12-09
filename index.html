@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796836955;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796837081;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2644,7 +2644,7 @@ function renderSkins(){const g=G();return `<h3>스킨 장착 <small>장착한 �
 const cur=SKINS.find(z=>z.id===g.skin[k]);return `<div class="sk box"><b>${SKK[k]}${cur?` <small class="skb">${cur.d} ${buffTxt(cur.b,g.skins[cur.id]|0)} 적용 중</small>`:''}</b><div class="skl"><button data-skin="${k}:" class="${!g.skin[k]?'on':''}">기본</button>${own.map(s=>`<button data-skin="${k}:${s.id}" class="${g.skin[k]===s.id?'on':''}"><img src="${skinIcon(s)}" alt=""><span>${s.n} Lv.${g.skins[s.id]|0}<em>${s.d} ${buffTxt(s.b,g.skins[s.id]|0)}</em></span></button>`).join('')}${own.length?'':'<span class="hint">뽑기 탭의 꾸미기 상자에서 얻어요</span>'}</div></div>`}).join('')}`}
 /* ===== 연출: 상자 개봉·플래시·파티클·카드 뒤집기 ===== */
 const SCOL=['#c8d0e0','#5fd068','#4aa8ff','#c070ff','#ffb020','#ff4f6a','rainbow','rainbow'];
-const STIT=['','','','','★★★!','★★★★!!','★★★★★!!!','★‍!!!!'];
+const STIT=['','','','','대박!','초대박!!','우주급!!!','환상!!!!'];
 const rbw=()=>`hsl(${Math.random()*360|0},95%,65%)`;
 const scol=sc=>SCOL[Math.max(0,Math.min(7,sc))]==='rainbow'?(sc>=7?'#ffd8ff':'#7af0ff'):SCOL[Math.max(0,Math.min(7,sc))];
 let PT=[],ptRun=false;
