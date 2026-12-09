@@ -2024,7 +2024,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796788366;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796788562;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3150,8 +3150,8 @@ let d=260;const tick=()=>{if(!HB)return;if(buyUp(k,true)){HB.n++;dlog('hold step
 ['pointerup','pointercancel','blur'].forEach(ev=>window.addEventListener(ev,holdStop));
 let TOFF=null;try{const v=localStorage.getItem('fc_toff');if(v!==null&&v!=='')TOFF=+v}catch(_){}let lastTE=null;
 document.addEventListener('touchend',e=>{const p=e.changedTouches&&e.changedTouches[0];if(p)lastTE={x:p.clientX,y:p.clientY,t:Date.now()}},{capture:true,passive:true});
-document.addEventListener('click',e=>{if(!e.isTrusted||!lastTE||Date.now()-lastTE.t>800||(e.clientX===0&&e.clientY===0))return;if(Math.abs(e.clientX-lastTE.x)>40)return;const d=e.clientY-lastTE.y;if(Math.abs(d)>220)return;TOFF=TOFF===null?d:Math.round(TOFF*.6+d*.4);lastTE=null;try{localStorage.setItem('fc_toff',String(TOFF))}catch(_){}},{capture:true});
-function TCAL(){return TOFF!==null}
+let TCN=0;document.addEventListener('click',e=>{if(!e.isTrusted||!lastTE||Date.now()-lastTE.t>800)return;const tg=e.target&&e.target.closest&&e.target.closest('button,[data-tab],summary,a,.box');if(!tg)return;const r=tg.getBoundingClientRect();if(r.height>120||r.height<12)return;const ty=lastTE.y;let d=0;if(ty<r.top+4)d=(r.top+r.height/2)-ty;else if(ty>r.bottom-4)d=(r.top+r.height/2)-ty;if(Math.abs(d)>240)return;TOFF=TOFF===null?d:Math.round(TOFF*.6+d*.4);TCN++;lastTE=null;try{localStorage.setItem('fc_toff',String(TOFF))}catch(_){}},{capture:true});
+function TCAL(){return TOFF!==null&&(TCN>=2||Math.abs(TOFF)<6)}
 function TEL(e){let t=e.target;if(t&&t.nodeType!==1)t=t.parentElement;const p=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0]);if(p&&TCAL()){const f=document.elementFromPoint(p.clientX,p.clientY+TOFF);if(f&&f.closest)t=f}return t&&t.closest?t:document.body}
 let DBG=null;function dlog(t){if(!DBG)return;DBG.push(((performance.now()/1000)%100).toFixed(2)+' '+t);if(DBG.length>14)DBG.shift();let el=$('#dbgl');if(!el){el=document.createElement('div');el.id='dbgl';el.style.cssText='position:fixed;left:4px;right:4px;top:calc(env(safe-area-inset-top) + 4px);z-index:99;background:#000d;color:#7f7;font:11px/1.3 monospace;padding:4px;pointer-events:none;white-space:pre-wrap';document.body.appendChild(el)}el.textContent=DBG.join('\n')}
 document.addEventListener('click',e=>{if(!e.target.closest('#dbgb'))return;DBG=DBG?null:[];e.target.textContent=DBG?'켬':'끔';const el=$('#dbgl');if(el&&!DBG)el.remove();else dlog('진단 시작 v'+String(window.FC_VER||'').slice(-6))});
