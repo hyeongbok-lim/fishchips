@@ -2033,7 +2033,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796815534;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796833633;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3282,7 +3282,7 @@ function loadRank(){call('apiRanking').then(r=>{rankData=r||[];if(tab==='d')dirt
 
 window.addEventListener('resize',()=>{if(tab==='a'){AQ.sig='';render()}});
 const TABORD=()=>[...document.querySelectorAll('.tabs [data-tab]')].map(b=>b.dataset.tab).filter(k=>unlocked(k));let SWD=0;
-function slideIn(k,dir){const el=$('#'+k);if(!el||!dir)return;el.classList.remove('tinL','tinR');void el.offsetWidth;el.classList.add(dir>0?'tinR':'tinL');clearTimeout(el.__st);el.__st=setTimeout(()=>el.classList.remove('tinL','tinR'),420)}
+function slideIn(k,dir){const el=$('#'+k);if(!el||!dir)return;el.classList.remove('tinL','tinR');void el.offsetWidth;el.classList.add(dir>0?'tinR':'tinL');clearTimeout(el.__st);el.__st=setTimeout(()=>{el.classList.remove('tinL','tinR');const r=el.closest('.rgt')||el;r.style.transform='translateZ(0)';requestAnimationFrame(()=>{r.style.transform=''})},420)}
 function goTab(k){const prevT=tab,oo=TABORD(),gdir=SWD||(oo.indexOf(k)>oo.indexOf(prevT)?1:-1);SWD=0;const rgF=$('.rgt'),rgY0=rgF&&innerWidth<900?rgF.getBoundingClientRect().top:null;if(k!=='a'&&AQ.edit){AQ.edit=false;AQ.sel=null;document.documentElement.classList.remove('aqfs');sync()}if(tab!==k&&window.FC_INTER)try{window.FC_INTER()}catch(e){}tab=k;sfx('tap');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===k));['k','u','g','a','q','m','b','d'].forEach(z=>$('#'+z).hidden=z!==tab);$('.stage').hidden=tab==='a';$('#app').classList.toggle('aqfull',tab==='a');const fp=$('#fmp');if(fp&&tab==='a')fp.hidden=true;else if(fp)fp.hidden=!FM;presArm=false;AQ.sig='';if(tab==='d')loadRank();render();if(innerWidth<900){const rg=$('.rgt'),ty=rg?rg.getBoundingClientRect().top+scrollY:0;if(scrollY>ty)window.scrollTo(0,ty)}else window.scrollTo(0,0);if(prevT!==k)slideIn(k,gdir);if(rgY0!==null&&prevT!==k&&(prevT==='a'||k==='a')){const d=rgY0-rgF.getBoundingClientRect().top;if(Math.abs(d)>4){rgF.style.transition='none';rgF.style.transform=`translateY(${d}px)`;void rgF.offsetHeight;rgF.style.transition='transform .38s cubic-bezier(.2,.8,.2,1)';rgF.style.transform='';clearTimeout(rgF.__ft);rgF.__ft=setTimeout(()=>{rgF.style.transition=''},420)}}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)goTab(b.dataset.tab)});
 $('main').addEventListener('change',e=>{if(e.target.id==='titleSel'){X().title=e.target.value;toast(`칭호를 「${e.target.value}」(으)로 바꿨어요`);sync()}});
