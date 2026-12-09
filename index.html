@@ -2032,7 +2032,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796794556;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796794780;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2266,7 +2266,8 @@ function roll(boost){const ws=rarW(curLuck()+(boost||0));let t=Math.random()*ws.
 let pl=pool(r);while(!pl.length&&r>0)pl=pool(--r);const tw=pl.reduce((a,x)=>a+fw(x),0);let u=Math.random()*tw;for(const f of pl){u-=fw(f);if(u<=0)return f.id}return pl[pl.length-1].id}
 function mutate(id,boost){const b=(1+decoSum('mut')+cardSum('mut'))*(boost||1),u=Math.random();const v=u<.002*b?3:u<.012*b?2:u<.042*b?1:0;return id+1000*v}
 function mutEV(){const b=1+decoSum('mut')+cardSum('mut');return 1+.03*b*2+.01*b*4+.002*b*19}
-function discRate(){return rate(S.net)/20*CFG.disc*(1+decoSum('disc'))*(1+.01*X().scales)*ENV().disc*(1+cardSum('disc'))*(1+buffV('disc'))}
+function earlyM(){let l=10;try{l=myLv()}catch(e){}return l<10?1+(10-l)*.3:1}
+function discRate(){return rate(S.net)/20*earlyM()*CFG.disc*(1+decoSum('disc'))*(1+.01*X().scales)*ENV().disc*(1+cardSum('disc'))*(1+buffV('disc'))}
 function globalM(){return (1+decoSum('price'))*(1+.05*X().scales)*ENV().price*(1+cardSum('price'))*(1+buffV('price'))}
 function custM(){return (1+decoSum('cust'))*ENV().cust*(1+cardSum('cust'))*(1+buffV('cust'))}
 
