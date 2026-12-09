@@ -324,7 +324,7 @@ html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!imp
 <div class="setr"><span>소리</span><button class="snd" id="snd" aria-label="소리 설정"></button></div>
 <div class="setr"><span>진동</span><button class="snd" id="vibb"></button></div>
 <div class="setr"><span>큰 이펙트</span><button class="snd" data-fxset></button></div>
-<div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">희귀 이상</option><option value="3">영웅 이상</option><option value="4">전설 이상</option><option value="5">신화 이상</option><option value="6">우주 이상</option><option value="7">환상만</option></select></div>
+<div class="setr col"><span>자동으로 어항에 넣기<small>이 등급 이상을 발견하면 튀기지 않고 내 어항으로 보내요 (어항에 자리가 있을 때)</small></span><select id="apsel"><option value="">끔</option><option value="2">SR 이상</option><option value="3">SSR 이상</option><option value="4">UR 이상</option><option value="5">LR 이상</option><option value="6">MR 이상</option><option value="7">환상만</option></select></div>
 <div class="setr col"><span>자동 방생<small>이 등급 이하는 발견해도 수조에 넣지 않고 바로 바다로 돌려보내요 (처음 보는 물고기와 변이는 제외)</small></span><select id="arsel"><option value="">끔</option><option value="0">일반만</option><option value="1">고급 이하</option><option value="2">희귀 이하</option><option value="3">영웅 이하</option></select><button class="snd" id="arnow" style="width:100%">지금 수조에서도 이 등급 이하 방생</button></div>
 <div class="setr col"><span>내 지역<small>주간 지역 랭킹에서 같은 지역 사장님들과 겨뤄요</small></span><select id="regsel"><option value="">선택 안 함</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충북</option><option>충남</option><option>대전</option><option>세종</option><option>전북</option><option>전남</option><option>광주</option><option>경북</option><option>경남</option><option>대구</option><option>울산</option><option>부산</option><option>제주</option><option>해외</option></select></div>
 <div id="setacct"></div><div class="setr" style="margin-top:14px"><span>터치 진단<small>강화 버튼 문제 확인용</small></span><button class="snd" id="dbgb" style="min-height:44px">끔</button></div>
@@ -2033,7 +2033,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796813290;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796813897;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2119,7 +2119,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)sndCheck()});
 
 window.__fcStage='data';
 /* ===== 데이터 ===== */
-const RAR=[{n:'일반',c:'#c8d0e0',w:60},{n:'고급',c:'#5fd068',w:25},{n:'희귀',c:'#4aa8ff',w:10},{n:'영웅',c:'#c070ff',w:4},{n:'전설',c:'#ffb020',w:1},{n:'신화',c:'#ff4f6a',w:.15},{n:'우주',c:'#7af0ff',w:.02},{n:'환상',c:'#ffd8ff',w:.00001}];
+const RAR=[{n:'N',c:'#c8d0e0',w:60},{n:'R',c:'#5fd068',w:25},{n:'SR',c:'#4aa8ff',w:10},{n:'SSR',c:'#c070ff',w:4},{n:'UR',c:'#ffb020',w:1},{n:'LR',c:'#ff4f6a',w:.15},{n:'MR',c:'#7af0ff',w:.02},{n:'EX',c:'#ffd8ff',w:.00001}];
 const SH={
 fish:["......ffff......","....oobbbbboo.oo","..oobbsbbsbbboof",".obebbsbbsbbbbff","obbbbbsbbsbbbbff",".owwwwswwswwwoff","..oowwwwwwwoo.of","....oowwwoo...oo",".......ff......."],
 puff:["...f.f.f.....","..ooooooo....",".obbbbbbbo..o","obebbsbbbbooo","obbbbbbbbbbff","obbsbbsbbbbff","owwwwwwwwwooo",".owwwwwwwo..o","..ooooooo....","...f.f.f....."],
@@ -2222,7 +2222,7 @@ const UPS=[
 {k:'oil',t:'튀김 기름',n:l=>OILN[l],e:l=>`판매가 ×${r2(oilM(l))} · 튀김 ${oilT(l)}초`},
 {k:'batter',t:'튀김옷',n:l=>BATN[l],e:l=>`판매가 ×${r2(batM(l))}`},
 {k:'net',t:'낚시 도구',n:l=>NETN[l],e:l=>`발견 속도 ×${r2(rate(l))}`},
-{k:'bait',t:'미끼',n:l=>BAITN[l],e:l=>`전설 이상 확률 ${topPct(l)}%`},
+{k:'bait',t:'미끼',n:l=>BAITN[l],e:l=>`UR 이상 확률 ${topPct(l)}%`},
 {k:'aqua',t:'수조 확장',n:l=>AQUAN[l],e:l=>`수조 +${l*4}칸`},
 {k:'promo',t:'홍보',n:l=>PRON[l],e:l=>`손님 ${Math.round((1/pCi(l)-1)*100)}% 더 자주 · 팁 ×${r2(pTip(l))}`},
 {k:'staff',t:'직원',n:l=>STAFF[l].n,e:l=>STAFF[l].d},
@@ -2472,7 +2472,7 @@ Rf(0,22,30,6,'#e6c56e');drawDeco(Rf,o.k,o.k==='ship'?3:o.k==='weed'?12:o.k==='pa
 function drawDecos(t){const d=X().deco;DECO.forEach(o=>{if(d[o.k])drawDeco(R,o.k,o.x,152,t)})}
 
 /* 일일 미션·출석 */
-const MT={sell:{t:'피쉬앤칩스 {g}그릇 팔기',g:()=>20+S.shop*10},catch:{t:'물고기 {g}마리 발견',g:()=>15+S.shop*5},rare:{t:'희귀 이상 물고기 {g}마리 발견',g:()=>3},
+const MT={sell:{t:'피쉬앤칩스 {g}그릇 팔기',g:()=>20+S.shop*10},catch:{t:'물고기 {g}마리 발견',g:()=>15+S.shop*5},rare:{t:'SR 이상 물고기 {g}마리 발견',g:()=>3},
 mini:{t:'수동 낚시 {g}번 성공',g:()=>5},vip:{t:'특별 손님 {g}명 대접',g:()=>2},mut:{t:'변이 물고기 {g}마리 발견',g:()=>1},
 earn:{t:'{g} 벌기',g:()=>Math.max(5000,Math.round(incomePerSec()*1200/1000)*1000),money:1}};
 const fmtD=d=>d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
@@ -2596,7 +2596,7 @@ function signC(def,time){const k=(S.x&&S.x.gacha&&S.x.gacha.skin.sign)||'';if(!k
 function applySkins(){const g=G();buildTank(TANKTH[g.skin.tank]||null);coneSkin()}
 
 /* 뽑기 */
-const GB={fish:{n:'미끼 상자',d:'희귀 물고기와 변이가 잘 나와요',pity:50,pt:'전설 이상'},staff:{n:'직원 카드',d:'모을수록 영구 버프 · 중복은 레벨 업',pity:40,pt:'SSR 이상'},skin:{n:'꾸미기 상자',d:'수조 테마 · 튀김 그릇 · 간판 · 장착하면 능력 · 중복은 레벨 업',pity:30,pt:'SSR'}};
+const GB={fish:{n:'미끼 상자',d:'희귀 물고기와 변이가 잘 나와요',pity:50,pt:'UR 이상'},staff:{n:'직원 카드',d:'모을수록 영구 버프 · 중복은 레벨 업',pity:40,pt:'SSR 이상'},skin:{n:'꾸미기 상자',d:'수조 테마 · 튀김 그릇 · 간판 · 장착하면 능력 · 중복은 레벨 업',pity:30,pt:'SSR'}};
 const COST1=10,COST10=90,FISH_BOOST=6;
 let GTAB='fish';
 function pickW(ws){const t=ws.reduce((a,b)=>a+b);let u=Math.random()*t;for(let i=0;i<ws.length;i++){u-=ws[i];if(u<=0)return i}return ws.length-1}
