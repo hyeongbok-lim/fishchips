@@ -101,7 +101,7 @@ setTimeout(__fcDiag,45000);
 <div class="fmp" id="fmp" hidden><div class="fmi"><b id="fmst">찌를 던져 보세요</b><small id="fmsc">이번 낚시 0마리</small></div><button class="fmcast" id="fmcast">던지기</button><button class="fmx" id="fmx">끝내기</button></div></div>
 
 <style>
-.tabs{display:grid;grid-template-columns:repeat(8,1fr);background:#0a1426;border-bottom:4px solid var(--ln)}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);background:#0a1426;border-bottom:4px solid var(--ln)}
 .tabs button{min-height:46px;background:none;border:0;border-right:3px solid var(--ln);color:var(--dim);font-size:15px}
 .tabs button:last-child{border-right:0}
 .tabs button{position:relative;font-size:13px;padding:0;letter-spacing:-.5px}.tabs .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:#ff4f6a;border:2px solid #000}.tabs .dot[hidden]{display:none}
@@ -200,6 +200,7 @@ html,button,summary,[data-tab],[data-buy]{touch-action:manipulation}*{-webkit-ta
 @keyframes tinR{from{transform:translate3d(22%,0,0)}to{transform:none}}@keyframes tinL{from{transform:translate3d(-22%,0,0)}to{transform:none}}.tinR{animation:tinR .3s cubic-bezier(.2,.8,.2,1)}.tinL{animation:tinL .3s cubic-bezier(.2,.8,.2,1)}.rgt{overflow-x:clip}
 #rpill{position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 8px);z-index:9;display:flex;gap:8px;align-items:center;padding:5px 10px;background:rgba(10,20,38,.82);border:2px solid #000;box-shadow:inset 0 0 0 1px #2a4677;color:#ffd23f;font-size:13px;opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .2s;pointer-events:none}#rpill.on{opacity:1;transform:none;pointer-events:auto}#rpill .rpp{color:#e8ecff}#rpill .rpp::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#f0f0ff;margin-right:4px;vertical-align:0}html.aqfs #rpill{display:none}
 .press{filter:brightness(1.22);transform:translateY(2px)}button.press{box-shadow:none!important}
+.brtog{position:relative;cursor:pointer}.brtog .brchev{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:#ffd23f;border:2px solid #ffd23f;padding:2px 8px}.brtog.on{border-color:#ffd23f}.brin{margin:-4px 0 12px;padding:8px;border:3px dashed #2a4677}@keyframes brin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.brin-open{animation:brin .25s ease-out}
 button.poor{filter:grayscale(1) brightness(.62)}
 html.aqfs #a::before{content:'';position:fixed;inset:0;background:#0a1426;z-index:29}
 html.aqfs .aqwrap{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:44dvh;height:auto;min-height:0;margin:0;z-index:30;border-bottom:4px solid #000}
@@ -237,7 +238,7 @@ main{padding:16px 18px 48px}
 @media (min-width:1500px){#app{grid-template-columns:minmax(0,1.6fr) minmax(460px,1fr)}}
 @media (min-width:900px){#app.aqfull{max-width:none}#app.aqfull .lft{display:none}#app.aqfull .rgt{grid-column:1/-1}#app.aqfull .aqwrap{height:calc(100vh - 128px)}}
 </style>
-<div class="rgt"><nav class="tabs"><button data-tab="k" class="on">주방</button><button data-tab="u">강화</button><button data-tab="g">꾸미기</button><button data-tab="a">어항</button><button data-tab="q">상점<i class="dot" id="qdot" hidden></i></button><button data-tab="m">미션<i class="dot" id="mdot" hidden></i></button><button data-tab="b">분점</button><button data-tab="d">도감</button></nav>
+<div class="rgt"><nav class="tabs"><button data-tab="k" class="on">주방</button><button data-tab="u">강화</button><button data-tab="g">꾸미기</button><button data-tab="a">어항</button><button data-tab="q">상점<i class="dot" id="qdot" hidden></i></button><button data-tab="m">미션<i class="dot" id="mdot" hidden></i></button><button data-tab="d">도감</button></nav>
 <main><section id="k"></section><section id="u" hidden></section><section id="g" hidden></section><section id="a" hidden></section><section id="q" hidden></section><section id="m" hidden></section><section id="b" hidden></section><section id="d" hidden></section></main></div>
 </div>
 
@@ -2025,7 +2026,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796789348;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796792394;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3062,7 +3063,7 @@ function buildSec(lv){return Math.max(5,Math.round(BUILD[lv]*(1+.25*BRI[curBr()]
 function consOf(k){const x=X();x.cons=x.cons||{};return x.cons[k||curBr()]}
 function consTick(){const x=X();if(!x.cons)return;const now=Date.now();for(const k in x.cons){const c=x.cons[k];if(c&&now>=c.end){delete x.cons[k];if(k===curBr()){S.shop=Math.max(S.shop,c.to)}else if(x.br[k])x.br[k].shop=Math.max(x.br[k].shop||0,c.to);
 if(running){sfx('god');toast(`${BRI[k].n} 가게 공사 완료! ▶ ${SHOP[c.to].n}`);stageBurst(40,80,4,30)}dirty()}}
-x.prep=x.prep||{};for(const k in x.prep){if(now>=x.prep[k]){delete x.prep[k];if(running){sfx('god');toast(`${BRI[k].n} 분점 오픈 준비 완료! 분점 탭에서 이동할 수 있어요`)}dirty()}}}
+x.prep=x.prep||{};for(const k in x.prep){if(now>=x.prep[k]){delete x.prep[k];if(running){sfx('god');toast(`${BRI[k].n} 분점 오픈 준비 완료! 강화 탭의 분점 카드를 눌러 이동할 수 있어요`)}dirty()}}}
 function payPearl(n,what){const x=X();if((x.pearl||0)<n){toast(`진주가 모자라요 (${n}개 필요) · 미션·출석·광고로 모을 수 있어요`);return false}x.pearl-=n;x.pearlSpent=(x.pearlSpent||0)+n;if(what)toast(what);return true}
 function skipCons(){const c=consOf();if(!c)return;const n=skipCost((c.end-Date.now())/1000);if(!payPearl(n))return;c.end=Date.now();consTick();sfx('up');sync()}
 function skipPrep(k){const x=X();if(!x.prep||!x.prep[k])return;const n=skipCost((x.prep[k]-Date.now())/1000);if(!payPearl(n))return;x.prep[k]=Date.now();consTick();sync()}
@@ -3144,6 +3145,7 @@ if(k==='shop'){if(consOf()){toast('가게 공사 중이에요');return false}con
 S.money-=c;S[k]++;if(!quiet)toast(`${u.t} ▶ ${u.n(S[k])}!`);sfx('up');render();return true}
 let HB=null;function holdStop(){if(HB)dlog('holdStop n='+HB.n+' '+(new Error().stack||'').split('\n')[2]);if(!HB)return;clearTimeout(HB.t);const n=HB.n,k=HB.k;HB=null;if(n>1){const u=UPS.find(x=>x.k===k);toast(`${u.t} ${n}단계 업그레이드! ▶ ${u.n(S[k])}`)}if(n)sync()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bmax]');if(!b||b.disabled)return;const k=b.dataset.bmax,l0=S[k];let n=0;while(n<200&&buyUp(k,true))n++;if(n){const u=UPS.find(x=>x.k===k);buzz(20);sfx('up');toast(`${u.t} ${n}단계 업그레이드! Lv.${l0+1} → ${S[k]+1}`);sync()}else toast('돈이 모자라요')});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-brtog]');if(!t)return;BROPEN=!BROPEN;sfx('tap');render();if(BROPEN){const b=$('.brin');if(b)b.classList.add('brin-open')}});
 let lastPD=0;document.addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||Date.now()-lastPD<800)return;const k=b.dataset.buy;if(buyUp(k)||consOf())sync();else{const c=upCost(k,S[k]+1);if(c!==undefined&&!consOf())toast('돈이 모자라요')}});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled||e.pointerType==='touch')return;lastPD=Date.now();e.preventDefault();holdStop();const k=b.dataset.buy;if(k==='shop'){if(buyUp(k)||consOf())sync();else if(upCost(k,S[k]+1)!==undefined&&!consOf())toast('돈이 모자라요');return}HB={k,n:0,t:0};
 if(buyUp(k))HB.n++;else{const c=upCost(k,S[k]+1);if(c!==undefined)toast('돈이 모자라요');HB=null;return}
@@ -3175,7 +3177,8 @@ h+=ids.length?`<div class="grid">${ids.map(id=>{const f=FISH[id],r=RAR[f.r];retu
 h+=`<button class="aqlink box" data-goto="a"><b>♥ 내 어항 ${petCount()}/${petCap()}</b><small>키우는 물고기는 어항 탭에서 크게 볼 수 있어요 ›</small></button>`;
 $('#k').innerHTML=h}
 function upRec(){try{return upRec0()}catch(e){return null}}function upRec0(){let best=null,bv=-1,cheap=null,cc=Infinity;const base=incomePerSec();UPS.forEach(u=>{if(u.k==='shop'&&consOf())return;const lv=S[u.k],c=upCost(u.k,lv+1);if(c===undefined||c>S.money)return;if(c<cc){cc=c;cheap=u.k}S[u.k]=lv+1;let g=0;try{g=incomePerSec()-base}catch(e){}S[u.k]=lv;const v=g/c;if(v>bv&&g>0){bv=v;best=u.k}});return best||cheap}
-function renderU(){const cb=BRI[curBr()],rec=upRec();$('#u').innerHTML=presCard()+`<div class="box brcur" style="margin-bottom:10px"><img src="${FLAGI[cb.k]}" alt=""><div><small>지금 강화 중인 분점</small><b>${cb.n} ${cb.city}점</b><small>${cb.cm>1?`강화 비용 ×${cb.cm} · 판매가 ×${cb.m}`:'본점 · 기본 강화 비용'}</small></div></div>`+UPS.map(u=>{const lv=S[u.k],max=COST[u.k].length,nx=lv+1<max;
+let BROPEN=false;
+function renderU(){const cb=BRI[curBr()],rec=upRec();$('#u').innerHTML=presCard()+`<div class="box brcur brtog${BROPEN?' on':''}" data-brtog="1" style="margin-bottom:10px"><img src="${FLAGI[cb.k]}" alt=""><div><small>지금 강화 중인 분점</small><b>${cb.n} ${cb.city}점</b><small>${cb.cm>1?`강화 비용 ×${cb.cm} · 판매가 ×${cb.m}`:'본점 · 기본 강화 비용'}</small></div><em class="brchev">${BROPEN?'접기 ▴':'분점 ▾'}</em></div>`+(BROPEN?`<div class="brin">${(()=>{try{renderB();return $('#b').innerHTML.replace(/^<div class="box brcur">[\s\S]*?<\/div><\/div>/,'')}catch(e){return ''}})()}</div>`:'')+UPS.map(u=>{const lv=S[u.k],max=COST[u.k].length,nx=lv+1<max;
 const cs=u.k==='shop'&&consOf();if(cs){const left=(cs.end-Date.now())/1000,tot=buildSec(cs.to);return `<div class="up box cons"><div class="hd"><b>${u.t} · 🔨 공사 중</b><span class="lv">Lv.${lv+1} → ${cs.to+1}</span></div><div class="cur">${esc(SHOP[cs.to].n)} 짓는 중 · <span data-cleft>${fmtLeft(left)}</span> 남음</div><div class="bar"><i data-cbar style="width:${Math.min(100,(1-left/tot)*100)}%"></i></div><button class="buy skip" data-skipc="1">💎 진주 ${skipCost(left)}개로 즉시 완공</button></div>`}
 const wl=isWall(u.k,lv+1);
 return `<div class="up box${wl?' wall':''}${rec===u.k?' rec':''}"><div class="hd"><b>${u.t}${wl?' <em class="wt">고비</em>':''}${rec===u.k?' <em class="rect">👍 추천</em>':''}</b><span class="lv">Lv.${lv+1} / ${max}</span></div><div class="pips">${Array.from({length:max},(_,i)=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</div><div class="cur">${esc(u.n(lv))} · ${u.e(lv)}</div>${nx?`<div class="nx">다음 ▶ <span>${esc(u.n(lv+1))}</span> · ${u.e(lv+1)}${u.k==='shop'&&BUILD[lv+1]?` · 🔨 공사 ${fmtLeft(buildSec(lv+1))}`:''}</div>${wl?'<div class="wn">여기는 가격이 껑충 뛰는 고비예요. 차근차근 모으거나 진주 상점의 「시간 점프」로 넘어가요</div>':''}${u.k==='shop'?`<button class="buy" data-buy="${u.k}" data-cost="${upCost(u.k,lv+1)}">${won(upCost(u.k,lv+1))} 업그레이드</button>`:`<div class="bw"><button class="buy" data-buy="${u.k}" data-cost="${upCost(u.k,lv+1)}">${won(upCost(u.k,lv+1))} 업그레이드</button><button class="buy bmax" data-bmax="${u.k}" data-cost="${upCost(u.k,lv+1)}">최대</button></div>`}`:`<button class="buy max" disabled>MAX</button>`}</div>`}).join('')}
@@ -3211,7 +3214,7 @@ function uiTick(){if(isDirty)render();$('#money').textContent=won(S.money);{cons
 if(tab==='k'){const pv=Math.floor(X().pot||0),pn=$('#potn'),pb=$('#potbar');if(pn&&+pn.textContent!==pv){pn.textContent=pv;pb.style.width=pv/potCap(S.potato||0)*100+'%';pn.closest('.potbox').classList.toggle('empty',pv<1)}const d=fryDur();document.querySelectorAll('[data-p]').forEach(e=>{const f=S.fry[e.dataset.p];if(f)e.style.width=Math.min(100,f.t/d*100)+'%'})}
 if(tab==='u'){document.querySelectorAll('[data-buy],[data-bmax]').forEach(b=>b.disabled=S.money<+b.dataset.cost);const cs=consOf(),cl=$('[data-cleft]');if(cs&&cl){const left=(cs.end-Date.now())/1000;cl.textContent=fmtLeft(left);const cb=$('[data-cbar]');if(cb)cb.style.width=Math.min(100,(1-left/buildSec(cs.to))*100)+'%';const sk=$('[data-skipc]');if(sk){const sc=skipCost(left),tx=`💎 진주 ${sc}개로 즉시 완공`;if(sk.textContent!==tx)sk.textContent=tx;sk.classList.toggle('poor',(X().pearl||0)<sc)}}}
 if(tab==='a'){const pb=$('#petup');if(pb)pb.disabled=S.money<+pb.dataset.cost}
-if(tab==='b')document.querySelectorAll('[data-bropen]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
+if(tab==='b'||tab==='u')document.querySelectorAll('[data-bropen]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
 if(tab==='g')document.querySelectorAll('[data-deco]').forEach(b=>b.disabled=S.money<+b.dataset.cost);
 if(tab==='m'&&S.x&&S.x.daily){S.x.daily.m.forEach((q,i)=>{const b=document.querySelector(`[data-mq="${i}"]`),t2=document.querySelector(`[data-mqt="${i}"]`),bt=document.querySelector(`[data-mission="${i}"]`);if(b)b.style.width=q.n/q.g*100+'%';if(t2)t2.textContent=`${MT[q.t].money?won(q.n):q.n} / ${MT[q.t].money?won(q.g):q.g}`;if(bt&&!q.c)bt.disabled=q.n<q.g})}
 if(Date.now()-achT>2000){achT=Date.now();achCheck();invCheck();wkTick();mailCfg();mailDot();const d=daily(),md=$('#mdot');if(md)md.hidden=!(d.m.some(q=>!q.c&&q.n>=q.g)||attState().can);const qd=$('#qdot');if(qd){const g=G(),td=today(),fd=g.freeD||{};qd.hidden=Object.keys(GB).every(k=>fd[k]===td||(k==='fish'&&g.freeDay===td))&&!!roulSt().free}const e=ENV(),el=$('#env');if(el)el.textContent=e.label+(e.fx?' · '+e.fx:'')}
