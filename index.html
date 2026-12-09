@@ -282,6 +282,7 @@ main{padding:16px 18px 48px}
 @keyframes shk2{10%{transform:translate(-8px,4px)}20%{transform:translate(7px,-5px)}30%{transform:translate(-6px,-3px)}40%{transform:translate(6px,5px)}55%{transform:translate(-4px,2px)}70%{transform:translate(3px,-2px)}85%{transform:translate(-2px,1px)}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#0a1426;border:3px solid #000;box-shadow:inset 0 0 0 2px #2a4677;padding:8px 14px;font-size:14px;transition:.25s;z-index:8;white-space:nowrap;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+html body #toast#toast{font-size:12px;padding:4px 10px;background:rgba(10,20,38,.72);border:1px solid #0008;box-shadow:none;color:#dfe8ff;max-width:80vw!important;line-height:1.35}html body #toast#toast.on{opacity:.85}
 html body #toast#toast{top:calc(env(safe-area-inset-top) + 72px);bottom:auto!important;transform:translate(-50%,-14px);white-space:normal;max-width:92vw;text-align:center}html body #toast#toast.on{transform:translate(-50%,0)}html body #toast#toast *{pointer-events:none}
 #pop.pass{pointer-events:none;background:#0005}#pop.pass button{pointer-events:auto}
 </style>
@@ -2018,7 +2019,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796757580;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796780262;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2932,7 +2933,7 @@ if(!out&&c.w>pat()*.6)R(x+6,y+1+(t*4|0)%2,1,2,'#8fd3ff');decorCust(c,x,y,t)}
 
 /* ===== 효과 ===== */
 function floater(txt,x,y,col){const e=document.createElement('div');e.className='flt';e.textContent=txt;e.style.left=x/W*100+'%';e.style.top=y/H*100+'%';e.style.setProperty('--c',col);$('#fx').appendChild(e);setTimeout(()=>e.remove(),1300)}
-let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)}
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1400)}
 let popQ=[],popOpen=false,popT;
 function showPop(html,stay){if(!stay){const n=popQ.filter(q=>!q[1]).length;if(n>=2)popQ.splice(popQ.findIndex(q=>!q[1]),1)}popQ.push([html,stay]);if(!popOpen)nextPop()}
 function nextPop(){const it=popQ.shift(),p=$('#pop');if(!it){p.hidden=true;popOpen=false;return}popOpen=true;p.innerHTML=it[0];p.hidden=false;p.classList.toggle('pass',!it[1]);clearTimeout(popT);if(!it[1])popT=setTimeout(nextPop,2200)}
