@@ -2032,7 +2032,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796795154;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796813153;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2195,7 +2195,7 @@ F('이그드라실 고래',7,3400000,'whale','#1a4a2a','#a0ffb0','#ffd23f','#6a4
 const BR=[{k:'kr',cm:1,n:'한국',city:'서울',m:1,cost:0},{k:'jp',cm:2,pl:50,n:'일본',city:'도쿄',m:1.6,cost:1e10},{k:'gb',cm:3,pl:100,n:'영국',city:'런던',m:2.5,cost:3e11},{k:'us',cm:5,pl:150,n:'미국',city:'뉴욕',m:4,cost:3e12},{k:'no',cm:8,pl:200,n:'노르웨이',city:'베르겐',m:6,cost:2e13},{k:'au',cm:12,pl:300,n:'호주',city:'시드니',m:9,cost:1.5e14}];
 const BRI={};BR.forEach((b,i)=>{b.i=i;BRI[b.k]=b});
 ['명태','멸치','빙어','붕어','우럭','쥐치','볼락','참돔','황금 잉어','용궁 잉어왕'].forEach(n=>{const f=FISH.find(z=>z.n===n);if(f)f.cc='kr'});
-['jp','gb','us','no','au'].forEach((k,j)=>FISH.slice(57+j*10,67+j*10).forEach(f=>f.cc=k));['kr','jp','gb','us','no','au'].forEach((k,j)=>{FISH[107+j].cc=k;FISH[113+j].cc=k});
+['jp','gb','us','no','au'].forEach((k,j)=>FISH.slice(57+j*10,67+j*10).forEach(f=>f.cc=k));Object.entries({"kr": ["대구", "고등어", "정어리", "꽁치", "가자미", "숭어", "메기", "광어", "도미", "농어", "장어", "오징어", "쏠배감펭", "곰치", "개복치", "대왕오징어", "심해 아귀", "불사조 잉어"], "jp": ["전갱이", "방어", "참다랑어", "복어", "귀상어", "오로라 곰치", "서리용 장어", "빅뱅 피쉬"], "gb": ["철갑상어", "수정 가오리", "인어의 진주어"], "us": ["아로와나", "돛새치", "백상아리", "무지개 청새치", "리바이어던", "블랙홀 아귀"], "no": ["연어", "크라켄", "은하수 고래"], "au": ["흰동가리", "블루탱", "엔젤피시", "나비고기", "노랑가오리", "황제엔젤피시", "만타가오리", "황금 엔젤피시", "별자리 가오리"]}).forEach(([k,ns])=>ns.forEach(n=>{const f=FISH.find(z=>z&&z.n===n&&!z.cc);if(f)f.cc=k}));['kr','jp','gb','us','no','au'].forEach((k,j)=>{FISH[107+j].cc=k;FISH[113+j].cc=k});
 
 /* 밸런스: 시뮬레이션 기준 업그레이드 120단계, 만렙까지 약 134시간(하루 2~3번 접속 시 약 1주) */
 const SHOP=[{n:'포장마차',m:1,ci:10,slots:1,tank:6},{n:'푸드트럭',m:1.5,ci:8,slots:1,tank:10},{n:'분식집',m:2.2,ci:6.5,slots:2,tank:15},{n:'영국식 펍',m:3.2,ci:5,slots:2,tank:22},{n:'레스토랑',m:4.6,ci:4,slots:3,tank:30},
@@ -2266,8 +2266,8 @@ function roll(boost){const ws=rarW(curLuck()+(boost||0));let t=Math.random()*ws.
 let pl=pool(r);while(!pl.length&&r>0)pl=pool(--r);const tw=pl.reduce((a,x)=>a+fw(x),0);let u=Math.random()*tw;for(const f of pl){u-=fw(f);if(u<=0)return f.id}return pl[pl.length-1].id}
 function mutate(id,boost){const b=(1+decoSum('mut')+cardSum('mut'))*(boost||1),u=Math.random();const v=u<.002*b?3:u<.012*b?2:u<.042*b?1:0;return id+1000*v}
 function mutEV(){const b=1+decoSum('mut')+cardSum('mut');return 1+.03*b*2+.01*b*4+.002*b*19}
-function earlyM(){let l=10;try{l=myLv()}catch(e){}return l<10?1+(10-l)*.3:1}
-function discRate(){return rate(S.net)/20*earlyM()*CFG.disc*(1+decoSum('disc'))*(1+.01*X().scales)*ENV().disc*(1+cardSum('disc'))*(1+buffV('disc'))}
+function earlyM(){let l=6;try{l=myLv()}catch(e){}return l<6?1+(6-l)*.1:1}
+function discRate(){return rate(S.net)/32*earlyM()*CFG.disc*(1+decoSum('disc'))*(1+.01*X().scales)*ENV().disc*(1+cardSum('disc'))*(1+buffV('disc'))}
 function globalM(){return (1+decoSum('price'))*(1+.05*X().scales)*ENV().price*(1+cardSum('price'))*(1+buffV('price'))}
 function custM(){return (1+decoSum('cust'))*ENV().cust*(1+cardSum('cust'))*(1+buffV('cust'))}
 
