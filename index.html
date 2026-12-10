@@ -2035,7 +2035,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796879306;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796879378;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3035,7 +3035,7 @@ const MAIL_KEEP=7*86400000;
 function mailAdd(o){const x=X();x.mail=x.mail||[];x.mail.unshift({id:o.id||('m'+Date.now()+Math.floor(Math.random()*1e4)),ti:String(o.ti||'선물').slice(0,40),msg:String(o.msg||'').slice(0,300),money:+o.money||0,pearl:+o.pearl||0,inv:o.inv||null,from:o.from||'',kind:o.kind||'',fu:o.fu||'',code:!!o.code,t:Date.now(),rd:0,cl:0});if(x.mail.length>100)x.mail.length=100;mailDot()}
 const mailHas=m=>(m.money>0||m.pearl>0||(m.inv&&Object.keys(m.inv).length));
 function mailPrune(){const x=X();if(!x.mail)return;const n=Date.now();x.mail=x.mail.filter(m=>{const d=mailHas(m)?m.cl:m.rd;return !d||n-d<MAIL_KEEP})}
-function mailCfg(){const x=X();x.mailGot=x.mailGot||{};(CFG.mails||[]).forEach(m=>{if(!m||!m.id||x.mailGot[m.id])return;if(m.exp&&m.exp<Date.now())return;x.mailGot[m.id]=1;mailAdd({id:'b'+m.id,ti:m.ti,msg:m.msg,money:m.money,pearl:m.pearl,from:'운영자'})})}
+function mailCfg(){const x=X();x.mailGot=x.mailGot||{};const isApp=document.documentElement.classList.contains('native');(CFG.mails||[]).forEach(m=>{if(!m||!m.id||x.mailGot[m.id])return;if(m.exp&&m.exp<Date.now())return;if(m.to==='app'&&!isApp)return;if(m.to==='web'&&isApp)return;x.mailGot[m.id]=1;mailAdd({id:'b'+m.id,ti:m.ti,msg:m.msg,money:m.money,pearl:m.pearl,from:'운영자'})})}
 function mailDot(){const d=$('#maildot');if(!d)return;const x=X(),n=(x.mail||[]).filter(m=>mailHas(m)?!m.cl:!m.rd).length;d.hidden=!n;d.textContent=n>9?'9+':String(n)}
 function mailClaim(m){if(m.cl)return 0;const x=X();if(m.money){S.money+=m.money;S.earned+=0}if(m.pearl)x.pearl=(x.pearl||0)+m.pearl;if(m.inv)for(const k in m.inv)if(FISH[k])S.inv[k]=(S.inv[k]||0)+(+m.inv[k]||0);m.cl=Date.now();m.rd=m.rd||m.cl;return 1}
 function mailRew(m){const a=[];if(m.money)a.push(won(m.money));if(m.pearl)a.push('진주 '+m.pearl);if(m.inv)for(const k in m.inv)if(FISH[k])a.push(`${FISH[k].n} ×${m.inv[k]}`);return a}
