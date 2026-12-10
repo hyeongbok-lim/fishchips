@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796872782;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796873162;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3109,7 +3109,7 @@ function afDecay(){const x=afObj(),d=today();if(x.afD===d)return;x.afD=d;x.afDec
 function fname(id){const x=X(),n=x.fname&&x.fname[id];return n||FISH[id].n}
 function feedLeft(){const x=X();if(x.feedD!==today()){x.feedD=today();x.feedN=0}return FEED_MAX-(x.feedN||0)}
 function feedCost(){return Math.max(1000,Math.round(incomePerSec()*20))}
-function aqFeed(){if(!unlocked('feed')){lockMsg('feed');return}if(feedLeft()<=0){toast('오늘 밥은 다 줬어요 · 내일 또 줄 수 있어요');return}const c=feedCost();if(S.money<c){toast(`돈이 모자라요 (${won(c)} 필요)`);return}
+function aqFeed(){if(VISIT)return;if(!unlocked('feed')){lockMsg('feed');return}if(feedLeft()<=0){toast('오늘 밥은 다 줬어요 · 내일 또 줄 수 있어요');return}const c=feedCost();if(S.money<c){toast(`돈이 모자라요 (${won(c)} 필요)`);return}
 S.money-=c;const x=X();x.feedN=(x.feedN||0)+1;const pets=aqPets();for(const id in pets)if(pets[id]>0)afAdd(id,3);AQ.food=AQ.food||[];for(let i=0;i<14;i++)AQ.food.push({x:AQ.W*.2+Math.random()*AQ.W*.6,y:-Math.random()*20,v:10+Math.random()*8,a:1});sfx('coin');toast(`냠냠! 모든 물고기 호감도 +3 · 남은 밥 ${feedLeft()}번`);const b=$('#aqfeed');if(b)b.textContent=`🍤 밥 주기 ${feedLeft()}/${FEED_MAX}`;sync()}
 let AQLT={id:null,t:0};
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#aqfeed')){aqFeed();return}if(e.target.closest&&e.target.closest('#aqab')){const l=abList();showPop(`<div class="pc" style="--c:#9ff0ff"><div class="rays"></div><p class="nm">✨ 이로치 어항 능력</p>${l.length?l.map(a=>`<p>${a.n} <b>${a.txt}</b>${a.cap?' (최대)':''}</p>`).join(''):'<p>아직 능력이 없어요</p>'}<p class="r">반짝이 · 거대 · 황금 물고기를 어항에 넣으면 종류마다 다른 능력이 생겨요. 같은 물고기는 3마리까지 효과가 커져요.</p><small>탭해서 닫기</small></div>`,true)}});
@@ -3117,7 +3117,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function AQSIGRESET(){AQ.sig='';AQ.sw.forEach(s=>{if(s.el){s.el.remove();s.el=null}})}
 function petPop(id){const f=FISH[id],r=RAR[f.r],v=f.v||0,n=((S.x&&S.x.pets)||{})[id]||0;
 const al=VISIT?0:afLv(id),ap=VISIT?0:(afObj().af[id]||0),nxt=AF_TH[al]||null;
-showPop(`<div class="pc" style="--c:${v?VAR[v].c:r.c}"><div class="rays"></div><p class="nm">♥ ${VISIT?f.n:esc(fname(id))}</p>${!VISIT&&fname(id)!==f.n?`<p class="r">${f.n}</p>`:''}<p class="r">${r.n}${v?' · '+VAR[v].n.trim()+' 변이':''}</p><img src="${ICON[id]}" alt=""><p>키우는 수 ${n}마리</p><p>튀기면 ${won(price(id))}</p>${(()=>{const o=abOf(+id);return o?`<p class="abl">✨ 어항 능력: ${o.n} ${abFmt(o)}</p>`:(!VISIT&&!FISH[id].v?'<p class="r">반짝이·거대·황금 이로치는 어항에서 특수 능력을 줘요</p>':'')})()}${VISIT?'':`<p class="afh">${'♥'.repeat(al)}<span>${'♡'.repeat(5-al)}</span></p><p class="r">호감도 ${al}단계 · 진주 ×${afMul(id).toFixed(2)}${nxt!=null?` · 다음 단계까지 ${nxt-ap}`:' · 최고 단계'}</p><div class="fnw"><input id="fnin" maxlength="10" placeholder="이름 짓기 (10자)" value="${esc((X().fname||{})[id]||'')}"><button class="buy" data-fname="${id}">저장</button></div>`}<button class="buy" data-unpet="${id}" style="margin-top:8px">1마리 수조로 옮기기</button><small>바깥을 탭하면 닫혀요</small></div>`,true)}
+showPop(`<div class="pc" style="--c:${v?VAR[v].c:r.c}"><div class="rays"></div><p class="nm">♥ ${VISIT?f.n:esc(fname(id))}</p>${!VISIT&&fname(id)!==f.n?`<p class="r">${f.n}</p>`:''}<p class="r">${r.n}${v?' · '+VAR[v].n.trim()+' 변이':''}</p><img src="${ICON[id]}" alt=""><p>키우는 수 ${n}마리</p><p>튀기면 ${won(price(id))}</p>${(()=>{const o=abOf(+id);return o?`<p class="abl">✨ 어항 능력: ${o.n} ${abFmt(o)}</p>`:(!VISIT&&!FISH[id].v?'<p class="r">반짝이·거대·황금 이로치는 어항에서 특수 능력을 줘요</p>':'')})()}${VISIT?'':`<p class="afh">${'♥'.repeat(al)}<span>${'♡'.repeat(5-al)}</span></p><p class="r">호감도 ${al}단계 · 진주 ×${afMul(id).toFixed(2)}${nxt!=null?` · 다음 단계까지 ${nxt-ap}`:' · 최고 단계'}</p><div class="fnw"><input id="fnin" maxlength="10" placeholder="이름 짓기 (10자)" value="${esc((X().fname||{})[id]||'')}"><button class="buy" data-fname="${id}">저장</button></div>`}${VISIT?'':`<button class="buy" data-unpet="${id}" style="margin-top:8px">1마리 수조로 옮기기</button>`}<small>바깥을 탭하면 닫혀요</small></div>`,true)}
 let SCR=0;document.addEventListener('scroll',()=>{SCR=performance.now()},{capture:true,passive:true});
 function drawAq(dt,t){if(!AQ.g||!AQ.cv||!AQ.cv.isConnected)return;if(window.IntersectionObserver&&AQ.ioEl!==AQ.cv){try{AQ.io&&AQ.io.disconnect()}catch(e){}AQ.ioEl=AQ.cv;AQ.vis=true;AQ.pn=0;AQ.io=new IntersectionObserver(es=>{AQ.vis=es[es.length-1].isIntersecting});AQ.io.observe(AQ.cv)}if(AQ.pn>3&&(AQ.vis===false||performance.now()-SCR<160))return;AQ.pn=(AQ.pn||0)+1;const g=AQ.g,Wd=AQ.W,Hd=AQ.H,Rf=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
 const th=(AQBGK[VISIT?(VISIT.th||''):((S.x&&S.x.aqTh)||'')]||AQBG[0]).th;
@@ -3203,7 +3203,7 @@ S.inv[id]--;if(!S.inv[id])delete S.inv[id];x.pets[id]=(x.pets[id]||0)+1;aqSync()
 const DOPEN=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.dk){if(d.open)DOPEN.add(d.dataset.dk);else DOPEN.delete(d.dataset.dk)}},true);let petOutT=0;function petOutTick(dt){const x=S.x;if(!x||!x.petOut)return;if((petOutT+=dt)<.2)return;petOutT=0;const pets=x.pets||{},ids=Object.keys(pets).filter(id=>FISH[id]&&pets[id]>0);
 if(!ids.length){x.petOut=false;AQ.sig='';toast('어항 물고기를 모두 수조로 옮겼어요');dirty();sync();return}if(invCount()>=tankCap()){if(!petOutTick.full){petOutTick.full=1;AQ.sig=''}return}petOutTick.full=0;
 ids.sort((a,b)=>price(b)-price(a));const id=ids[0];pets[id]--;if(!pets[id])delete pets[id];S.inv[id]=(S.inv[id]||0)+1;aqSync();syncSw();dirty()}
-function releasePet(id){const x=X();if(!x.pets||!x.pets[id])return;if(invCount()>=tankCap()){toast('수조가 가득 차서 옮길 수 없어요');return}
+function releasePet(id){if(VISIT)return;const x=X();if(!x.pets||!x.pets[id])return;if(invCount()>=tankCap()){toast('수조가 가득 차서 옮길 수 없어요');return}
 x.pets[id]--;if(!x.pets[id])delete x.pets[id];S.inv[id]=(S.inv[id]||0)+1;aqSync();AQ.sig='';toast(`${FISH[id].n}을(를) 수조로 옮겼어요`);sfx('tap');syncSw();dirty();sync()}
 
 /* ===== 손님 ===== */
