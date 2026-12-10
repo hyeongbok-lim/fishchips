@@ -82,7 +82,7 @@ setTimeout(__fcDiag,45000);
 .bub b{display:block;color:#ff4fa0;font-weight:400}
 .bub::after{content:"";position:absolute;left:12px;bottom:-7px;border:5px solid transparent;border-top-color:#000}
 .mghint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#ffd23f;color:#1a1200;border:2px solid #000;font-size:12px;padding:3px 8px;white-space:normal;max-width:84%;box-sizing:border-box;width:max-content;text-align:center;animation:mgbob 1.4s ease-in-out infinite;pointer-events:none}@keyframes mgbob{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-8px)}}
-.mghint[hidden]{display:none}
+.mghint[hidden]{display:none}.mghint{left:auto;right:calc(8px + 5.2em + 26px);top:38px;bottom:auto;max-width:48%;transform:none;animation:mgnud 1.2s ease-in-out infinite}@keyframes mgnud{50%{transform:translateX(6px)}}
 .stage.bitef::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 4px #ff4f6a,inset 0 0 40px rgba(255,79,106,.5);animation:fl .6s ease-out forwards}
 .fmb{position:absolute;right:8px;top:34px;min-height:36px;padding:4px 10px;background:#2bb3a3;color:#fff;border:2px solid #000;box-shadow:inset -2px -2px 0 #1a7a70;font-size:12px}
 .fmb.on{background:#ff6a3a;box-shadow:inset -2px -2px 0 #a03a1a}
@@ -97,7 +97,7 @@ setTimeout(__fcDiag,45000);
 <header class="top"><div class="logo">Fish <b>&amp;</b> Chips<small id="nick"></small></div><div class="hr"><div class="mcol"><div class="money" id="money">0 G</div><div class="mrow2"><span class="lvb" id="lvb"></span><div class="hpearl" id="hpearl">0</div></div></div><button class="snd setb mailb" id="mailb" aria-label="우편함">📬<i class="dot" id="maildot" hidden></i></button><button class="snd setb" id="setb" aria-label="설정">⚙ 설정</button></div></header>
 <div id="notice" hidden></div>
 <button id="rpill" aria-label="맨 위로"><span class="rpm" id="rpm"></span><span class="rpp" id="rpp"></span></button>
-<div class="lft"><div class="stage"><canvas id="cv" width="200" height="160"></canvas><div id="fx"></div><div class="sname" id="sname"></div><div class="sync" id="sync">저장됨</div><div class="env" id="env"></div><div id="bubs"></div><div class="mghint" id="mghint" hidden>수조를 탭해서 직접 낚시해 보세요!</div><button class="fmb" id="fmbtn">낚시 모드</button><button class="pzb" id="pauseb" aria-label="일시정지"></button></div>
+<div class="lft"><div class="stage"><canvas id="cv" width="200" height="160"></canvas><div id="fx"></div><div class="sname" id="sname"></div><div class="sync" id="sync">저장됨</div><div class="env" id="env"></div><div id="bubs"></div><div class="mghint" id="mghint" hidden>직접 낚아 보세요 👉</div><button class="fmb" id="fmbtn">낚시 모드</button><button class="pzb" id="pauseb" aria-label="일시정지"></button></div>
 <div class="fmp" id="fmp" hidden><div class="fmi"><b id="fmst">찌를 던져 보세요</b><small id="fmsc">이번 낚시 0마리</small></div><button class="fmcast" id="fmcast">던지기</button><button class="fmx" id="fmx">끝내기</button></div></div>
 
 <style>
@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796867403;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796870064;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2213,7 +2213,7 @@ const STAFF=[{n:'사장님 혼자',d:'물고기를 직접 눌러서 튀겨요'},
 const SFRY=[1,1,1.5,1.5,2,2,2.5,2.5],STIP=[1,1,1,1.2,1.2,1.4,1.4,1.7];
 const COST={"shop":[0,3000,31000,320000,3300000,34000000,350000000,3700000000,38000000000,390000000000],"oil":[0,500,1500,4700,14000,44000,130000,410000,1300000,3800000,12000000,36000000,110000000,340000000,1000000000,3200000000,9700000000,30000000000,90000000000,280000000000],"batter":[0,900,3200,11000,40000,140000,500000,1800000,6200000,22000000,78000000,280000000,970000000,3400000000,12000000000],"net":[0,400,1300,3900,12000,38000,120000,370000,1200000,3700000,11000000,36000000,110000000,350000000,1100000000,3400000000,11000000000,34000000000,110000000000,330000000000],"bait":[0,700,2200,6800,21000,67000,210000,660000,2100000,6400000,20000000,63000000,200000000,610000000,1900000000,6000000000,19000000000,59000000000,180000000000,580000000000],"aqua":[0,1500,5100,17000,59000,200000,680000,2300000,7900000,27000000,91000000,310000000,1100000000,3600000000,12000000000],"promo":[0,1000,3100,9800,31000,96000,300000,940000,2900000,9200000,29000000,90000000,280000000,880000000,2700000000,8600000000,27000000000,84000000000,260000000000,820000000000],"staff":[0,2500,26000,270000,2800000,29000000,290000000,3000000000],"potato":[0,800,2600,8500,28000,90000,300000,980000,3200000,10000000,34000000,110000000,360000000,1200000000,3900000000]};
 const POTN=['못난이 감자','수미 감자','두백 감자','대지마 감자','홍감자','자색 감자','버터 감자','러셋 감자','유콘 골드','안데스 감자','라트 감자','눈꽃 감자','트러플 감자','왕실 감자','황금 감자'];
-const potM=l=>1.07**l,potRate=l=>.25*1.3**l,potCap=l=>40+15*l;
+const potM=l=>1.07**l,potRate=l=>.035*1.17**l,potCap=l=>40+15*l;
 const oilM=l=>1.12**l,oilT=l=>+Math.max(1.5,12*.9**l).toFixed(1),batM=l=>1.1**l,rate=l=>1+.12*l,luck=l=>l*.5,pCi=l=>.94**l,pTip=l=>1.06**l;
 const r2=x=>+x.toFixed(2);
 function rarW(L){return RAR.map((r,i)=>r.w*Math.pow(1+.08*L,i))}
@@ -2432,7 +2432,7 @@ MG={st:'idle',cd:MG_CD};x.stats.miniOk=(x.stats.miniOk||0)+1;mprog('mini',1);gai
 function drawMG(t){if(MG.st!=='cast'&&MG.st!=='bite')return;const bt=MG.st==='bite',bx=Math.round(MG.x),by=121+(bt?2:Math.round(Math.sin(t*3)));
 R(bx+1,100,1,by-100,'rgba(255,255,255,.55)');R(bx,by,3,2,'#ff3b3b');R(bx,by+2,3,1,'#ffffff');
 if(bt){if((t*8|0)%2){R(bx+1,108,1,5,'#ffd23f');R(bx+1,114,1,1,'#ffd23f')}R(bx-3,by+3,9,1,'rgba(255,255,255,.6)')}}
-cv.addEventListener('pointerdown',e=>{if(!running)return;const r=cv.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*W,cy=(e.clientY-r.top)/r.height*H;if(cx>=FIELD.x-4&&cx<=FIELD.x+FIELD.w+4&&cy>=FIELD.y-8&&cy<=FIELD.y+FIELD.h+1){digPotato();return}if(cy<116)return;mgTap(cx)});
+cv.addEventListener('pointerdown',e=>{if(!running)return;const r=cv.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*W,cy=(e.clientY-r.top)/r.height*H;if(cx>=FIELD.x-4&&cx<=FIELD.x+FIELD.w+4&&cy>=FIELD.y-8&&cy<=FIELD.y+FIELD.h+1){digPotato();return}});
 
 /* 발견 공통 처리 */
 function fantasyFx(){const x=X();x.stats.fant=(x.stats.fant||0)+1;[200,600,1000,1500,2100].forEach((d,i)=>setTimeout(()=>{burst(7,160,null,null,1.2);flash(['#ff4f6a','#ffd23f','#5fd068','#4aa8ff','#c070ff'][i])},d));buzz([100,60,100,60,300])}
