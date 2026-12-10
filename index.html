@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796893509;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796893582;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3591,7 +3591,7 @@ function bossSpawn(fast){if(BG.m.length>(sl('bait')?220:170))return;const p=BG.p
 const elite=!fast&&!sh&&BG.lv>=3&&Math.random()<.012;if(elite){const gid=f.id+2000;if(SP[gid]){const c2=SP[gid].l;const ehp=Math.round((1.5+BG.lv*.32)*10);BG.m.push({id:gid,elite:1,sh:0,ch:0,gold:0,hp:ehp,mhp:ehp,x:BG.W/2-c2.width/2+(Math.random()-.5)*BG.W*.4,y:BG.spY,vy:4+Math.min(8,BG.lv*.2),ph:0,w:c2.width,h:c2.height});BG.fl.push({x:BG.W/2,y:BG.spY+20,t:1.6,s:'👿 엘리트 하수인 등장!',c:'#ff6aff',big:1});sfx('broar');return}}
 const lk=sl('luck')?skv('luck'):1,gold=!sh&&Math.random()<.006*lk,ch=!sh&&!gold&&Math.random()<.03;const mhp=Math.round((1.5+BG.lv*.32)*(sh?2:1)*(gold?2:1)*2)/2;BG.m.push({id,sh,ch,gold,hp:mhp,mhp,x:BG.W/2-c.width/2+(Math.random()-.5)*BG.W*.6,y:BG.spY+Math.random()*8,vy:(fast?18:6+Math.random()*5)+Math.min(10,BG.el/40)+Math.min(28,(BG.lv-1)*1.3),ph:Math.random()*6,w:c.width,h:c.height})}
 function bossTap(e){if(!BG.on||BG.dead||BG.end||BG.pause)return;const cv=$('#bcv'),rc=cv.getBoundingClientRect(),x=(e.clientX-rc.left)/rc.width*BG.W,y=(e.clientY-rc.top)/rc.height*BG.H;
-if(BG.hook){bossResolve();return}let best=null,bd=1e9;BG.m.forEach(m=>{const cx=m.x+m.w/2,cy=m.y+m.h/2,d=Math.hypot(cx-x,cy-y);if(d<Math.max(16,m.w*.8)&&d<bd){bd=d;best=m}});if(!best){sfx('tap');return}
+if(BG.hook){bossResolve();return}let best=null,bd=1e9;BG.m.forEach(m=>{const cx=m.x+m.w/2,cy=m.y+m.h/2,d=Math.hypot(cx-x,cy-y);const pr=m.elite?2:(m.ch||m.gold)?1:0,rad=Math.max(pr?24:16,m.w*(pr?1:.8)),sc=d-pr*100;if(d<rad&&sc<bd){bd=sc;best=m}});if(!best){sfx('tap');return}
 const zw=(best.sh?.16:.26)+.03*sl('fish'),z0=.1+Math.random()*(.8-zw);BG.hook={m:best,t:0,z0,z1:z0+zw,sp:best.sh?4.6:3.4,ph:Math.random()*6};best.hk=1;sfx('bite');const g=$('#bgauge');g.hidden=false;$('#bz').style.left=z0*100+'%';$('#bz').style.width=zw*100+'%'}
 const SK=[
 {k:'harp',n:'작살',ic:'🔱',max:8,cd:[3,2.7,2.4,2.1,1.8,1.6,1.4,1.2],v:[1,1,2,2,3,4,5,6],d:(c,v)=>`${c}초마다 작살 ${v}발`},
