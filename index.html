@@ -2034,7 +2034,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796844060;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796867403;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2508,9 +2508,9 @@ let achT=0;
 function achCheck(){const x=X();ACH.forEach(a=>{if(!x.ach[a.id]){let ok=false;try{ok=a.c()}catch(e){}if(ok){x.ach[a.id]=1;mailAdd({ti:`업적 달성 · ${a.n}`,msg:`「${a.d||a.n}」 업적을 달성했어요! 칭호 「${a.n}」을(를) 얻었어요.`,pearl:20});if(!x.title)x.title=a.n;toast(`업적 달성! 칭호 「${a.n}」 · 보상은 📬 우편함에서 받아요`);sfx('up');dirty()}}})}
 
 /* 환생 */
-const scalesGain=()=>Math.floor(Math.cbrt(Math.max(0,X().run||0)/1e7)*(1+chainS()));
+const scalesGain=()=>Math.floor(Math.cbrt(Math.max(0,X().run||0)/1e8)*(1+chainS()));const PRES_SHOP=8,PRES_LV=12;const presReady=()=>S.shop>=PRES_SHOP&&myLv()>=PRES_LV;
 let presArm=false;
-function doPrestige(){const g=scalesGain(),x=X();if(S.shop<6||g<1)return;
+function doPrestige(){const g=scalesGain(),x=X();if(!presReady()||g<1)return;
 x.pres++;x.scales+=g;addXp(100);x.run=0;x.cur='kr';x.open={kr:1};x.br={};x.cons={};x.prep={};x.pot=40;BRP.t=0;Object.assign(S,{money:0,inv:{},fry:[],ready:[],shop:0,oil:0,batter:0,net:0,bait:0,aqua:0,promo:0,staff:0,potato:0});cust=[];sw=[];presArm=false;
 showPop(`<div class="pc" style="--c:#ffd23f"><div class="rays"></div><p class="nm">환생 완료!</p><p class="r">${x.pres}번째 인생</p><p class="big">황금 비늘 +${g}</p><p>보유 ${x.scales}개 · 판매가 +${x.scales*5}% · 발견 +${x.scales}%</p><p>도감·업적·장식·칭호는 그대로예요<br>분점은 닫히고 한국에서 다시 시작해요</p><small>탭해서 닫기</small></div>`,true);
 sfx('god');dirty();sync()}
@@ -2522,9 +2522,9 @@ $('#m').innerHTML=`<h3>출석 체크 <small>${a.streak||0}일 연속</small></h3
 <button class="buy" id="attgo" ${a.can?'':'disabled'}>${a.can?`${dd}일째 출석 보상 받기`:'오늘 출석 완료! 내일 또 와요'}</button></div>
 <h3>오늘의 미션 <small>보상 각 ${won(mReward())} · 다 깨면 보너스 한 번 더</small></h3>${d.m.map((q,i)=>`<div class="mq box"><div><b>${mText(q)}</b><div class="bar"><i data-mq="${i}" style="width:${q.n/q.g*100}%"></i></div><small data-mqt="${i}">${MT[q.t].money?won(q.n):q.n} / ${MT[q.t].money?won(q.g):q.g}</small></div><button class="buy" data-mission="${i}" ${q.c||q.n<q.g?'disabled':''}>${q.c?'완료':'받기'}</button></div>`).join('')}
 <h3>쿠폰</h3><div class="box cp"><input id="cpn" placeholder="쿠폰 코드 입력" autocapitalize="characters" maxlength="30"><button class="buy" id="cpngo">사용</button></div>`}
-function presCard(){const x=X(),g=scalesGain(),can=S.shop>=6&&g>=1;
+function presCard(){const x=X(),g=scalesGain(),can=presReady()&&g>=1;
 return `<div class="up box pres"><div class="hd"><b>환생</b><span class="lv">황금 비늘 ${x.scales}개 · ${x.pres}회</span></div><div class="cur">비늘 1개마다 판매가 +5% · 발견 +1% (영구). 도감·업적·장식은 유지되고 가게·강화·분점은 처음부터예요.${brN()>1?` 지금 분점 ${brN()}개라 비늘 +${Math.round(chainS()*100)}%`:''}</div>
-<div class="nx">${S.shop>=6?`지금 환생하면 <span>황금 비늘 +${g}개</span>`:'해상 리조트(가게 Lv.7)부터 환생할 수 있어요'} · 이번 회차 매출 ${won(x.run)}</div>
+<div class="nx">${presReady()?`지금 환생하면 <span>황금 비늘 +${g}개</span>`:`${SHOP[PRES_SHOP].n}(가게 Lv.${PRES_SHOP+1}) + 사장님 Lv.${PRES_LV}부터 환생할 수 있어요 (지금 가게 Lv.${S.shop+1} · 사장님 Lv.${myLv()})`} · 이번 회차 매출 ${won(x.run)}</div>
 <button class="buy${presArm?' warn':''}" id="presgo" ${can?'':'disabled'}>${presArm?'정말 환생할까요? 한 번 더 누르면 환생':'환생하기'}</button></div>`}
 
 let CONE=spr(["y.y.yy.y","yyggyyyy","ygggggyy","rrrrrrrr",".wwrwwr.",".wrwwrw.","..wwww..","..wrww..","...ww..."],{y:'#ffd23f',g:'#d98a2a',r:'#d8443a',w:'#f4efe4'});
