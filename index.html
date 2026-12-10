@@ -2035,7 +2035,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1796881102;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1796881144;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2998,7 +2998,7 @@ for(const id in want)for(let n=have[id]||0;n<want[id]&&AQ.sw.length<200;n++){con
 function petValue(pp){const pets=pp||(S.x&&S.x.pets)||{};let v=0,b=0;for(const id in pets)if(FISH[id]&&pets[id]>0){v+=price(id)*pets[id];b+=FISH[id].p*pets[id]}return {v,b}}
 function visitHtml(pids,pets){const n=pids.reduce((a,id)=>a+pets[id],0);return `<div class="aqwrap"><canvas id="aq"></canvas><div id="aqtags" class="${AQTAG?'':'off'}"></div><div class="aqhud"><b>🏠 ${esc(VISIT.nick)}님의 어항</b><span>${n}마리</span></div><button class="aqtgl" id="aqtgl">${AQTAG?'이름표 끄기':'이름표 켜기'}</button><button class="aqvisit" id="aqback">← 내 어항</button>${pids.length?'<p class="aqhint">물고기를 누르면 정보를 볼 수 있어요</p>':'<p class="aqempty">아직 키우는 물고기가 없어요</p>'}</div>
 <div class="box aqsum"><div><small>${esc(VISIT.nick)}님 어항 가치 (내 가게 판매가 기준)</small><b class="gold">${won(petValue(pets).v)}</b></div><div><small>${VISIT.title?'칭호':'구경 중'}</small><b>${VISIT.title?esc(VISIT.title):'놀러 왔어요'}</b></div></div>
-${(X().friends||[]).includes(VISIT.uid)?'':`<button class="buy" id="aqfadd" style="width:100%;margin:10px 0 0">📨 ${esc(VISIT.nick)}님에게 친구 요청</button>`}<button class="buy" id="aqmore" style="width:100%;margin:10px 0">다른 사장님 어항 구경하기</button>${gbOk()?`<h3>📖 방명록</h3><div class="gbw"><input id="gbin" maxlength="60" placeholder="${esc(VISIT.nick)}님께 한마디 (60자)"><button class="buy" id="gbsend">남기기</button></div><div id="gbl" class="gbl"></div>`:''}<h3>키우는 물고기 <small>${pids.length}종</small></h3><div class="grid">${pids.map(id=>{const f=FISH[id],r=RAR[f.r];return `<div class="fc pet" style="--c:${r.c}"><img src="${ICON[id]}" width="${Math.min(72,SP[id].l.width*3)}" alt=""><span class="nm">${f.n} <span class="cnt">×${pets[id]}</span></span><span class="sub"><i>${r.n}${f.v?' · '+VAR[f.v].n.trim():''}</i>${S.seen[id]?'':' · <b style="color:#ffd23f">내 도감에 없음!</b>'}</span></div>`}).join('')}</div>`}
+${(X().friends||[]).includes(VISIT.uid)?'':`<button class="buy" id="aqfadd" style="width:100%;margin:10px 0 0">📨 ${esc(VISIT.nick)}님에게 친구 요청</button>`}<button class="buy" id="aqmore" style="width:100%;margin:10px 0">다른 사장님 어항 구경하기</button>${gbOk()?`<h3>📖 방명록</h3><div class="gbw"><input id="gbin" maxlength="60" placeholder="${esc(VISIT.nick)}님께 한마디 (60자)"><button class="buy" id="gbsend">남기기</button></div><div id="gbl" class="gbl"></div>`:''}<h3>키우는 물고기 <small>${pids.length}종</small></h3><div class="grid">${pids.map(id=>{const f=FISH[id],r=RAR[f.r];return `<div class="fc pet" data-aqhl="${id}" style="--c:${r.c};cursor:pointer"><img src="${ICON[id]}" width="${Math.min(72,SP[id].l.width*3)}" alt=""><span class="nm">${(VISIT&&VISIT.fn&&VISIT.fn[id])?esc(VISIT.fn[id])+' · ':''}${f.n} <span class="cnt">×${pets[id]}</span></span><span class="sub"><i>${r.n}${f.v?' · '+VAR[f.v].n.trim():''}</i>${S.seen[id]?'':' · <b style="color:#ffd23f">내 도감에 없음!</b>'}</span></div>`}).join('')}</div>`}
 const GBK={o:'',list:null,at:0},GBBAD=/(시\s*발|씨\s*발|ㅅ\s*ㅂ|ㅆ\s*ㅂ|병\s*신|ㅂ\s*ㅅ|개\s*새|개\s*색|좆|존\s*나|졸\s*라|지\s*랄|ㅈ\s*ㄹ|미\s*친\s*(놈|년|새)|느\s*금|니\s*애\s*미|애\s*미|에\s*미|썅|닥\s*쳐|꺼\s*져|fuck|shit|bitch)/i;
 const gbOk=()=>!!(CFG.gbOn&&window.FBX&&FBX.gbList);
 const gbAgo=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'};
