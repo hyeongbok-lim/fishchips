@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797151694;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797151863;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3464,7 +3464,7 @@ const offCap=()=>X().off24?24*3600:OFF_CAP;
 /* 진주 충전 (아이폰 앱 인앱결제) */
 const IAP=[{id:'com.hyeongboklim.fishchips.pearl60',p:60,krw:'₩1,100'},{id:'com.hyeongboklim.fishchips.pearl330',p:330,krw:'₩5,500'},{id:'com.hyeongboklim.fishchips.pearl700',p:700,krw:'₩11,000',tag:'인기'},{id:'com.hyeongboklim.fishchips.pearl2200',p:2200,krw:'₩33,000'},{id:'com.hyeongboklim.fishchips.pearl4800',p:4800,krw:'₩66,000',tag:'최고 혜택'}];
 const IAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.NativePurchases};
-const IAPX=[{id:'com.hyeongboklim.fishchips.starter',k:'starter',n:'스타터 팩',d:'진주 300 + 야간 영업 허가증(영구) · 한 번만 살 수 있어요',krw:'₩3,300',cons:true},{id:'com.hyeongboklim.fishchips.noads',k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',krw:'₩5,500',cons:false}];
+const IAPX=[{id:'com.hyeongboklim.fishchips.starter',k:'starter',n:'스타터 팩',d:'진주 300 + 야간 영업 허가증(영구) · 한 번만 살 수 있어요',krw:'₩3,300',cons:true},{id:'com.hyeongboklim.fishchips.noads',k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',krw:'₩3,300',cons:false}];
 let IAPPRICE={},iapBusy=false;
 function iapGive(o,tx){const x=X();if(o.k==='starter'){x.starter=1;x.pearl=(x.pearl||0)+300;x.pearlBought=(x.pearlBought||0)+300;x.off24=1}if(o.k==='noads'){x.noAds=1;if(window.FC_ADS_REFRESH)try{FC_ADS_REFRESH()}catch(e){}}
 x.iapLog=(x.iapLog||[]).slice(-30);x.iapLog.push({id:o.id,t:Date.now(),tx:tx||''});if(window.FBX&&FBX.logIap)FBX.logIap(o.id,o.k==='starter'?300:0,tx);sfx('god');toast(`${o.n} 구매 완료! 고마워요, 사장님!`);stageBurst(100,80,5,30);dirty();sync()}
