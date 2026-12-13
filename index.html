@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797147216;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797147386;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3455,8 +3455,7 @@ return `${!CFG.iapOn?'':`<h3>진주 충전 <small>${P?'첫 구매는 진주 2배
 /* ===== 분점 ===== */
 const BLV=['shop','oil','batter','net','bait','aqua','promo','staff','potato'],BR_PASS=.3;
 function flagArt(k){const c=document.createElement('canvas');c.width=18;c.height=12;const g=c.getContext('2d'),Rf=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
-if(k==='kr'){Rf(0,0,18,12,'#ffffff');const cx=9,cy=6,r=4.1,dl=Math.hypot(3,2),dx=3/dl,dy=2/dl;for(let y=0;y<12;y++)for(let x=0;x<18;x++){const px=x+.5-cx,py=y+.5-cy;if(px*px+py*py>r*r)continue;const t=px*dx+py*dy,u=px*dy-py*dx,hl=Math.hypot(px+dx*r/2,py+dy*r/2),hr=Math.hypot(px-dx*r/2,py-dy*r/2);let red=t<0?(hl<r/2?true:u>0):(hr<r/2?false:u>0);Rf(x,y,1,1,red?'#d8283a':'#1f4aa8')}
-const tri=(x0,y0,p)=>p.forEach((b,i)=>{if(b)Rf(x0,y0+i*2,3,1,'#2a2a2a');else{Rf(x0,y0+i*2,1,1,'#222');Rf(x0+2,y0+i*2,1,1,'#222')}});tri(1,1,[1,1,1]);tri(14,1,[0,1,0]);tri(1,7,[1,0,1]);tri(14,7,[0,0,0])}
+if(k==='kr'){Rf(0,0,18,12,'#ffffff');const cx=9,cy=6,r=4.1,dl=Math.hypot(3,2),dx=3/dl,dy=2/dl;for(let y=0;y<12;y++)for(let x=0;x<18;x++){const px=x+.5-cx,py=y+.5-cy;if(px*px+py*py>r*r)continue;const t=px*dx+py*dy,u=px*dy-py*dx,hl=Math.hypot(px+dx*r/2,py+dy*r/2),hr=Math.hypot(px-dx*r/2,py-dy*r/2);let red=t<0?(hl<r/2?true:u>0):(hr<r/2?false:u>0);Rf(x,y,1,1,red?'#d8283a':'#1f4aa8')}[[1,1],[15,1],[1,9],[15,9]].forEach(([x,y])=>Rf(x,y,2,2,'#222'))}
 else if(k==='jp'){Rf(0,0,18,12,'#ffffff');Rf(7,3,4,6,'#d8283a');Rf(6,4,6,4,'#d8283a')}
 else if(k==='gb'){Rf(0,0,18,12,'#1f3a8a');for(let i=0;i<12;i++){Rf(Math.round(i*1.5),i,2,1,'#ffffff');Rf(16-Math.round(i*1.5),i,2,1,'#ffffff')}Rf(7,0,4,12,'#ffffff');Rf(0,4,18,4,'#ffffff');Rf(8,0,2,12,'#d8283a');Rf(0,5,18,2,'#d8283a')}
 else if(k==='us'){for(let i=0;i<6;i++)Rf(0,i*2,18,1,'#d8283a'),Rf(0,i*2+1,18,1,'#ffffff');Rf(0,0,8,6,'#1f3a8a');for(let y=1;y<6;y+=2)for(let x=1;x<8;x+=2)Rf(x,y,1,1,'#ffffff')}
