@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797149213;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797149313;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3381,9 +3381,9 @@ const d=fryDur();S.fry.forEach(f=>f.t=Math.min(d,f.t+dt));
 for(let i=0;i<S.fry.length;i++)if(S.fry[i].t>=d&&S.ready.length<MAXR){S.ready.push(S.fry[i].id);S.fry.splice(i,1);i--;sfx('ding');dirty()}
 custT+=dt;const act=cust.filter(c=>c.st!=='out');
 if(custT>=custInt()){custT=0;if(!closed&&act.length<5)newCust().slice(0,7-act.length).forEach(c=>cust.push(c))}
-let qi=0;for(const c of cust){if(c.st==='out'){c.x+=26*dt;c.walk=1;continue}const tx=doorX()+qi*11;qi++;
+let qi=0,fb=false;for(const c of cust){if(c.st==='out'){c.x+=26*dt;c.walk=1;continue}const tx=doorX()+qi*11;qi++;
 if(c.x>tx+.5){c.x=Math.max(tx,c.x-26*dt);c.walk=1}else{c.x=tx;c.walk=0}c.w+=dt;
-if(closed){c.st='out';c.happy=0}else if(qi===1&&!c.walk&&canServe(c)){c.b+=dt;if(c.b>.5)serve(c)}
+if(closed){c.st='out';c.happy=0}else if((qi===1||(fb&&qi<=3))&&!c.walk&&canServe(c)){c.b+=dt;if(c.b>.5)serve(c)}else if(qi===1&&!c.walk&&!canServe(c)&&S.ready.length){fb=true;if(c.w>pat())c.st='out',c.happy=-1,sfx('sad')}
 else if(c.w>pat()){c.st='out';c.happy=-1;sfx('sad')}}
 cust=cust.filter(c=>c.st!=='out'||c.x<212);
 for(const s of sw){s.x+=s.vx*dt;const cw=SP[s.id].l.width;if(s.x<5||s.x>195-cw||Math.random()<dt*.05){s.vx=-s.vx;s.x=Math.max(5,Math.min(195-cw,s.x))}s.ph+=dt}
