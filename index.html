@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797155460;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797155841;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2501,7 +2501,7 @@ const UPS=[
 {k:'rod',t:'낚싯대 정비',n:l=>RODN[l],e:l=>RODS[l]?`직접 낚시 정비 ${RODS[l]}초`:'직접 낚시 정비 없음 · 바로바로 던져요'},
 {k:'potato',t:'감자',n:l=>POTN[l],e:l=>`판매가 ×${r2(potM(l))} · 감자밭 분당 ${Math.round(potRate(l)*60)}개 · 저장 ${potCap(l)}개`}];
 
-const fresh=()=>({money:0,earned:0,sold:0,inv:{},seen:{},caught:{},shop:0,oil:0,batter:0,net:0,bait:0,aqua:0,promo:0,staff:0,potato:0,rod:0,fry:[],ready:[],x:{}});
+const fresh=()=>({money:0,earned:0,sold:0,inv:{1:1},seen:{1:1},caught:{1:1},shop:0,oil:0,batter:0,net:0,bait:0,aqua:0,promo:0,staff:0,potato:0,rod:0,fry:[],ready:[],x:{}});
 let AD_LEFT=0,S=fresh(),CFG={notice:'',price:1,disc:1,adMax:5,adMin:1000},TOKEN=null,NICK='',running=false;
 
 const shop=()=>SHOP[S.shop];
@@ -3881,13 +3881,13 @@ const HTMLD=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');['k',
 function render(){if(S&&S.rod==null)S.rod=0;try{pauseUi()}catch(_){};if((TOUCHT&&Date.now()-TOUCHT<4000||HB||(Date.now()-TOUCHE<450&&CLKT<TOUCHE))&&tab!=='a'){isDirty=true;return}isDirty=false;try{queueMicrotask(()=>{try{poorScan();rbScan($('#app'))}catch(_){}})}catch(_){}syncSw();$('#sname').textContent=`${BRI[curBr()].n} ${shop().n} · ${OILN[S.oil]}`;try{({k:renderK,u:renderU,g:renderG,a:renderA,q:renderQ,m:renderM,b:renderB,d:renderD})[tab]()}catch(e){showErr('화면 '+tab+': '+(e&&e.message)+' '+String(e&&e.stack||'').split('\n').slice(0,2).join(' '))}}
 const TUT=[{t:'어서 오세요, 사장님! 🐟🍟',d:'바다에서 잡은 물고기를 튀겨 파는 작은 가게예요. 가볍게 둘러볼까요?'},
 {s:'#fmbtn',t:'직접 낚시',d:'낚시 모드를 누르면 직접 물고기를 낚아요. 귀한 물고기일수록 비싸게 팔려요.'},
-{s:'#cv',t:'가게',d:'잡은 물고기는 수조에 모이고, 손님이 오면 알아서 튀겨 팔아요. 감자밭을 탭하면 감자도 캘 수 있어요.'},
+{s:'.tkh',tab:'k',t:'수조',d:'잡은 물고기는 아래 수조에 모여요. 처음 한 마리는 미리 잡아 뒀어요!'},{s:'[data-fry]',tab:'k',fry:1,t:'튀기기',d:'수조의 물고기를 누르면 튀김기에 들어가요. 다 튀겨지면 손님에게 팔려 돈이 들어와요. 직접 튀겨 볼까요?'},{s:'#cv',t:'가게',d:'튀김기에서 튀겨진 생선을 손님이 사 가요. 알바생을 고용하면 알아서 튀겨줘요. 감자밭을 탭하면 감자도 캘 수 있어요.'},
 {s:'.tabs [data-tab=u]',t:'강화',d:'번 돈으로 가게와 튀김기를 키워요. 키울수록 손님이 많아지고 더 비싸게 팔려요.'},
 {s:'#mailb',t:'우편함',d:'레벨업과 업적 보상, 이벤트 선물은 우편함으로 와요.'},
 {t:'준비 끝!',d:'자리를 비워도 가게는 계속 돌아가요. 즐거운 장사 되세요!'}];
 let TUTI=-1;
-function tutStart(){if(TUTI>=0)return;TUTI=0;let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';el.innerHTML='<div class="tsp"></div><div class="tbx"><b></b><p></p><div class="tbt"><button class="tsk">건너뛰기</button><button class="buy tnx">다음</button></div><small></small></div>';document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('.tsk'))tutEnd();else if(e.target.closest('.tnx')){sfx('tap');TUTI++;TUTI>=TUT.length?tutEnd():tutShow()}})}el.hidden=false;tutShow()}
-function tutShow(){const st=TUT[TUTI],el=$('#tut'),sp=el.querySelector('.tsp'),bx=el.querySelector('.tbx');bx.querySelector('b').textContent=st.t;bx.querySelector('p').textContent=st.d;bx.querySelector('small').textContent=`${TUTI+1} / ${TUT.length}`;bx.querySelector('.tnx').textContent=TUTI===TUT.length-1?'시작하기':'다음';
+function tutStart(){if(TUTI>=0)return;TUTI=0;let el=$('#tut');if(!el){el=document.createElement('div');el.id='tut';el.innerHTML='<div class="tsp"></div><div class="tbx"><b></b><p></p><div class="tbt"><button class="tsk">건너뛰기</button><button class="buy tnx">다음</button></div><small></small></div>';document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.closest('.tsk'))tutEnd();else if(e.target.closest('.tnx')){sfx('tap');{const st=TUT[TUTI];if(st&&st.fry){const f=$('[data-fry]');if(f)f.click()}}TUTI++;TUTI>=TUT.length?tutEnd():tutShow()}})}el.hidden=false;tutShow()}
+function tutShow(){const st=TUT[TUTI],el=$('#tut'),sp=el.querySelector('.tsp'),bx=el.querySelector('.tbx');if(st.tab&&tab!==st.tab){try{goTab(st.tab);render()}catch(e){}}if(st.fry&&!$('[data-fry]')){S.inv[1]=(S.inv[1]||0)+1;S.seen[1]=1;try{render()}catch(e){}}bx.querySelector('b').textContent=st.t;bx.querySelector('p').textContent=st.d;bx.querySelector('small').textContent=`${TUTI+1} / ${TUT.length}`;bx.querySelector('.tnx').textContent=TUTI===TUT.length-1?'시작하기':st.fry?'🍳 튀겨 보기':'다음';
 const tg=st.s&&$(st.s);if(tg){tg.scrollIntoView({block:'center',behavior:'instant'});const r=tg.getBoundingClientRect(),p=6;Object.assign(sp.style,{display:'block',left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});const below=r.bottom+12+170<innerHeight;bx.style.top=below?(r.bottom+14)+'px':'auto';bx.style.bottom=below?'auto':(innerHeight-r.top+14)+'px';bx.classList.remove('mid')}else{Object.assign(sp.style,{display:'block',left:innerWidth/2+'px',top:innerHeight/2+'px',width:'0px',height:'0px',borderWidth:'0px'});bx.style.top='';bx.style.bottom='';bx.classList.add('mid')}if(tg)sp.style.borderWidth='';}
 function tutEnd(){TUTI=-1;const el=$('#tut');if(el)el.hidden=true;X().tutDone=1;sync();window.scrollTo({top:0});if(window.FC_NOTI_OK&&window.FC_NOTI_OK()&&store.get('fc_noti')==null)setTimeout(()=>showPop(`<div class="pc" style="--c:#ffd23f"><p class="nm">🔔 알림 받을까요?</p><p>금고가 가득 차거나 주말 보스가 나타나면 알려드릴게요.</p><div class="cfb"><button class="buy" data-notiok>좋아요</button><button class="buy cfn" data-notino>나중에</button></div></div>`,true),600)}
 let HST='';function hstrip(){const el=$('#hstrip');if(!el||!S||!S.x)return;const ch=[];try{if(unlocked('m')){const d=daily(),dn=d.m.filter(q=>q.c).length,rd=d.m.some(q=>!q.c&&q.n>=q.g);if(!(d.all&&dn===d.m.length)){const q=d.m.find(z=>!z.c&&z.n<z.g);ch.push(`<button class="hs ms${rd?' rdy':''}" data-hsm>📋 ${rd?'미션 보상 받기!':`미션 ${dn}/${d.m.length}${q?` · ${MT[q.t].money?won(q.n)+'/'+won(q.g):q.n+'/'+q.g}`:''}`}</button>`)}}}catch(e){}buffs().forEach(b=>{const l=b.uses!=null?`${b.uses}그릇`:fmtLeft(Math.max(0,(b.until-Date.now())/1000));ch.push(`<span class="hs bfc">✨ ${esc(b.n)} <b>${l}</b></span>`)});const h=ch.join('');if(h!==HST){HST=h;el.innerHTML=h;el.hidden=!h}}
