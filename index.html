@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797153509;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797154606;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3067,7 +3067,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#roulgo')){e.stopProp
 
 /* ===== 사장님 레벨 ===== */
 const LV_MAX=50,lvT=l=>l<=1?0:Math.round(80*Math.pow(l-1,2.2)),lvTold=l=>l<=1?0:Math.round(25*Math.pow(l-1,2.2));
-const FEAT=[{k:'m',lv:2,n:'미션 탭'},{k:'g',lv:3,n:'꾸미기 탭'},{k:'a',lv:4,n:'어항 탭'},{k:'q',lv:5,n:'상점 탭'},{k:'feed',lv:7,n:'어항 밥 주기'},{k:'aqdeco',lv:8,n:'어항 꾸미기'},{k:'name',lv:9,n:'물고기 이름 짓기'},{k:'br',lv:10,n:'분점'},{k:'visit',lv:12,n:'놀러가기·친구'}],FEATK={};FEAT.forEach(f=>FEATK[f.k]=f);
+const FEAT=[{k:'m',lv:2,n:'미션 탭'},{k:'g',lv:3,n:'꾸미기 탭'},{k:'a',lv:4,n:'어항 탭'},{k:'q',lv:5,n:'상점 탭'},{k:'feed',lv:7,n:'어항 밥 주기'},{k:'aqdeco',lv:8,n:'어항 꾸미기'},{k:'br',lv:10,n:'분점'},{k:'visit',lv:12,n:'놀러가기·친구'}],FEATK={};FEAT.forEach(f=>FEATK[f.k]=f);
 function xpInit(){const x=X();if(x.xp==null){let seen=0;try{seen=Object.keys(S.seen||{}).filter(k=>+k<1000).length}catch(e){}x.xp=Math.round((S.sold||0)*1+seen*20+(x.pres||0)*400+((x.att&&x.att.streak)||0)*30);x.lvSeen=lvOf(x.xp)}if(x.lvV!==2){x.lvV=2;let l=1;while(l<LV_MAX&&x.xp>=lvTold(l+1))l++;x.unlLv=Math.max(x.unlLv||0,l)}return x}
 function lvOf(xp){if(xp==null)xp=xpInit().xp;let l=1;while(l<LV_MAX&&xp>=lvT(l+1))l++;return l}
 function myLv(){return lvOf(xpInit().xp)}
