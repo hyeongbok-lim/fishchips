@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797146676;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797146997;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2474,6 +2474,7 @@ const SHOP=[{n:'포장마차',m:1,ci:10,slots:1,tank:6},{n:'푸드트럭',m:1.5,
 {n:'그랜드 호텔',m:7,ci:3,slots:4,tank:40},{n:'해상 리조트',m:11,ci:2.6,slots:4,tank:50},{n:'크루즈선',m:17,ci:2.2,slots:5,tank:60},{n:'수중 돔 레스토랑',m:27,ci:1.9,slots:5,tank:70},{n:'우주 본점',m:45,ci:1.6,slots:6,tank:80}];
 const OILN=['재활용 식용유','대두유','카놀라유','옥수수유','해바라기유','포도씨유','땅콩기름','현미유','쌀겨유','홍화씨유','라드','비프 드리핑','아보카도 오일','엑스트라 버진 올리브유','오리기름','와규 우지','트러플 오일','황금 트러플 오일','용의 기름','은하 정제유'];
 const BATN=['밀가루 반죽','부침가루','튀김가루','맥주 반죽','탄산수 반죽','템푸라 반죽','판코 빵가루','쌀가루 반죽','흑맥주 반죽','에일 반죽','수제 IPA 반죽','샴페인 반죽','금가루 반죽','다이아 크러스트','성운 반죽'];
+const RODN=['맨손 정비','정비 수건','기름칠','새 낚싯줄','정비 공구함','자동 감개','튼튼한 릴','정비 로봇','장인의 손길','순간 정비'],RODS=[10,9,8,7,6,5,4.5,4,3.5,3];
 const NETN=['맨손','뜰채','대나무 낚싯대','릴 낚싯대','루어 낚싯대','투망','족대','그물','통발','정치망','소형 어선','어군탐지기','트롤 어선','쌍끌이 어선','원양 어선','공모선','해양 드론','심해 잠수함','차원 그물','블랙홀 낚싯대'];
 const BAITN=['빵 부스러기','떡밥','지렁이','갯지렁이','새우 미끼','크릴','오징어 살','고등어 살','반딧불 루어','형광 지그','황금 스푼','진주 미끼','인어의 노래','용의 비늘','네잎클로버','마법 떡밥','별가루 미끼','운명의 실','우주 먼지 미끼','빅뱅 미끼'];
 const AQUAN=['기본 어항','어항 추가','수족관 선반','2단 수족관','대형 수조','벽면 수조','바닥 수조','터널 수조','활어 수조차','양식장','해수 풀장','수족관 빌딩','인공 산호초','해저 기지 수조','우주 수조'];
@@ -2481,7 +2482,7 @@ const PRON=['입소문','전단지','현수막','동네 맘카페','인스타 �
 const STAFF=[{n:'사장님 혼자',d:'물고기를 직접 눌러서 튀겨요'},{n:'알바생',d:'비싼 물고기부터 자동으로 튀기고, 자리 비운 동안 80% 가격에 대신 팔아요'},{n:'주방장',d:'튀김 속도 1.5배'},{n:'지배인',d:'손님 인내심 2배 · 팁 +20%'},
 {n:'셰프 군단',d:'튀김 속도 2배'},{n:'컨시어지',d:'팁 +40%'},{n:'수석 셰프',d:'튀김 속도 2.5배'},{n:'전설의 요리사',d:'팁 +70% · 자리 비운 동안 100% 가격에 판매'}];
 const SFRY=[1,1,1.5,1.5,2,2,2.5,2.5],STIP=[1,1,1,1.2,1.2,1.4,1.4,1.7];
-const COST={"shop":[0,3000,31000,320000,3300000,34000000,350000000,3700000000,38000000000,390000000000],"oil":[0,500,1500,4700,14000,44000,130000,410000,1300000,3800000,12000000,36000000,110000000,340000000,1000000000,3200000000,9700000000,30000000000,90000000000,280000000000],"batter":[0,900,3200,11000,40000,140000,500000,1800000,6200000,22000000,78000000,280000000,970000000,3400000000,12000000000],"net":[0,400,1300,3900,12000,38000,120000,370000,1200000,3700000,11000000,36000000,110000000,350000000,1100000000,3400000000,11000000000,34000000000,110000000000,330000000000],"bait":[0,700,2200,6800,21000,67000,210000,660000,2100000,6400000,20000000,63000000,200000000,610000000,1900000000,6000000000,19000000000,59000000000,180000000000,580000000000],"aqua":[0,1500,5100,17000,59000,200000,680000,2300000,7900000,27000000,91000000,310000000,1100000000,3600000000,12000000000],"promo":[0,1000,3100,9800,31000,96000,300000,940000,2900000,9200000,29000000,90000000,280000000,880000000,2700000000,8600000000,27000000000,84000000000,260000000000,820000000000],"staff":[0,2500,26000,270000,2800000,29000000,290000000,3000000000],"potato":[0,800,2600,8500,28000,90000,300000,980000,3200000,10000000,34000000,110000000,360000000,1200000000,3900000000]};
+const COST={"rod":[0,1500,6000,24000,100000,420000,1800000,7500000,32000000,140000000],"shop":[0,3000,31000,320000,3300000,34000000,350000000,3700000000,38000000000,390000000000],"oil":[0,500,1500,4700,14000,44000,130000,410000,1300000,3800000,12000000,36000000,110000000,340000000,1000000000,3200000000,9700000000,30000000000,90000000000,280000000000],"batter":[0,900,3200,11000,40000,140000,500000,1800000,6200000,22000000,78000000,280000000,970000000,3400000000,12000000000],"net":[0,400,1300,3900,12000,38000,120000,370000,1200000,3700000,11000000,36000000,110000000,350000000,1100000000,3400000000,11000000000,34000000000,110000000000,330000000000],"bait":[0,700,2200,6800,21000,67000,210000,660000,2100000,6400000,20000000,63000000,200000000,610000000,1900000000,6000000000,19000000000,59000000000,180000000000,580000000000],"aqua":[0,1500,5100,17000,59000,200000,680000,2300000,7900000,27000000,91000000,310000000,1100000000,3600000000,12000000000],"promo":[0,1000,3100,9800,31000,96000,300000,940000,2900000,9200000,29000000,90000000,280000000,880000000,2700000000,8600000000,27000000000,84000000000,260000000000,820000000000],"staff":[0,2500,26000,270000,2800000,29000000,290000000,3000000000],"potato":[0,800,2600,8500,28000,90000,300000,980000,3200000,10000000,34000000,110000000,360000000,1200000000,3900000000]};
 const POTN=['못난이 감자','수미 감자','두백 감자','대지마 감자','홍감자','자색 감자','버터 감자','러셋 감자','유콘 골드','안데스 감자','라트 감자','눈꽃 감자','트러플 감자','왕실 감자','황금 감자'];
 const potM=l=>1.07**l,potRate=l=>.035*1.17**l,potCap=l=>40+15*l;
 const oilM=l=>1.12**l,oilT=l=>+Math.max(1.5,12*.9**l).toFixed(1),batM=l=>1.1**l,rate=l=>1+.12*l,luck=l=>l*.5,pCi=l=>.94**l,pTip=l=>1.06**l;
@@ -2497,9 +2498,10 @@ const UPS=[
 {k:'aqua',t:'수조 확장',n:l=>AQUAN[l],e:l=>`수조 +${l*4}칸`},
 {k:'promo',t:'홍보',n:l=>PRON[l],e:l=>`손님 ${Math.round((1/pCi(l)-1)*100)}% 더 자주 · 팁 ×${r2(pTip(l))}`},
 {k:'staff',t:'직원',n:l=>STAFF[l].n,e:l=>STAFF[l].d},
+{k:'rod',t:'낚싯대 정비',n:l=>RODN[l],e:l=>`직접 낚시 정비 ${RODS[l]}초`},
 {k:'potato',t:'감자',n:l=>POTN[l],e:l=>`판매가 ×${r2(potM(l))} · 감자밭 분당 ${Math.round(potRate(l)*60)}개 · 저장 ${potCap(l)}개`}];
 
-const fresh=()=>({money:0,earned:0,sold:0,inv:{},seen:{},caught:{},shop:0,oil:0,batter:0,net:0,bait:0,aqua:0,promo:0,staff:0,potato:0,fry:[],ready:[],x:{}});
+const fresh=()=>({money:0,earned:0,sold:0,inv:{},seen:{},caught:{},shop:0,oil:0,batter:0,net:0,bait:0,aqua:0,promo:0,staff:0,potato:0,rod:0,fry:[],ready:[],x:{}});
 let AD_LEFT=0,S=fresh(),CFG={notice:'',price:1,disc:1,adMax:5,adMin:1000},TOKEN=null,NICK='',running=false;
 
 const shop=()=>SHOP[S.shop];
@@ -2693,14 +2695,14 @@ else if(MG.cd>0){if(!MG.cd0||MG.cd>MG.cd0)MG.cd0=MG.cd;b.textContent=`정비 ${M
 else{b.textContent='던지기';st.textContent=FMS.last||'찌를 던져 보세요'}
 $('#fmsc').textContent=`이번 낚시 ${FMS.n}마리${FMS.best>=0?' · 최고 '+RAR[FMS.best].n:''}`}
 /* 수동 낚시 미니게임 */
-let MG={st:'idle',t:0,cd:0};const MG_CD=6;
+let MG={st:'idle',t:0,cd:0};const mgCD=()=>RODS[Math.min(RODS.length-1,(S&&S.rod)|0)];
 function mgTap(cx){if(MG.cd>0&&MG.st==='idle'){if(!FM)toast(`낚싯대 정비 중… ${Math.ceil(MG.cd)}초`);return}
 if(MG.st==='idle'){MG={st:'cast',t:0,x:Math.max(12,Math.min(188,cx)),bite:1.2+Math.random()*2.8,cd:0};sfx('tap');X().mgUsed=1;const hn=$('#mghint');if(hn)hn.hidden=true;return}
 if(MG.st==='cast'){mgEnd(false,'너무 빨랐어요! 찌가 흔들릴 때 눌러요');return}
 if(MG.st==='bite')mgEnd(true)}
 function mgTick(dt){if(MG.cd>0)MG.cd=Math.max(0,MG.cd-dt);if(MG.st==='cast'){MG.t+=dt;if(MG.t>=MG.bite){MG.st='bite';MG.t=0;sfx('bite');buzz([90,50,90]);const sg=$('.stage');if(sg){sg.classList.remove('bitef');void sg.offsetWidth;sg.classList.add('bitef')}}}else if(MG.st==='bite'){MG.t+=dt;if(MG.t>.8)mgEnd(false,'놓쳤어요… 다시 던져보세요')}}
 function mgEnd(ok,msg){const x=X();LASTX=MG.x||LASTX;x.stats.mini=(x.stats.mini||0)+1;if(!ok){MG={st:'idle',cd:0};if(FM)FMS.last=msg;else toast(msg);sfx('sad');return}
-MG={st:'idle',cd:MG_CD};x.stats.miniOk=(x.stats.miniOk||0)+1;mprog('mini',1);gainFish(mutate(roll(2.5),3),'낚시 성공!')}
+MG={st:'idle',cd:mgCD()};x.stats.miniOk=(x.stats.miniOk||0)+1;mprog('mini',1);gainFish(mutate(roll(2.5),3),'낚시 성공!')}
 function drawMG(t){if(MG.st!=='cast'&&MG.st!=='bite')return;const bt=MG.st==='bite',bx=Math.round(MG.x),by=121+(bt?2:Math.round(Math.sin(t*3)));
 R(bx+1,100,1,by-100,'rgba(255,255,255,.55)');R(bx,by,3,2,'#ff3b3b');R(bx,by+2,3,1,'#ffffff');
 if(bt){if((t*8|0)%2){R(bx+1,108,1,5,'#ffd23f');R(bx+1,114,1,1,'#ffd23f')}R(bx-3,by+3,9,1,'rgba(255,255,255,.6)')}}
@@ -3453,7 +3455,8 @@ return `${!CFG.iapOn?'':`<h3>진주 충전 <small>${P?'첫 구매는 진주 2배
 /* ===== 분점 ===== */
 const BLV=['shop','oil','batter','net','bait','aqua','promo','staff','potato'],BR_PASS=.3;
 function flagArt(k){const c=document.createElement('canvas');c.width=18;c.height=12;const g=c.getContext('2d'),Rf=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
-if(k==='kr'){Rf(0,0,18,12,'#ffffff');Rf(7,3,4,3,'#d8283a');Rf(7,6,4,3,'#1f4aa8');Rf(6,4,1,4,'#d8283a');Rf(11,4,1,4,'#1f4aa8');[[1,1],[15,1],[1,9],[15,9]].forEach(([x,y])=>Rf(x,y,2,2,'#222'))}
+if(k==='kr'){Rf(0,0,18,12,'#ffffff');const cx=9,cy=6,r=4.1,dl=Math.hypot(3,2),dx=3/dl,dy=2/dl;for(let y=0;y<12;y++)for(let x=0;x<18;x++){const px=x+.5-cx,py=y+.5-cy;if(px*px+py*py>r*r)continue;const t=px*dx+py*dy,u=px*dy-py*dx,hl=Math.hypot(px+dx*r/2,py+dy*r/2),hr=Math.hypot(px-dx*r/2,py-dy*r/2);let red=t<0?(hl<r/2?true:u>0):(hr<r/2?false:u>0);Rf(x,y,1,1,red?'#d8283a':'#1f4aa8')}
+const tri=(x0,y0,p)=>p.forEach((b,i)=>{if(b)Rf(x0,y0+i*2,3,1,'#2a2a2a');else{Rf(x0,y0+i*2,1,1,'#222');Rf(x0+2,y0+i*2,1,1,'#222')}});tri(1,1,[1,1,1]);tri(14,1,[0,1,0]);tri(1,7,[1,0,1]);tri(14,7,[0,0,0])}
 else if(k==='jp'){Rf(0,0,18,12,'#ffffff');Rf(7,3,4,6,'#d8283a');Rf(6,4,6,4,'#d8283a')}
 else if(k==='gb'){Rf(0,0,18,12,'#1f3a8a');for(let i=0;i<12;i++){Rf(Math.round(i*1.5),i,2,1,'#ffffff');Rf(16-Math.round(i*1.5),i,2,1,'#ffffff')}Rf(7,0,4,12,'#ffffff');Rf(0,4,18,4,'#ffffff');Rf(8,0,2,12,'#d8283a');Rf(0,5,18,2,'#d8283a')}
 else if(k==='us'){for(let i=0;i<6;i++)Rf(0,i*2,18,1,'#d8283a'),Rf(0,i*2+1,18,1,'#ffffff');Rf(0,0,8,6,'#1f3a8a');for(let y=1;y<6;y+=2)for(let x=1;x<8;x+=2)Rf(x,y,1,1,'#ffffff')}
@@ -3773,7 +3776,7 @@ setInterval(poorScan,400);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button:not(:disabled),[data-tab],summary');if(!b)return;b.classList.remove('press');void b.offsetWidth;b.classList.add('press');clearTimeout(b.__pt);b.__pt=setTimeout(()=>b.classList.remove('press'),140)},{capture:true});
 let TOUCHT=0,TOUCHE=0,CLKT=0;document.addEventListener('click',()=>{CLKT=Date.now()},{capture:true});document.addEventListener('touchstart',()=>{TOUCHT=Date.now()},{capture:true,passive:true});['touchend','touchcancel'].forEach(ev=>document.addEventListener(ev,e=>{if(!e.touches||!e.touches.length){TOUCHT=0;TOUCHE=Date.now()}},{capture:true,passive:true}));
 const HTMLD=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');['k','u','g','q','m','b','d'].forEach(id=>{const el=document.getElementById(id);if(el&&HTMLD)Object.defineProperty(el,'innerHTML',{configurable:true,get(){return HTMLD.get.call(this)},set(h){if(this.__h===h)return;this.__h=h;HTMLD.set.call(this,h)}})});
-function render(){try{pauseUi()}catch(_){};if((TOUCHT&&Date.now()-TOUCHT<4000||HB||(Date.now()-TOUCHE<450&&CLKT<TOUCHE))&&tab!=='a'){isDirty=true;return}isDirty=false;try{queueMicrotask(()=>{try{poorScan();rbScan($('#app'))}catch(_){}})}catch(_){}syncSw();$('#sname').textContent=`${BRI[curBr()].n} ${shop().n} · ${OILN[S.oil]}`;try{({k:renderK,u:renderU,g:renderG,a:renderA,q:renderQ,m:renderM,b:renderB,d:renderD})[tab]()}catch(e){showErr('화면 '+tab+': '+(e&&e.message)+' '+String(e&&e.stack||'').split('\n').slice(0,2).join(' '))}}
+function render(){if(S&&S.rod==null)S.rod=0;try{pauseUi()}catch(_){};if((TOUCHT&&Date.now()-TOUCHT<4000||HB||(Date.now()-TOUCHE<450&&CLKT<TOUCHE))&&tab!=='a'){isDirty=true;return}isDirty=false;try{queueMicrotask(()=>{try{poorScan();rbScan($('#app'))}catch(_){}})}catch(_){}syncSw();$('#sname').textContent=`${BRI[curBr()].n} ${shop().n} · ${OILN[S.oil]}`;try{({k:renderK,u:renderU,g:renderG,a:renderA,q:renderQ,m:renderM,b:renderB,d:renderD})[tab]()}catch(e){showErr('화면 '+tab+': '+(e&&e.message)+' '+String(e&&e.stack||'').split('\n').slice(0,2).join(' '))}}
 const TUT=[{t:'어서 오세요, 사장님! 🐟🍟',d:'바다에서 잡은 물고기를 튀겨 파는 작은 가게예요. 가볍게 둘러볼까요?'},
 {s:'#fmbtn',t:'직접 낚시',d:'낚시 모드를 누르면 직접 물고기를 낚아요. 귀한 물고기일수록 비싸게 팔려요.'},
 {s:'#cv',t:'가게',d:'잡은 물고기는 수조에 모이고, 손님이 오면 알아서 튀겨 팔아요. 감자밭을 탭하면 감자도 캘 수 있어요.'},
