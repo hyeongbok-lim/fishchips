@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797150651;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797150820;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3454,8 +3454,8 @@ const PSHOP=[
 {k:'cash2h',n:'시간 점프 · 2시간',d:'지금 수입 2시간치를 바로 받아요',cost:40,cash:7200},
 {k:'cash8h',n:'시간 점프 · 8시간',d:'지금 수입 8시간치를 바로 받아요',cost:140,cash:28800},
 {k:'off24',n:'야간 영업 허가증',d:'자리 비운 동안 최대 12시간 → 24시간 (영구)',cost:300,once:'off24'},
-{k:'noad1d',n:'광고 제거 · 24시간',d:'하루 동안 중간 광고와 하단 배너가 사라져요',cost:30,app:1},
-{k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',cost:500,once:'noAds',app:1}];
+{k:'noad1d',n:'광고 제거 · 24시간',d:'하루 동안 중간 광고와 하단 배너가 사라져요',cost:80,app:1},
+{k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',cost:4000,once:'noAds',app:1}];
 function buyPShop(k){const o=PSHOP.find(z=>z.k===k),x=X();if(!o)return;if(o.once&&x[o.once]){toast('이미 가지고 있어요');return}if(!payPearl(o.cost))return;
 if(o.buff){const b={k:o.buff.k,v:o.buff.v,n:o.n,until:Date.now()+o.buff.sec*1000};x.buffs=buffs();const same=x.buffs.find(z=>z.k===b.k&&z.until);if(same)same.until+=o.buff.sec*1000;else x.buffs.push(b)}
 if(o.cash){const c=Math.round(incomePerSec()*o.cash);S.money+=c;S.earned+=c;x.run+=c;floater('+'+won(c),100,60,'#ffd23f')}
