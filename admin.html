@@ -1878,8 +1878,6 @@ $('#logout').onclick=()=>F.signOut(F.auth);
 F.onAuthStateChanged(F.auth,async user=>{if(!user){gate('');return}$('#who').textContent=user.email||'';
 try{await loadCfg();await F.getDocs(F.query(F.collection(F.db,'users'),F.limit(1)))}catch(e){gate(`<b>${esc(user.email)}</b> 계정은 관리자 권한이 없어요.<br>Firestore 규칙의 관리자 이메일 목록을 확인해 주세요.`);await F.signOut(F.auth);return}
 $('#gate').hidden=true;$('#app').hidden=false;openTab()});
-})();
-
 function resetView(){return `<section><h3>⚠️ 전체 계정 초기화 <small>되돌릴 수 없어요</small></h3>
 <p class="hint">모든 플레이어의 게임 기록을 지워요. 다음에 앱을 켜면 닉네임부터 다시 정하고 처음부터 시작해요. 로그인 계정(구글·애플·게스트)은 그대로 남아요.</p>
 <p>지우는 것: 플레이어 기록·랭킹·닉네임·보스 기록·방명록·신고·초대 기록</p>
@@ -1901,5 +1899,6 @@ if($('#rsLogs').checked)await wipe(await all(['logs']),log,'기록');
 if($('#rsCoup').checked){try{const cs=await all(['coupons']);let cu=[];for(const c of cs)cu=cu.concat(await all(['coupons',c.id,'uses']));await wipe(cu,log,'쿠폰 사용 기록');for(const c of cs){if((c.data()||{}).used!=null)await F.updateDoc(c.ref,{used:0}).catch(()=>{})}}catch(e){log('⚠️ 쿠폰 사용 기록은 못 지웠어요 (최신 규칙을 붙여넣으면 돼요)')}}
 if($('#rsBan').checked)await wipe(await all(['bans']),log,'정지 목록');
 await wipe(users,log,'플레이어 기록');log('✅ 초기화 완료')}
+})();
 </script>
 </body></html>
