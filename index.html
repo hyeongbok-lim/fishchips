@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797149361;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797150651;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3438,7 +3438,7 @@ $('#gin').innerHTML=`<div class="gmsg"><p style="margin:0">${html}</p><button cl
 /* ===== 진주로 시간 줄이기 · 공사 · 부스트 ===== */
 const BUILD=[0,60,300,900,1800,3600,7200,14400,28800,57600];
 const PREP={kr:0,jp:1800,gb:7200,us:21600,no:43200,au:86400};
-const skipCost=sec=>Math.max(1,Math.ceil(sec/300));
+const skipCost=sec=>Math.max(2,Math.ceil(sec/90));
 const fmtLeft=sec=>{sec=Math.max(0,Math.ceil(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s2=sec%60;return h?`${h}시간 ${m}분`:m?`${m}분 ${s2}초`:`${s2}초`};
 function buildSec(lv){return Math.max(5,Math.round(BUILD[lv]*(1+.25*BRI[curBr()].i)/10))}
 function consOf(k){const x=X();x.cons=x.cons||{};return x.cons[k||curBr()]}
