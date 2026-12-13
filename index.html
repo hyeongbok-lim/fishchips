@@ -137,7 +137,7 @@ html,button,summary,[data-tab],[data-buy]{touch-action:manipulation}*{-webkit-ta
 .wt{font-style:normal;font-size:11px;background:#ff5a5a;color:#fff;padding:1px 5px;margin-left:4px;vertical-align:2px}.up.wall{box-shadow:inset 0 0 0 2px #ff5a5a}.wn{font-size:11px;color:#ffb0a0;margin:6px 0}
 .up.cons{box-shadow:inset 0 0 0 2px #ffb020}.buy.skip{background:#7a3ad8;color:#fff;box-shadow:inset -3px -3px 0 #4a1a90}
 .iapl{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.iapb{position:relative;display:grid;justify-items:center;gap:2px;padding:12px 6px 8px;background:#1b1240;border:3px solid #000;box-shadow:inset 0 0 0 2px #c070ff;color:#fff;font:inherit}.iapb:disabled{opacity:.55}
-.iapb b{font-weight:400;font-size:18px;color:#e0c0ff}.iapb i{font-style:normal;font-size:13px;color:var(--gold)}.iapb em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;background:#ff4fa0;padding:1px 6px;white-space:nowrap}.iapb .x2{font-size:10px;color:#5fd068}
+.iapb b{font-weight:400;font-size:18px;color:#e0c0ff}.iapb i{font-style:normal;font-size:13px;color:var(--gold)}.iapb em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;background:#ff4fa0;padding:1px 6px;white-space:nowrap}.iapb .x2{font-size:10px;color:#5fd068}.lnk{background:none;border:0;color:#9aa;text-decoration:underline;font:inherit;font-size:12px;padding:4px}
 .psl{display:grid;gap:8px}.psi{display:flex;align-items:center;gap:10px;padding:10px 12px}.psi div{flex:1}.psi b{font-weight:400;display:block}.psi small{font-size:11px;color:var(--dim)}.psi>div{flex:1;min-width:0}.psi .buy{width:auto;flex:none;min-width:96px;margin:0}
 .spl{display:grid;gap:6px;margin-top:8px}.spb{display:flex;align-items:center;gap:8px;text-align:left;min-height:44px;padding:4px 8px;background:#0a1426;border:2px solid #000;box-shadow:inset 0 0 0 2px var(--c);color:#fff}
 .spb img{width:32px;height:28px}.spb b{font-weight:400;display:block;font-size:13px}.spb small{color:#9fe0a0!important;font-size:11px!important}.sph{margin-top:6px}.pneed{margin-top:3px;line-height:1.5}
@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797150820;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797151694;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3464,16 +3464,24 @@ const offCap=()=>X().off24?24*3600:OFF_CAP;
 /* 진주 충전 (아이폰 앱 인앱결제) */
 const IAP=[{id:'com.hyeongboklim.fishchips.pearl60',p:60,krw:'₩1,100'},{id:'com.hyeongboklim.fishchips.pearl330',p:330,krw:'₩5,500'},{id:'com.hyeongboklim.fishchips.pearl700',p:700,krw:'₩11,000',tag:'인기'},{id:'com.hyeongboklim.fishchips.pearl2200',p:2200,krw:'₩33,000'},{id:'com.hyeongboklim.fishchips.pearl4800',p:4800,krw:'₩66,000',tag:'최고 혜택'}];
 const IAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.NativePurchases};
+const IAPX=[{id:'com.hyeongboklim.fishchips.starter',k:'starter',n:'스타터 팩',d:'진주 300 + 야간 영업 허가증(영구) · 한 번만 살 수 있어요',krw:'₩3,300',cons:true},{id:'com.hyeongboklim.fishchips.noads',k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',krw:'₩5,500',cons:false}];
 let IAPPRICE={},iapBusy=false;
-function iapPrices(){const P=IAPP();if(!P||iapPrices.done)return;iapPrices.done=1;P.getProducts({productIdentifiers:IAP.map(o=>o.id)}).then(r=>{(r.products||[]).forEach(p=>IAPPRICE[p.identifier]=p.priceString);dirty()}).catch(()=>{iapPrices.done=0})}
+function iapGive(o,tx){const x=X();if(o.k==='starter'){x.starter=1;x.pearl=(x.pearl||0)+300;x.pearlBought=(x.pearlBought||0)+300;x.off24=1}if(o.k==='noads'){x.noAds=1;if(window.FC_ADS_REFRESH)try{FC_ADS_REFRESH()}catch(e){}}
+x.iapLog=(x.iapLog||[]).slice(-30);x.iapLog.push({id:o.id,t:Date.now(),tx:tx||''});if(window.FBX&&FBX.logIap)FBX.logIap(o.id,o.k==='starter'?300:0,tx);sfx('god');toast(`${o.n} 구매 완료! 고마워요, 사장님!`);stageBurst(100,80,5,30);dirty();sync()}
+async function buyIapX(k){const P=IAPP(),o=IAPX.find(z=>z.k===k),x=X();if(!o||!CFG.iapOn)return;if(!P){toast('아이폰 앱에서 살 수 있어요');return}if((k==='starter'&&x.starter)||(k==='noads'&&x.noAds)){toast('이미 가지고 있어요');return}if(iapBusy)return;iapBusy=true;toast('결제 창을 여는 중…');
+try{const t=await P.purchaseProduct({productIdentifier:o.id,isConsumable:o.cons,quantity:1});iapGive(o,t&&t.transactionId)}catch(e){const m=String(e&&e.message||e);toast(/cancel/i.test(m)?'결제를 취소했어요':'결제하지 못했어요: '+m.slice(0,60))}finally{iapBusy=false}}
+async function iapRestore(){const P=IAPP(),x=X();if(!P){toast('아이폰 앱에서 할 수 있어요');return}if(iapBusy)return;iapBusy=true;toast('구매 내역을 확인하는 중…');
+try{try{await P.restorePurchases()}catch(e){}const r=await P.getPurchases({productType:'inapp'});const has=(r&&r.purchases||[]).some(t=>t.productIdentifier==='com.hyeongboklim.fishchips.noads');
+if(has&&!x.noAds){x.noAds=1;if(window.FC_ADS_REFRESH)try{FC_ADS_REFRESH()}catch(e){}sfx('god');toast('광고 영구 제거를 복원했어요');dirty();sync()}else toast(has?'이미 복원되어 있어요':'복원할 구매가 없어요')}catch(e){toast('복원하지 못했어요: '+String(e&&e.message||e).slice(0,60))}finally{iapBusy=false}}
+function iapPrices(){const P=IAPP();if(!P||iapPrices.done)return;iapPrices.done=1;P.getProducts({productIdentifiers:IAP.concat(IAPX).map(o=>o.id)}).then(r=>{(r.products||[]).forEach(p=>IAPPRICE[p.identifier]=p.priceString);dirty()}).catch(()=>{iapPrices.done=0})}
 async function buyIap(id){const P=IAPP(),o=IAP.find(z=>z.id===id),x=X();if(!o)return;if(!CFG.iapOn)return;if(!P){toast('진주 충전은 아이폰 앱에서 할 수 있어요');return}if(iapBusy)return;iapBusy=true;toast('결제 창을 여는 중…');
 try{const t=await P.purchaseProduct({productIdentifier:id,isConsumable:true,quantity:1});x.iapFirst=x.iapFirst||{};const first=!x.iapFirst[id],got=o.p*(first?2:1);x.iapFirst[id]=1;x.pearl=(x.pearl||0)+got;x.pearlBought=(x.pearlBought||0)+got;
 x.iapLog=(x.iapLog||[]).slice(-30);x.iapLog.push({id,t:Date.now(),tx:t&&t.transactionId||''});sfx('god');fxReveal([{img:CONEU,n:`진주 ${got.toLocaleString('ko-KR')}개`,col:'#c070ff',tag:first?'첫 구매 2배!':'충전 완료',note:'고마워요, 사장님!',score:5,ttl:'충전 완료'}],{label:'진주 상점',auto:3});
 if(window.FBX&&FBX.logIap)FBX.logIap(id,got,t&&t.transactionId);dirty();sync()}
 catch(e){const m=String(e&&e.message||e);toast(/cancel/i.test(m)?'결제를 취소했어요':'결제하지 못했어요: '+m.slice(0,60))}finally{iapBusy=false}}
 function pshopHtml(){const x=X(),P=IAPP();if(P&&CFG.iapOn)iapPrices();x.iapFirst=x.iapFirst||{};
-return `${!CFG.iapOn?'':`<h3>진주 충전 <small>${P?'첫 구매는 진주 2배':'아이폰 앱에서 충전할 수 있어요'}</small></h3><div class="iapl">${IAP.map(o=>`<button class="iapb" data-iap="${o.id}" ${P?'':'disabled'}>${o.tag?`<em>${o.tag}</em>`:''}<span class="pi"></span><b>${o.p.toLocaleString('ko-KR')}</b>${!x.iapFirst[o.id]?`<small class="x2">첫 구매 +${o.p.toLocaleString('ko-KR')}</small>`:''}<i>${IAPPRICE[o.id]||o.krw}</i></button>`).join('')}</div>`}
-<h3>진주로 사기 <small>막힐 때 시간을 줄여줘요</small></h3>${window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn)?'<p class="hint">※ 광고 제거는 중간 광고와 하단 배너에만 적용돼요. 골드·진주 보상을 받는 광고는 직접 골라서 보는 거라 그대로 볼 수 있어요.</p>':''}<div class="psl">${PSHOP.filter(o=>!o.app||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn))).map(o=>{const have=o.once&&x[o.once];return `<div class="box psi"><div><b>${o.n}</b><small>${o.d}</small></div><button class="buy" data-pshop="${o.k}" data-pc="${have?'':o.cost}" ${have?'disabled':''}>${have?'보유 중':`<span class="pic"></span>${o.cost}`}</button></div>`}).join('')}</div>`}
+return `${!CFG.iapOn?'':`<h3>진주 충전 <small>${P?'첫 구매는 진주 2배':'아이폰 앱에서 충전할 수 있어요'}</small></h3><div class="iapl">${IAP.map(o=>`<button class="iapb" data-iap="${o.id}" ${P?'':'disabled'}>${o.tag?`<em>${o.tag}</em>`:''}<span class="pi"></span><b>${o.p.toLocaleString('ko-KR')}</b>${!x.iapFirst[o.id]?`<small class="x2">첫 구매 +${o.p.toLocaleString('ko-KR')}</small>`:''}<i>${IAPPRICE[o.id]||o.krw}</i></button>`).join('')}</div><div class="psl" style="margin-top:8px">${IAPX.filter(o=>!(o.k==='starter'&&x.starter)).map(o=>{const have=o.k==='noads'&&x.noAds;return `<div class="box psi"><div><b>${o.n}</b><small>${o.d}</small></div><button class="buy" data-iapx="${o.k}" ${have||!P?'disabled':''}>${have?'보유 중':(IAPPRICE[o.id]||o.krw)}</button></div>`}).join('')}</div>${P?'<p class="hint" style="text-align:right"><button class="lnk" data-iaprs="1">구매 복원</button></p>':''}`}
+<h3>진주로 사기 <small>막힐 때 시간을 줄여줘요</small></h3>${window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn)?'<p class="hint">※ 광고 제거는 중간 광고와 하단 배너에만 적용돼요. 골드·진주 보상을 받는 광고는 직접 골라서 보는 거라 그대로 볼 수 있어요.</p>':''}<div class="psl">${PSHOP.filter(o=>!(o.k==='noads'&&CFG.iapOn)).filter(o=>!o.app||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn))).map(o=>{const have=o.once&&x[o.once];return `<div class="box psi"><div><b>${o.n}</b><small>${o.d}</small></div><button class="buy" data-pshop="${o.k}" data-pc="${have?'':o.cost}" ${have?'disabled':''}>${have?'보유 중':`<span class="pic"></span>${o.cost}`}</button></div>`}).join('')}</div>`}
 
 /* ===== 분점 ===== */
 const BLV=['shop','oil','batter','net','bait','aqua','promo','staff','potato'],BR_PASS=.3;
@@ -3834,7 +3842,7 @@ if(e.target.closest('#adgo')){sfx('tap');adOpen('money');return}
 const gt2=e.target.closest('[data-goto]');if(gt2){goTab(gt2.dataset.goto);return}
 if(e.target.closest('#petup')){const l=petLv(),c=petCost(l);if(l<PET_MAX&&S.money>=c){S.money-=c;X().petLv=l+1;toast(`어항 확장! 이제 ${petCap()}마리까지 키울 수 있어요`);sfx('up');AQ.sig='';render();sync()}return}
 if(e.target.closest('[data-skipc]')){skipCons();return}const skp=e.target.closest('[data-skipp]');if(skp){skipPrep(skp.dataset.skipp);return}
-const ps=e.target.closest('[data-pshop]');if(ps){buyPShop(ps.dataset.pshop);return}const ia=e.target.closest('[data-iap]');if(ia){buyIap(ia.dataset.iap);return}
+const ps=e.target.closest('[data-pshop]');if(ps){buyPShop(ps.dataset.pshop);return}const ia=e.target.closest('[data-iap]');if(ia){buyIap(ia.dataset.iap);return}const ix=e.target.closest('[data-iapx]');if(ix){buyIapX(ix.dataset.iapx);return}if(e.target.closest('[data-iaprs]')){iapRestore();return}
 const bg2=e.target.closest('[data-brgo]');if(bg2){moveBr(bg2.dataset.brgo);return}
 const bo=e.target.closest('[data-bropen]');if(bo){openBr(bo.dataset.bropen);return}
 const spb=e.target.closest('[data-spot]');if(spb){useSpot(spb.dataset.spot);return}
