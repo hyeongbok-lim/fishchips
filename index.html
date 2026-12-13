@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797136033;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797136316;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3879,8 +3879,8 @@ let rw=await Promise.race([show,dismissed]);if(!rw)rw=await Promise.race([show,n
 if(!rw){toast('광고를 끝까지 봐야 보상을 받아요');return}const gm=mode==='gacha'||mode==='roul'||mode==='nick',amt=gm?0:adAmt(mode,30);if(!gm&&!amt){toast('2배 보상 시간이 지났어요');return}const r=await FB.adClaim(String(Date.now()-60000),amt,live?'AdMob':'AdMob 테스트');
 if(!r||!r.ok){toast((r&&r.err)||'보상을 받지 못했어요');return}lastRw=Date.now();AD_LEFT=r.left;if(mode==='nick'){nickApply();return}if(mode==='roul'){try{RADP=0}catch(e){}if(roulSt().ad){toast('오늘 광고 룰렛은 이미 돌렸어요');return}roulSt().ad=1;sync();toast('🎡 광고 보상! 룰렛을 돌려요');setTimeout(()=>{try{roulOpen();roulSpin()}catch(e){roulGive(RSEG[roulPick()])}},400);return}if(gm){doPull(banner,1,'ad');return}
 const o2=mode==='off2';if(o2)OFF2=null;S.money+=amt;S.earned+=amt;X().run=(X().run||0)+amt;X().pearl=(X().pearl||0)+3;sfx('up');floater('+'+won(amt),100,60,'#c070ff');toast(o2?`자리 비운 동안 수익 2배! +${won(amt)} · 진주 +3`:`광고 보상 ${won(amt)} · 진주 +3`);sync()}
-catch(e){toast('광고를 불러오지 못했어요. 잠시 후 다시 시도해 주세요');try{showErr('광고('+mode+'): '+(e&&e.message||e))}catch(_){}}finally{amBusy=false;if(dis)dis.remove();if(SND.bg)SND.bg.gain.value=.5;dirty()}}
-window.FC_BOSS_AD=async function(){if(amBusy)return false;amBusy=true;let dis=null;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=!!CFG.admobLive;await AM.prepareRewardVideoAd({adId:live?AD_UNIT:AD_TEST,isTesting:!live});if(SND.bg)SND.bg.gain.value=0;const dismissed=new Promise(r=>{Promise.resolve(AM.addListener('onRewardedVideoAdDismissed',()=>r(null))).then(h=>dis=h).catch(()=>{})});const show=AM.showRewardVideoAd().catch(()=>null);let rw=await Promise.race([show,dismissed]);if(!rw)rw=await Promise.race([show,new Promise(r=>setTimeout(()=>r(null),1200))]);return !!rw}catch(e){toast('광고를 불러오지 못했어요');return false}finally{amBusy=false;if(dis)dis.remove();if(SND.bg)SND.bg.gain.value=.5}}}
+catch(e){const em=String(e&&e.message||e);if(/no ad to show|no fill|not ready/i.test(em))toast('지금은 준비된 광고가 없어요. 잠시 후 다시 눌러 주세요');else{toast('광고를 불러오지 못했어요. 잠시 후 다시 시도해 주세요');try{showErr('광고('+mode+'): '+em)}catch(_){}}}finally{amBusy=false;if(dis)dis.remove();if(SND.bg)SND.bg.gain.value=.5;dirty()}}
+window.FC_BOSS_AD=async function(){if(amBusy)return false;amBusy=true;let dis=null;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=!!CFG.admobLive;await AM.prepareRewardVideoAd({adId:live?AD_UNIT:AD_TEST,isTesting:!live});if(SND.bg)SND.bg.gain.value=0;const dismissed=new Promise(r=>{Promise.resolve(AM.addListener('onRewardedVideoAdDismissed',()=>r(null))).then(h=>dis=h).catch(()=>{})});const show=AM.showRewardVideoAd().catch(()=>null);let rw=await Promise.race([show,dismissed]);if(!rw)rw=await Promise.race([show,new Promise(r=>setTimeout(()=>r(null),1200))]);return !!rw}catch(e){const em=String(e&&e.message||e);if(/no ad to show|no fill|not ready/i.test(em)){toast('준비된 광고가 없어서 잠깐 기다리면 돼요');await new Promise(r=>setTimeout(r,4000));return true}toast('광고를 불러오지 못했어요');return false}finally{amBusy=false;if(dis)dis.remove();if(SND.bg)SND.bg.gain.value=.5}}}
 document.addEventListener('submit',async e=>{if(e.target.id!=='acid')return;e.preventDefault();const r=await FB.linkId($('#acidv').value,$('#acpw').value);if(r.ok){ACCT={guest:false,prov:r.prov};toast('아이디를 만들었어요! 다른 기기에서 아이디로 로그인하세요');sfx('up');sync();dirty()}else toast(r.err)});
 function showLoginOld(){$('#gin').innerHTML=`<div class="gtabs"><button data-g="login" class="${gmode==='login'?'on':''}">로그인</button><button data-g="join" class="${gmode==='join'?'on':''}">회원가입</button></div>
 <form class="gform" id="gf"><label>아이디<input id="gid" autocomplete="username" autocapitalize="off" maxlength="16" required></label>
