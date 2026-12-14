@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797268124;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797268162;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3990,7 +3990,7 @@ if(k==='logout'){if(ACCT.guest&&!logArm){logArm=true;toast('게스트는 로그�
 if(k==='delete'){if(!delArm){delArm=true;dirty();setTimeout(()=>{delArm=false;if(!$('#setm').hidden)setOpen()},5000);return}delArm=false;$('#setm').hidden=true;running=false;const r=await FB.remove();if(r.err){running=true;toast(r.err);return}$('#app').hidden=true;$('#gate').hidden=false;showLogin();toast('계정과 진행 기록을 삭제했어요')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(!b)return;e.preventDefault();acctAct(b.dataset.acct).then(()=>{if(!$('#setm').hidden&&running)setOpen()})});
 if(FB&&FB.native){const AM=window.Capacitor.Plugins.AdMob,AD_UNIT='ca-app-pub-7175055901465064/7278580865',AD_TEST='ca-app-pub-3940256099942544/1712485313';let amInit=null,amBusy=false;
-const INTER_TEST='ca-app-pub-3940256099942544/4411468910',T0=Date.now();let interAt=Date.now(),interReady=false,interBusy=false,lastRw=0;
+const INTER_TEST='ca-app-pub-3940256099942544/4411468910';let T0=Date.now();let interAt=Date.now(),interReady=false,interBusy=false,lastRw=0;
 async function interPrep(){if(interReady||!CFG.interOn)return;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=(!!CFG.admobLive&&!(typeof isAdm==='function'&&isAdm()))&&!!CFG.interUnit;await AM.prepareInterstitial({adId:live?CFG.interUnit:INTER_TEST,isTesting:!live});interReady=true}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)FC_HID=Date.now();else if(FC_HID&&Date.now()-FC_HID>60000)T0=Date.now()});var FC_HID=0;
 window.FC_INTER=function(){const x=X(),now=Date.now();if(!CFG.interOn||x.noAds||(x.noAdUntil||0)>now||amBusy||interBusy||popOpen)return;if(!interReady){interPrep();return}
