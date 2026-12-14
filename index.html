@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797237478;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797238179;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3457,7 +3457,7 @@ const PSHOP=[
 {k:'off24',n:'24시간 영업 허가증',d:'자리 비운 동안 최대 12시간 → 24시간 (영구)',cost:300,once:'off24'},
 {k:'noad1d',n:'광고 제거 · 24시간',d:'하루 동안 중간 광고와 하단 배너가 사라져요',cost:80,app:1},
 {k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',cost:4000,once:'noAds',app:1}];
-function buyPShop(k){const o=PSHOP.find(z=>z.k===k),x=X();if(!o)return;if(o.once&&x[o.once]){toast('이미 가지고 있어요');return}if(!payPearl(o.cost))return;
+function buyPShop(k){if(k==='noads'||k==='off24'){toast('이 상품은 진주로 살 수 없어요');return}const o=PSHOP.find(z=>z.k===k),x=X();if(!o)return;if(o.once&&x[o.once]){toast('이미 가지고 있어요');return}if(!payPearl(o.cost))return;
 if(o.buff){const b={k:o.buff.k,v:o.buff.v,n:o.n,until:Date.now()+o.buff.sec*1000};x.buffs=buffs();const same=x.buffs.find(z=>z.k===b.k&&z.until);if(same)same.until+=o.buff.sec*1000;else x.buffs.push(b)}
 if(o.cash){const c=Math.round(incomePerSec()*o.cash);S.money+=c;S.earned+=c;x.run+=c;floater('+'+won(c),100,60,'#ffd23f')}
 if(k==='noad1d')x.noAdUntil=Math.max(Date.now(),x.noAdUntil||0)+86400000;if(o.once)x[o.once]=1;if(o.app&&window.FC_ADS_REFRESH)try{FC_ADS_REFRESH()}catch(e){}sfx('god');toast(`${o.n}! ${o.d}`);stageBurst(100,80,5,30);dirty();sync()}
@@ -3482,7 +3482,7 @@ if(window.FBX&&FBX.logIap)FBX.logIap(id,got,t&&t.transactionId);dirty();sync()}
 catch(e){const m=String(e&&e.message||e);toast(/cancel/i.test(m)?'결제를 취소했어요':'결제하지 못했어요: '+m.slice(0,60))}finally{iapBusy=false}}
 function pshopHtml(){const x=X(),P=IAPP();if(P&&CFG.iapOn)iapPrices();x.iapFirst=x.iapFirst||{};const iapShow=CFG.iapOn&&(!P||Object.keys(IAPPRICE).length>0);
 return `${!iapShow?'':`<h3>진주 충전 <small>${P?'첫 구매는 진주 2배':'아이폰 앱에서 충전할 수 있어요'}</small></h3><div class="iapl">${IAP.map(o=>`<button class="iapb" data-iap="${o.id}" ${P?'':'disabled'}>${o.tag?`<em>${o.tag}</em>`:''}<span class="pi"></span><b>${o.p.toLocaleString('ko-KR')}</b>${!x.iapFirst[o.id]?`<small class="x2">첫 구매 +${o.p.toLocaleString('ko-KR')}</small>`:''}<i>${IAPPRICE[o.id]||o.krw}</i></button>`).join('')}</div><div class="psl" style="margin-top:8px">${IAPX.filter(o=>!(o.k==='starter'&&x.starter)).map(o=>{const have=o.k==='noads'&&x.noAds;return `<div class="box psi"><div><b>${o.n}</b><small>${o.d}</small></div><button class="buy" data-iapx="${o.k}" ${have||!P?'disabled':''}>${have?'보유 중':(IAPPRICE[o.id]||o.krw)}</button></div>`}).join('')}</div>${P?'<p class="hint" style="text-align:right"><button class="lnk" data-iaprs="1">구매 복원</button></p>':''}`}
-<h3>진주로 사기 <small>막힐 때 시간을 줄여줘요</small></h3>${window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn)?'<p class="hint">※ 광고 제거는 중간 광고와 하단 배너에만 적용돼요. 골드·진주 보상을 받는 광고는 직접 골라서 보는 거라 그대로 볼 수 있어요.</p>':''}<div class="psl">${PSHOP.filter(o=>!(o.k==='noads'&&iapShow)).filter(o=>!o.app||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn))).map(o=>{const have=o.once&&x[o.once];return `<div class="box psi"><div><b>${o.n}</b><small>${o.d}</small></div><button class="buy" data-pshop="${o.k}" data-pc="${have?'':o.cost}" ${have?'disabled':''}>${have?'보유 중':`<span class="pic"></span>${o.cost}`}</button></div>`}).join('')}</div>`}
+<h3>진주로 사기 <small>막힐 때 시간을 줄여줘요</small></h3>${window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn)?'<p class="hint">※ 광고 제거는 중간 광고와 하단 배너에만 적용돼요. 골드·진주 보상을 받는 광고는 직접 골라서 보는 거라 그대로 볼 수 있어요.</p>':''}<div class="psl">${PSHOP.filter(o=>o.k!=='noads'&&o.k!=='off24').filter(o=>!o.app||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&(CFG.interOn||CFG.bannerOn))).map(o=>{const have=o.once&&x[o.once];return `<div class="box psi"><div><b>${o.n}</b><small>${o.d}</small></div><button class="buy" data-pshop="${o.k}" data-pc="${have?'':o.cost}" ${have?'disabled':''}>${have?'보유 중':`<span class="pic"></span>${o.cost}`}</button></div>`}).join('')}</div>`}
 
 /* ===== 분점 ===== */
 const BLV=['shop','oil','batter','net','bait','aqua','promo','staff','potato'],BR_PASS=.3;
