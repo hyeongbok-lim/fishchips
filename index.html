@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797267972;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797268124;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3992,8 +3992,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if
 if(FB&&FB.native){const AM=window.Capacitor.Plugins.AdMob,AD_UNIT='ca-app-pub-7175055901465064/7278580865',AD_TEST='ca-app-pub-3940256099942544/1712485313';let amInit=null,amBusy=false;
 const INTER_TEST='ca-app-pub-3940256099942544/4411468910',T0=Date.now();let interAt=Date.now(),interReady=false,interBusy=false,lastRw=0;
 async function interPrep(){if(interReady||!CFG.interOn)return;try{if(!amInit)amInit=AM.initialize({});await amInit;const live=(!!CFG.admobLive&&!(typeof isAdm==='function'&&isAdm()))&&!!CFG.interUnit;await AM.prepareInterstitial({adId:live?CFG.interUnit:INTER_TEST,isTesting:!live});interReady=true}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)FC_HID=Date.now();else if(FC_HID&&Date.now()-FC_HID>60000)T0=Date.now()});var FC_HID=0;
 window.FC_INTER=function(){const x=X(),now=Date.now();if(!CFG.interOn||x.noAds||(x.noAdUntil||0)>now||amBusy||interBusy||popOpen)return;if(!interReady){interPrep();return}
-if(now-T0<180000||now-interAt<(CFG.interGap||6)*60000||now-lastRw<180000)return;interBusy=true;interAt=now;interReady=false;if(SND.bg)SND.bg.gain.value=0;
+if(now-T0<300000||now-interAt<(CFG.interGap||6)*60000||now-lastRw<180000)return;interBusy=true;interAt=now;interReady=false;if(SND.bg)SND.bg.gain.value=0;
 let h=null;const done=()=>{interBusy=false;if(SND.bg)SND.bg.gain.value=.5;try{h&&h.remove&&h.remove()}catch(e){}setTimeout(interPrep,5000)};try{Promise.resolve(AM.addListener('interstitialAdDismissed',done)).then(r=>h=r).catch(()=>{})}catch(e){}Promise.resolve().then(()=>AM.showInterstitial()).catch(done)};
 setTimeout(interPrep,60000);
 const BAN_TEST='ca-app-pub-3940256099942544/2934735716';let banOn=false,banBusy=false;
