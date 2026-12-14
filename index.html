@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797237263;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797237478;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3454,7 +3454,7 @@ const PSHOP=[
 {k:'disc1h',n:'물고기 떼 부스트',d:'1시간 동안 발견 속도 2배',cost:40,buff:{k:'disc',v:1,sec:3600}},
 {k:'cash2h',n:'시간 점프 · 2시간',d:'지금 수입 2시간치를 바로 받아요',cost:40,cash:7200},
 {k:'cash8h',n:'시간 점프 · 8시간',d:'지금 수입 8시간치를 바로 받아요',cost:140,cash:28800},
-{k:'off24',n:'야간 영업 허가증',d:'자리 비운 동안 최대 12시간 → 24시간 (영구)',cost:300,once:'off24'},
+{k:'off24',n:'24시간 영업 허가증',d:'자리 비운 동안 최대 12시간 → 24시간 (영구)',cost:300,once:'off24'},
 {k:'noad1d',n:'광고 제거 · 24시간',d:'하루 동안 중간 광고와 하단 배너가 사라져요',cost:80,app:1},
 {k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',cost:4000,once:'noAds',app:1}];
 function buyPShop(k){const o=PSHOP.find(z=>z.k===k),x=X();if(!o)return;if(o.once&&x[o.once]){toast('이미 가지고 있어요');return}if(!payPearl(o.cost))return;
@@ -3465,7 +3465,7 @@ const offCap=()=>X().off24?24*3600:OFF_CAP;
 /* 진주 충전 (아이폰 앱 인앱결제) */
 const IAP=[{id:'com.hyeongboklim.fishchips.pearl60',p:60,krw:'₩1,100'},{id:'com.hyeongboklim.fishchips.pearl330',p:330,krw:'₩5,500'},{id:'com.hyeongboklim.fishchips.pearl700',p:700,krw:'₩11,000',tag:'인기'},{id:'com.hyeongboklim.fishchips.pearl2200',p:2200,krw:'₩33,000'},{id:'com.hyeongboklim.fishchips.pearl4800',p:4800,krw:'₩66,000',tag:'최고 혜택'}];
 const IAPP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.NativePurchases};
-const IAPX=[{id:'com.hyeongboklim.fishchips.starter',k:'starter',n:'스타터 팩',d:'진주 300 + 야간 영업 허가증(영구) · 한 번만 살 수 있어요',krw:'₩3,300',cons:true},{id:'com.hyeongboklim.fishchips.noads',k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',krw:'₩3,300',cons:false}];
+const IAPX=[{id:'com.hyeongboklim.fishchips.starter',k:'starter',n:'스타터 팩',d:'진주 300 + 24시간 영업 허가증(영구) · 한 번만 살 수 있어요',krw:'₩3,300',cons:true},{id:'com.hyeongboklim.fishchips.noads',k:'noads',n:'광고 영구 제거',d:'중간 광고와 하단 배너가 영원히 사라져요',krw:'₩3,300',cons:false}];
 let IAPPRICE={},iapBusy=false;
 function iapGive(o,tx){const x=X();if(o.k==='starter'){x.starter=1;x.pearl=(x.pearl||0)+300;x.pearlBought=(x.pearlBought||0)+300;x.off24=1}if(o.k==='noads'){x.noAds=1;if(window.FC_ADS_REFRESH)try{FC_ADS_REFRESH()}catch(e){}}
 x.iapLog=(x.iapLog||[]).slice(-30);x.iapLog.push({id:o.id,t:Date.now(),tx:tx||''});if(window.FBX&&FBX.logIap)FBX.logIap(o.id,o.k==='starter'?300:0,tx);sfx('god');toast(`${o.n} 구매 완료! 고마워요, 사장님!`);stageBurst(100,80,5,30);dirty();sync()}
