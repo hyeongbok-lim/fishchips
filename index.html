@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797269349;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797269575;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -4011,7 +4011,7 @@ try{if(!amInit)amInit=AM.initialize({});await amInit;if(want){const live=(!!CFG.
 else{await AM.removeBanner();banOn=false;document.body.style.paddingBottom='';document.documentElement.classList.remove('ban')}}catch(e){}finally{banBusy=false}};
 setInterval(()=>{try{window.FC_ADS_REFRESH()}catch(e){}},30000);setTimeout(()=>{try{window.FC_ADS_REFRESH()}catch(e){}},4000);
 adOpen=async function(mode,banner){if(amBusy)return;if(mode==='off2'&&!off2Amt()){toast('2배 보상 시간이 지났어요');return}if(AD_LEFT<=0){toast('오늘 볼 수 있는 광고를 다 봤어요. 내일 또 와요!');return}amBusy=true;const b=$('#adgo');if(b){b.disabled=true;b.textContent='광고 불러오는 중…'}
-let dis=null;try{const skip=!!X().noAds;let live=(!!CFG.admobLive&&!(typeof isAdm==='function'&&isAdm())),rw=null;if(skip){rw=1;live=false}else{if(!amInit)amInit=AM.initialize({});await amInit;await AM.prepareRewardVideoAd({adId:live?AD_UNIT:AD_TEST,isTesting:!live});
+let dis=null;try{const skip=!!X().noAds;if(skip){const x=X(),d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(!x.skipAd||x.skipAd.d!==d)x.skipAd={d,n:0};if(x.skipAd.n>=(CFG.adMax||5)){toast(`광고 건너뛰기 보상은 하루 ${CFG.adMax||5}번이에요. 내일 또 받아요!`);return}x.skipAd.n++}let live=(!!CFG.admobLive&&!(typeof isAdm==='function'&&isAdm())),rw=null;if(skip){rw=1;live=false}else{if(!amInit)amInit=AM.initialize({});await amInit;await AM.prepareRewardVideoAd({adId:live?AD_UNIT:AD_TEST,isTesting:!live});
 if(SND.bg)SND.bg.gain.value=0;const dismissed=new Promise(r=>{Promise.resolve(AM.addListener('onRewardedVideoAdDismissed',()=>r(null))).then(h=>dis=h).catch(()=>{})});const show=AM.showRewardVideoAd().catch(()=>null);
 rw=await Promise.race([show,dismissed]);if(!rw)rw=await Promise.race([show,new Promise(r=>setTimeout(()=>r(null),1200))])}
 if(!rw){toast('광고를 끝까지 봐야 보상을 받아요');return}const gm=mode==='gacha'||mode==='roul'||mode==='nick',amt=gm?0:adAmt(mode,30);if(!gm&&!amt){toast('2배 보상 시간이 지났어요');return}const r=await FB.adClaim(String(Date.now()-60000),amt,skip?'광고 제거(건너뜀)':live?'AdMob':'AdMob 테스트');
