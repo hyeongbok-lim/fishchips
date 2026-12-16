@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797269970;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797385430;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2729,10 +2729,10 @@ sfx('fish',Math.min(6,f.r+(v?1:0)));if(f.r>=2||v)stageBurst(100,124,Math.min(7,f
 if(isNew||(label&&(f.r>=2||v)))showPop(fishPop(id,isNew,full,label,ap?'ap':rl?'rl':''));else toast(f.r>=2||v?`${f.n} (${RAR[f.r].s}) 발견!${rl?' · 방생':full?' · 수조 가득':''}`:`${label?label+' ':''}${f.n} 발견!${rl?' · 바로 방생':full?' (수조 가득 · 놓아줌)':''}`);dirty()}
 
 /* ====== 피버타임 ====== */
-const FEV_SEC=30,FEV_MUL=3,FEV_TANK=10,FEV_MINI=100/30,FEV_AUTO=.1,FEV_LUCKY=.002;let FEVU=0,FEVN=0;
+const FEV_SEC=30,FEV_MUL=3,FEV_TANK=10,FEV_MINI=100/30,FEV_AUTO=.1,FEV_LUCKY=.002;let FEVU=0,FEVN=0,FEVT=0;
 const fevOn=()=>FEVU>Date.now();
 function fevAdd(v){if(fevOn())return;const x=X();x.fev=Math.min(100,(x.fev||0)+v);if(x.fev>=99.9)fevStart()}
-function fevStart(){const x=X();x.fev=0;FEVU=Date.now()+FEV_SEC*1000;FEVN=0;sfx('god');buzz&&buzz([60,40,60,40,120]);toast(`🔥 피버타임! ${FEV_SEC}초 동안 물고기가 ${FEV_MUL}배로 몰려와요`);const sg=$('.stage');if(sg)sg.classList.add('fever');try{stageBurst(100,60,6,40)}catch(e){}dirty();sync();clearTimeout(fevStart.t);fevStart.t=setTimeout(fevEnd,FEV_SEC*1000+50)}
+function fevStart(){const x=X();x.fev=0;FEVU=Date.now()+FEV_SEC*1000;FEVN=0;sfx('god');buzz&&buzz([60,40,60,40,120]);toast(`🔥 피버타임! ${FEV_SEC}초 동안 1초마다 물고기가 낚여요`);const sg=$('.stage');if(sg)sg.classList.add('fever');try{stageBurst(100,60,6,40)}catch(e){}dirty();sync();clearTimeout(fevStart.t);fevStart.t=setTimeout(fevEnd,FEV_SEC*1000+50)}
 function fevEnd(){FEVU=0;const sg=$('.stage');if(sg)sg.classList.remove('fever');sfx('ding');toast(`🔥 피버 끝! 물고기 ${FEVN}마리를 낚았어요`);dirty()}
 function discover(){const fv=fevOn();gainFish(mutate(roll(fv?1:0),1));if(!fv){if(Math.random()<FEV_LUCKY)fevAdd(100);else fevAdd(FEV_AUTO)}}
 
@@ -3386,7 +3386,7 @@ function holdN(id){const x=X(),g=x.keepG;if(!g||!g[id])return 0;const v=Math.min
 function autoFry(){while(S.fry.length<shop().slots&&S.ready.length+S.fry.length<MAXR+shop().slots){const ids=Object.keys(S.inv).filter(id=>FISH[id]&&S.inv[id]-(HOLD[id]||0)-holdN(id)>0);if(!ids.length)break;ids.sort((a,b)=>FISH[b].p-FISH[a].p);if(!startFry(ids[0],1))break}}
 function update(dt){
 const closed=!!(S.x&&S.x.closed);if(!closed&&Math.random()<dt*discRate())discover();petOutTick(dt);if((aqpTick.t=(aqpTick.t||0)+dt)>5){aqpTick.t=0;aqpTick()}mgTick(dt);potTick(dt);brTick(dt);if((consTick.t=(consTick.t||0)+dt)>1){consTick.t=0;consTick()}
-if(S.staff>=1&&!closed)autoFry();try{fryNudge(dt)}catch(e){}
+if(S.staff>=1&&!closed)autoFry();try{fryNudge(dt)}catch(e){}if(fevOn()){FEVT=(FEVT||0)+dt;while(FEVT>=1){FEVT-=1;try{gainFish(mutate(roll(2.5),3));const sg=$('.stage');if(sg)stageBurst(60+Math.random()*80,70,2,10)}catch(e){}}}else FEVT=0;
 const d=fryDur();S.fry.forEach(f=>f.t=Math.min(d,f.t+dt));
 for(let i=0;i<S.fry.length;i++)if(S.fry[i].t>=d&&S.ready.length<MAXR){S.ready.push(S.fry[i].id);S.fry.splice(i,1);i--;sfx('ding');dirty()}
 custT+=dt;const act=cust.filter(c=>c.st!=='out');
