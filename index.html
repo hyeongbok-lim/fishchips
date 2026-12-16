@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797403959;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797405437;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3880,9 +3880,9 @@ ${evs.length?`<h3 style="color:#ff7ad8">이벤트 물고기 <small>기간 한정
 const swReset=el=>{if(!el)return;el.style.transition='transform .2s cubic-bezier(.3,.7,.3,1),opacity .2s';el.style.transform='';el.style.opacity='';setTimeout(()=>{el.style.transition=''},220)};
 if(rg){rg.addEventListener('touchstart',e=>{SW=null;if(e.touches.length>1||document.documentElement.classList.contains('aqfs')||document.documentElement.classList.contains('aqview'))return;const t=e.touches[0],el=TEL(e);if(el.closest('input,select,textarea,[data-noswipe]')||hsc(el))return;SW={x:t.clientX,y:t.clientY,t:Date.now(),mode:0,dx:0,el:$('#'+tab)}},{passive:true});
 rg.addEventListener('touchmove',e=>{if(!SW)return;const t=e.touches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;if(!SW.mode){if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.4){SW.mode=1;SW.x=t.clientX-Math.sign(dx)*14}else if(Math.abs(dy)>10){SW=null;return}else return}
-if(e.cancelable)e.preventDefault();const o=TABORD(),i=o.indexOf(tab),d0=t.clientX-SW.x,edge=(d0>0&&i<=0)||(d0<0&&i>=o.length-1),d=edge?d0*.25:d0;SW.dx=d0;SW.edge=edge;SW.el.style.transition='none';SW.el.style.transform=`translateX(${d}px)`;SW.el.style.opacity=String(1-Math.min(.45,Math.abs(d)/innerWidth*.9))},{passive:false});
+if(e.cancelable)e.preventDefault();const o=TABORD(),i=o.indexOf(tab),d0=t.clientX-SW.x,edge=(d0>0&&i<=0),d=edge?d0*.25:d0;SW.dx=d0;SW.edge=edge;SW.el.style.transition='none';SW.el.style.transform=`translateX(${d}px)`;SW.el.style.opacity=String(1-Math.min(.45,Math.abs(d)/innerWidth*.9))},{passive:false});
 const end=()=>{const s=SW;SW=null;if(!s||s.mode!==1)return;if(typeof TH!=='undefined'&&TH){clearTimeout(TH.timer);TH=null}if(typeof FT!=='undefined')FT=null;
-const o=TABORD(),i=o.indexOf(tab),v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t),ni=i+(s.dx<0?1:-1),el=s.el;
+const o=TABORD(),i=o.indexOf(tab),v=Math.abs(s.dx)/Math.max(1,Date.now()-s.t),ni=s.dx<0&&i>=o.length-1?0:i+(s.dx<0?1:-1),el=s.el;
 if(!s.edge&&ni>=0&&ni<o.length&&(Math.abs(s.dx)>innerWidth*.2||(v>.45&&Math.abs(s.dx)>40))){el.style.transition='transform .12s cubic-bezier(.4,0,1,1),opacity .12s';el.style.transform=`translateX(${s.dx<0?-innerWidth*.35:innerWidth*.35}px)`;el.style.opacity='.6';setTimeout(()=>{el.style.transition='';el.style.transform='';el.style.opacity='';SWD=s.dx<0?1:-1;goTab(o[ni])},110)}else swReset(el)};
 rg.addEventListener('touchend',end,{passive:true});rg.addEventListener('touchcancel',()=>{const s=SW;SW=null;if(s)swReset(s.el)},{passive:true})}}
 {const rp=$('#rpill'),tp=$('.top');if(rp&&tp&&window.IntersectionObserver){new IntersectionObserver(es=>{rp.classList.toggle('on',!es[es.length-1].isIntersecting)}).observe(tp);const upd=()=>{if(rp.classList.contains('on')){const m=$('#money'),h=$('#hpearl');$('#rpm').textContent=m?m.textContent:'';$('#rpp').textContent=h?h.textContent:''}};setInterval(upd,250);rp.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'})})}}
