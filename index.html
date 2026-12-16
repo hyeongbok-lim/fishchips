@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797385430;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797386030;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2986,7 +2986,7 @@ ov.classList.add('fxout');await wait(220);ov.classList.remove('fxout');ov.hidden
 $('#fmbtn').addEventListener('click',e=>{e.stopPropagation();fmSet(!FM)});$('#fmx').addEventListener('click',()=>fmSet(false));
 $('#fmcast').addEventListener('click',()=>{if(!running)return;mgTap(MG.st==='idle'?20+Math.random()*160:MG.x)});
 $('#fxo').addEventListener('click',e=>{const k=e.target.closest('[data-fxkeep]');if(k){e.stopPropagation();if(k.disabled)return;const id=k.dataset.fxkeep,before=petCount();keepFish(id);if(petCount()>before){k.disabled=true;k.classList.add('kept');k.textContent=k.classList.contains('fkp')?'♥':'♥ 키우는 중';burst(5,24,e.clientX,e.clientY,.5);if(FX_HOLD)FX_HOLD()}return}
-if(fxSkip&&!e.target.closest('button'))fxSkip()});
+if(fxSkip&&!e.target.closest('button')){const fp=$('#fmp'),cb=$('#fmcast');if(fp&&!fp.hidden&&cb){const r=cb.getBoundingClientRect(),m=14;if(e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.top-m&&e.clientY<=r.bottom+m)return}fxSkip()}});
 
 $('#gfish').src=ICON[12];
 
