@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797405437;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797423971;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2138,6 +2138,7 @@ case 'shot':tone(nf(88),t,.03,'square',.025,0,nf(76));break;
 case 'bhit':tone(nf(76),t,.06,'square',.07,0,nf(64));hiss(t,.08,.05,2200);break; case 'bperf':tone(nf(84),t,.05,'square',.07);tone(nf(88),t+.05,.05,'square',.07);tone(nf(91),t+.1,.14,'square',.07);hiss(t,.1,.05,3000);break; case 'bhurt':tone(110,t,.25,'sawtooth',.12,0,45);hiss(t,.2,.09,600);break; case 'broar':tone(160,t,.9,'sawtooth',.09,0,40);tone(120,t+.05,.9,'square',.06,0,35);hiss(t,.8,.06,400);break; case 'zap':for(let k=0;k<6;k++)tone(800+Math.random()*1600,t+k*.03,.05,'square',.05);hiss(t,.35,.12,5000);tone(90,t,.3,'sawtooth',.1,0,40);break; case 'bwin':[72,76,79,84,79,84].forEach((m,i)=>tone(nf(m),t+i*.12,i===5?.6:.14,'square',.08));tone(nf(48),t,.8,'triangle',.12);break;
 case 'tap':tone(880,t,.05,'square',.05);break;
 case 'coin':tone(nf(83),t,.07,'square',.08);tone(nf(88),t+.06,.2,'square',.08);break;
+case 'kaching':{hiss(t,.05,.05,2500);tone(nf(96),t+.04,.5,'triangle',.07);tone(nf(103),t+.04,.45,'sine',.05);tone(nf(108),t+.1,.4,'triangle',.05);for(let k=0;k<4;k++)tone(2600+Math.random()*1800,t+.06+k*.035,.06,'sine',.035);break}
 case 'ding':tone(nf(91),t,.25,'triangle',.08);break;
 case 'sad':tone(nf(64),t,.14,'triangle',.07);tone(nf(60),t+.12,.25,'triangle',.07);break;
 case 'sizzle':hiss(t,.7,a?.05:.09,4200);hiss(t+.05,.35,.05,1800);break;
@@ -2605,7 +2606,7 @@ function canServe(c){return c.type==='gourmet'?S.ready.some(id=>FISH[id]&&FISH[i
 function serve(c){let i=0;if(c.type==='gourmet')i=S.ready.findIndex(id=>FISH[id]&&FISH[id].r>=2);
 else if(c.type==='vip'||c.type==='collab'||SPC[c.type])i=S.ready.reduce((bi,id,k)=>price(id)>price(S.ready[bi])?k:bi,0);
 const id=S.ready.splice(i,1)[0],ct=CT[c.type]||CT.n,x=X(),pf=usePotato(id),hasPot=pf>=1,sb=saleBuff(),mult=sb*(c.type==='collab'?(+c.co.tip||3):ct.m)*(c.type==='n'||c.type==='group'||c.type==='guard'?1:1+cardSum('tip'))*(.5+.5*pf),p=Math.round(price(id)*mult);
-S.money+=p;S.earned+=p;x.run+=p;S.sold++;addXp(1);c.st='out';c.happy=1;c.dish=id;sfx('coin');
+S.money+=p;S.earned+=p;x.run+=p;S.sold++;addXp(1);c.st='out';c.happy=1;c.dish=id;if(SND.c&&SND.c.currentTime-(SND.last.kaching||0)>.3)sfx('kaching');else sfx('coin');
 floater('+'+won(p)+(hasPot?'':pf>0?' 감자 부족':' 감자 없음')+(ct.l?' '+ct.l:''),c.x,94,!hasPot?'#c8a070':c.type==='n'||c.type==='group'?RAR[FISH[id]?FISH[id].r:0].c:'#ffd23f');
 mprog('sell',1);mprog('earn',p);if(c.type!=='n'&&c.type!=='group'&&c.type!=='guard'){x.stats.vip=(x.stats.vip||0)+1;mprog('vip',1)}
 if(c.type==='collab'){x.stats.collab=(x.stats.collab||0)+1}
