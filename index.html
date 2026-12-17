@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797471812;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797472026;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2781,7 +2781,7 @@ function claimMission(i){const d=daily(),q=d.m[i];if(!q||q.c||q.n<q.g)return;q.c
 if(!d.all&&d.m.every(z=>z.c)){d.all=1;const b=a;S.money+=b;X().pearl+=10;msg+=` · 올클리어 보너스 +${won(b)} · 진주 +10`}floater('+'+won(a),100,60,'#5fd068');toast(msg);sfx('up');dirty();sync()}
 function attState(){const x=X();x.att=x.att||{last:'',streak:0};const a=x.att;a.can=a.last!==today();return a}
 function attClaim(){const a=attState();if(!a.can)return;const yd=fmtD(new Date(Date.now()-86400000));a.streak=a.last===yd?a.streak+1:1;a.last=today();addXp(30);
-const day=((a.streak-1)%7)+1,amt=Math.max(3000,Math.round(incomePerSec()*60*(10+5*day)));S.money+=amt;let extra=' · 진주 +10';X().pearl=(X().pearl||0)+10;if(day===7){X().scales++;X().pearl+=20;extra=' · 진주 +30 · 황금 비늘 1개';const x=X();x.sp=x.sp||{};const got=[];for(let i=0;i<3;i++){const so=SPOT[rollSpot()];x.sp[so.k]=(x.sp[so.k]||0)+1;got.push(so.n)}mailAdd({ti:'🎁 7일 연속 출석 특별 상자',msg:`일주일 개근 축하해요! 특수 감자(${got.join(', ')})는 감자 창고에 넣어뒀어요.`,money:Math.round(incomePerSec()*3600),pearl:30});extra+=' · 📬 특별 상자 도착!'}
+const day=((a.streak-1)%7)+1,amt=Math.max(3000,Math.round(incomePerSec()*60*(10+5*day)));S.money+=amt;let extra=' · 진주 +10';X().pearl=(X().pearl||0)+10;if(day===7){X().scales++;X().pearl+=20;extra=' · 진주 +30 · 황금 비늘 1개';const x=X();x.sp=x.sp||{};const got=[];for(let i=0;i<3;i++){const so=SPOT[rollSpot()];x.sp[so.k]=(x.sp[so.k]||0)+1;got.push(so.n)}mailAdd({ti:'🎁 7일 연속 출석 특별 상자',msg:`일주일 개근 축하해요! 특수 감자(${got.join(', ')})는 감자 창고에 넣어뒀어요.`,money:Math.round(allIncome()*3600),pearl:30});extra+=' · 📬 특별 상자 도착!'}
 a.total=(a.total||0)+1;if(a.total===30){const x=X();x.aqdOwn=x.aqdOwn||{};x.aqdOwn.trophy=(x.aqdOwn.trophy||0)+1;mailAdd({ti:'🏆 누적 출석 30일 달성!',msg:'한정 어항 장식 「황금 트로피」를 드려요. 어항 꾸미기에서 놓을 수 있어요.',pearl:100});extra+=' · 🏆 한정 장식 획득!'}
 toast(`출석 ${a.streak}일째! +${won(amt)}${extra}`);sfx('up');dirty();sync()}
 
