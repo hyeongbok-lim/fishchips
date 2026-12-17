@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797471574;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797471714;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -3366,7 +3366,8 @@ showPop(`<div class="pc dxp" style="--c:${s2?r.c:'#4a5a7a'}"><div class="dxh"><i
 <small>지금 미끼·장식·날씨 기준 · 탭해서 닫기</small></div>`,true)}
 function incomePerSec(){let ev=0;for(let r=0;r<RAR.length;r++){const pr=rarP(r),pl=pool(r),sw2=pl.reduce((a,x)=>a+fw(x),0);pl.forEach(f=>ev+=pr*fw(f)/sw2*price(f.id))}ev*=mutEV();return Math.min(discRate(),1/custInt(),shop().slots/fryDur())*ev}
 const AD_K=60;let OFF2=null;const off2Amt=()=>OFF2&&Date.now()-OFF2.t<3600e3?OFF2.cash:0;const adAmt=(mode,sec)=>mode==='off2'?off2Amt():adReward(sec);
-function adReward(sec){let ps=incomePerSec();try{ps+=brPassive(true).v||0}catch(e){}return Math.max(CFG.adMin||0,Math.round(ps*AD_K*(sec||30)))}
+let ALLINC={t:0,v:0,k:''};function allIncome(){const x=X(),now=Date.now(),key=curBr()+'|'+Object.keys(x.open||{}).join(',');if(now-ALLINC.t<5000&&ALLINC.k===key)return ALLINC.v;let v=incomePerSec();const cur=curBr();for(const k in (x.open||{})){if(k===cur||!x.open[k]||(x.prep&&x.prep[k]>now))continue;try{v+=withBr(k,()=>incomePerSec())||0}catch(e){}finally{x.cur=cur}}ALLINC={t:now,v,k:key};return v}
+function adReward(sec){return Math.max(CFG.adMin||0,Math.round(allIncome()*AD_K*(sec||30)))}
 
 /* ===== 자체 광고 (유튜브) ===== */
 let AD=null,ytLoading=null;
@@ -3588,7 +3589,7 @@ document.addEventListener('touchend',e=>{if(!TH)return;clearTimeout(TH.timer);co
 document.addEventListener('touchcancel',()=>{if(!TH)return;clearTimeout(TH.timer);if(TH.on){lastPD=Date.now();holdStop()}TH=null},{passive:true});
 
 let relArm=false,relT=0;let isDirty=true,tab='k',rankData=null;const dirty=()=>isDirty=true;
-function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0),cl=!!X().closed;let h=bossCard()+`<div class="potbox box${pv<1?' empty':''}${POTX?' open':''}" id="potbox"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}<i class="potv">${POTX?'접기 ▴':'자세히 ▾'}</i></b><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div><div class="potd"><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.s} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>보상 ${won(adReward(30))} + 진주 3 · 지금 수입 30분치</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
+function renderK(){const sl=shop().slots,pc=potCap(S.potato||0),pv=Math.floor(X().pot||0),cl=!!X().closed;let h=bossCard()+`<div class="potbox box${pv<1?' empty':''}${POTX?' open':''}" id="potbox"><span class="pti"></span><div><b>감자 창고 <span id="potn">${pv}</span>/${pc}<i class="potv">${POTX?'접기 ▴':'자세히 ▾'}</i></b><div class="bar"><i id="potbar" style="width:${pv/pc*100}%"></i></div><div class="potd"><small>${POTN[S.potato||0]} · 분당 ${Math.round(potRate(S.potato||0)*60)}개 자람 · 가게 화면의 감자밭을 탭하면 직접 캐요</small><small class="pneed">한 그릇 감자: ${RAR.map((r,i)=>`<span style="color:${r.c}">${r.s} ${POTNEED[i]}</span>`).join(' · ')}<br>모자라면 판매가가 깎여요 (없으면 절반)</small>${buffs().length?`<div class="bfs">${buffTxtAll()}</div>`:''}${spList()}</div></div></div>`+`<div class="adbox box"><span class="tv"></span><div><b>광고 보고 보상 받기</b><small>보상 ${won(adReward(30))} + 진주 3 · 모든 지점 수입 30분치</small></div><button class="adgo" id="adgo" ${AD_LEFT>0?'':'disabled'}>${AD_LEFT>0?'광고 보기':'내일 또!'}</button></div><h3>튀김기 <small>${S.fry.length}/${sl}</small></h3><div class="fry">`;
 for(let i=0;i<sl;i++){const f=S.fry[i]&&FISH[S.fry[i].id]?S.fry[i]:null;h+=f?`<div class="slot box"><img src="${ICON[f.id]}" width="${Math.min(48,SP[f.id].l.width*1.5)}" alt=""><b>${FISH[f.id].n}</b><div class="bar"><i data-p="${i}"></i></div></div>`:`<div class="slot box empty">비어 있음</div>`}
 h+=`</div><h3>완성된 피쉬앤칩스 <small>${S.ready.length}/${MAXR}</small></h3><div class="ready box">${S.ready.length?S.ready.filter(id=>FISH[id]).map(id=>`<span class="dish" style="--c:${RAR[FISH[id].r].c}"><img src="${CONEU}" width="24" alt=""><span>${won(price(id))}</span></span>`).join(''):'<span class="hint">아직 없어요. 수조의 물고기를 튀겨주세요</span>'}</div>`;
 const ids=Object.keys(S.inv).filter(id=>FISH[id]).sort((a,b)=>FISH[b].p-FISH[a].p);
