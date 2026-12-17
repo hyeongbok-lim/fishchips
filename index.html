@@ -2082,7 +2082,7 @@ re2js/build/index.js:
    *)
 */
 </script>
-<script>window.FC_APPLE=true;window.FC_VER=1797425304;</script>
+<script>window.FC_APPLE=true;window.FC_VER=1797471574;</script>
 <script>
 {
 window.__fcOK=true;window.__fcStage='main-start';
@@ -2733,6 +2733,12 @@ if(big&&(fxN<2||f.r>=7)){shakeEl($('.stage'),true);const sc=Math.min(7,f.r+(v>=2
 sfx('fish',Math.min(6,f.r+(v?1:0)));if(f.r>=2||v)stageBurst(100,124,Math.min(7,f.r+(v?1:0)),8+f.r*4);
 if(isNew||(label&&(f.r>=2||v)))showPop(fishPop(id,isNew,full,label,ap?'ap':rl?'rl':''));else toast(f.r>=2||v?`${f.n} (${RAR[f.r].s}) 발견!${rl?' · 방생':full?' · 수조 가득':''}`:`${label?label+' ':''}${f.n} 발견!${rl?' · 바로 방생':full?' (수조 가득 · 놓아줌)':''}`);dirty()}
 
+
+/* 어항 최대치 보정: 넘치는 물고기는 수조로 (낮은 등급부터) */
+function petFix(){const x=X();if(!x||!x.pets)return;let over=petCount()-petCap();if(over<=0)return;const ids=Object.keys(x.pets).filter(id=>x.pets[id]>0&&FISH[id]).sort((a,b)=>FISH[a].r-FISH[b].r||(+a>=1000)-(+b>=1000));let moved=0;
+for(const id of ids){while(over>0&&x.pets[id]>0){x.pets[id]--;S.inv[id]=(S.inv[id]||0)+1;holdAdd(id,1);over--;moved++}if(!x.pets[id])delete x.pets[id];if(over<=0)break}
+if(moved){try{AQ.sig='';aqSync()}catch(e){}toast(`어항이 최대 ${petCap()}마리를 넘어서 ${moved}마리를 수조로 옮겼어요`);dirty();sync()}}
+setTimeout(()=>{try{petFix()}catch(e){}},4000);setInterval(()=>{try{petFix()}catch(e){}},30000);
 /* ====== 피버타임 ====== */
 const FEV_SEC=30,FEV_MUL=3,FEV_TANK=10,FEV_MINI=100/30,FEV_AUTO=.1,FEV_LUCKY=.002;let FEVU=0,FEVN=0,FEVT=0;
 const fevOn=()=>FEVU>Date.now();
@@ -3360,7 +3366,7 @@ showPop(`<div class="pc dxp" style="--c:${s2?r.c:'#4a5a7a'}"><div class="dxh"><i
 <small>지금 미끼·장식·날씨 기준 · 탭해서 닫기</small></div>`,true)}
 function incomePerSec(){let ev=0;for(let r=0;r<RAR.length;r++){const pr=rarP(r),pl=pool(r),sw2=pl.reduce((a,x)=>a+fw(x),0);pl.forEach(f=>ev+=pr*fw(f)/sw2*price(f.id))}ev*=mutEV();return Math.min(discRate(),1/custInt(),shop().slots/fryDur())*ev}
 const AD_K=60;let OFF2=null;const off2Amt=()=>OFF2&&Date.now()-OFF2.t<3600e3?OFF2.cash:0;const adAmt=(mode,sec)=>mode==='off2'?off2Amt():adReward(sec);
-function adReward(sec){return Math.max(CFG.adMin||0,Math.round(incomePerSec()*AD_K*(sec||30)))}
+function adReward(sec){let ps=incomePerSec();try{ps+=brPassive(true).v||0}catch(e){}return Math.max(CFG.adMin||0,Math.round(ps*AD_K*(sec||30)))}
 
 /* ===== 자체 광고 (유튜브) ===== */
 let AD=null,ytLoading=null;
